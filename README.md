@@ -1,0 +1,396 @@
+# Familieskjerm
+
+En rolig, «levende» infoskjerm for TV-en i stua (1920×1080), laget for å se ut som et
+innrammet kunsttrykk på en Samsung The Frame. Skjermen har en tynn mørk ramme, en lys
+passepartout og en papirklipp-illustrasjon i 16:9 som skifter med årstid, tid på døgnet
+og været ute. Klokka står øverst i bildet. Under bildet står en liten etikett med vær,
+sol og måne til venstre og nedtellinger til høyre. Av og til sniker det seg en
+overraskelse inn i bildet for barna.
+
+Siden er **helt statisk** og ligger i `docs/`. Den hostes gratis på GitHub Pages, og
+TV-en henter vær, sol/måne og Kp direkte fra MET og NOAA. Det trengs ingen server
+hjemme. `server.js` brukes bare til lokal testing.
+
+## Kom i gang lokalt
+
+Krever [Node.js](https://nodejs.org) 18 eller nyere. Ingen andre pakker trengs.
+
+1. Kjør `npm start`.
+2. Åpne **http://localhost:3000** i fullskjerm (F11).
+
+- **Annen port:** `PORT=8080 npm start` (PowerShell: `$env:PORT=8080; npm start`)
+- **Tester:** `npm test`
+- **Uten Node:** Alle statiske webservere fungerer, f.eks. `python3 -m http.server 3000 -d docs`.
+  Å åpne `docs/index.html` direkte som fil virker ikke, fordi nettleseren da sperrer
+  innlesing av `config.json` og motivene.
+
+## Publisere til GitHub Pages
+
+1. Lag et nytt repository på GitHub som heter **`familieskjerm`**. Det kan være
+   offentlig eller privat, men på gratiskontoer krever Pages et offentlig repository.
+   Alt i `docs/` (også `config.json` med navn og bursdager) blir synlig for alle som
+   kjenner adressen.
+2. Last opp hele prosjektet (eller bare `docs/`-mappen):
+   ```bash
+   git init
+   git add .
+   git commit -m "Familieskjerm"
+   git branch -M main
+   git remote add origin https://github.com/<bruker>/familieskjerm.git
+   git push -u origin main
+   ```
+   Uten git kan du bruke **Add file → Upload files** på GitHub og dra inn mappene.
+3. På GitHub: **Settings → Pages → Build and deployment**. Velg **Source: Deploy from a branch**,
+   **Branch: `main`**, mappe **`/docs`**, og trykk **Save**.
+4. Etter et minutt eller to ligger siden på
+   **`https://<bruker>.github.io/familieskjerm/`**. Åpne den på TV-en.
+
+**Endringer:** Rediger filene (f.eks. `docs/config.json` eller `docs/luker.json`)
+direkte på GitHub eller lokalt, og commit/push. Konfigurasjonen leses på nytt hvert
+5. minutt og `luker.json` hver time. Hele siden lastes dessuten inn på nytt **hver natt
+kl. 04:00** (0–5 minutter etter, avhengig av klokka), så nye skript, motiver og stiler
+kommer fram på TV-en av seg selv. GitHub Pages kan cache filer i opptil 10 minutter.
+
+**Nye motiver:** GitHub Pages kan ikke liste mapper, så motivene står i
+`docs/scenes/motiver.json`. Kjør `npm run motiver` (eller `npm start`) etter at du har
+lagt til eller fjernet en SVG, og commit den oppdaterte fila.
+
+`docs/.nojekyll` sørger for at GitHub publiserer filene uendret.
+
+### På TV-en
+
+- **Samsung The Frame:** Åpne adressen i TV-ens nettleser. Skjermen skalerer seg selv
+  til hele flaten. Slå av «Art Mode»-dimming og skjermsparer hvis TV-en har det.
+- **Raspberry Pi:** Start Chromium i kiosk-modus mot GitHub-adressen:
+  `chromium --kiosk --noerrdialogs https://<bruker>.github.io/familieskjerm/`.
+- **Musepekeren** er skjult. Den vises når testmenyen er åpen.
+
+## Datakilder og cache
+
+Nettleseren henter dataene selv, med vanlige GET-kall uten egne headere:
+
+| Kilde | Hva | Cache i `localStorage` |
+|---|---|---|
+| MET Locationforecast 2.0 compact | temperatur, symbol, nedbør neste 6 t | 30 min (lenger hvis MET sier det i `Expires`) |
+| MET Sunrise 3.0 (`sun` og `moon`) | soloppgang, solnedgang, månefase | ett døgn, og nytt kall når datoen skifter |
+| NOAA SWPC `noaa-planetary-k-index-forecast.json` | Kp-prognose for nordlys | 3 timer |
+
+- **Posisjon:** `lat`/`lon` hentes fra `config.json` og rundes til 4 desimaler, slik
+  MET krever.
+- **Når et kall feiler** (nettfeil, CORS, 4xx/5xx), vises siste lagrede verdi. Finnes
+  det ingen, skjules linjen. Sol og dagslys regnes da ut lokalt. Nytt forsøk skjer
+  tidligst etter 10 minutter, og siden krasjer aldri. Testmenyen viser hva som feilet.
+- **Identifikasjon mot MET:** En nettleser kan ikke sette egen User-Agent. MET godtar
+  da at siden identifiserer seg med `Origin`-headeren, som nettleseren sender
+  automatisk (`https://<bruker>.github.io`). Det er derfor ikke lenger noe
+  `"kontakt"`-felt i `config.json`.
+- **MET-vilkår:** Les [vilkårene](https://api.met.no/doc/TermsOfService) selv. MET
+  krever at et menneske har lest og godtatt dem, også når koden er laget med
+  AI-verktøy. Direkte kall fra nettleseren er tillatt for nettsider med lite trafikk,
+  og en familieskjerm gjør bare noen titalls kall i døgnet.
+- **Kreditering:** står med små bokstaver over bildet. MET-data er lisensiert under
+  CC BY 4.0.
+
+## Hva som ikke virker statisk
+
+- **Mobilsiden `/mobil` og direkte oppdatering mellom enheter (SSE) er fjernet.**
+  Luker åpnes bare på TV-en.
+- **Åpnede luker lagres i TV-nettleserens `localStorage`.** De følger nettleseren og
+  deles ikke med andre enheter. Tømmer du nettleserdata eller bytter nettleser,
+  starter kalenderen på nytt. Det samme gjelder værcachen.
+- **Ingen egen User-Agent mot MET** (se over). Hvis MET en dag slutter å svare på
+  direkte nettleserkall, trenger du en liten proxy. Skjermen viser da siste kjente
+  verdier og skjuler så linjene, men alt annet virker.
+- **NOAA har ingen garanti for CORS.** I dag svarer de med
+  `Access-Control-Allow-Origin: *`. Fjernes det, forsvinner nordlysvarselet, men
+  resten virker.
+- **Motivlisten oppdateres ikke av seg selv** på GitHub Pages. Kjør `npm run motiver`.
+- **`config.json` er offentlig** på Pages. Unngå ting du ikke vil dele.
+
+## Bildet
+
+- **Ramme og passepartout:** mørk ramme `#2b2723`, lys passepartout `#efe9df` og en
+  smal, lys skråkant rundt bildet.
+- **Klokka:** stor serif (Georgia) øverst til venstre, med dato og ukenummer under i
+  små, sperrede versaler. På dag og morgen er teksten mørk. I skumring og natt er
+  den lys.
+- **Palett:** dyp blå skumring, salviegrønt, falurødt, ravgult, linhvitt og
+  eik/cognac. Ingen sterke primærfarger.
+- **Nedbør:** Snøen er fin og diskret og følger været fra Yr. Det snør når det snør
+  ute og regner når det regner. Uten nedbør faller det ingenting.
+
+### Motivbiblioteket
+
+Motivene ligger som egne SVG-filer i `docs/scenes/<sesong>/`:
+
+| Mappe | Brukes i | Motiver |
+|---|---|---|
+| `jul/` | jul (1. des–6. jan) og vinter | Huset i lia, Julegata |
+| `vinter/` | jul og vinter | Fyret ved fjorden, Elgen ved vannet, Akebakken, Nordlys over fjellet |
+| `paaske/` | påske (palmesøndag–2. påskedag) | Fjellhytta, Skiløypa, Gården, Påskeliljer |
+| `vaar/` | vår (mars–mai) | Bjørkelia, Hagen, Elva, Lammene |
+| `17mai/` | 17. mai | Hovedgata, Skolen, Bryggen, Parken |
+| `sommer/` | sommer (juni–august) | Skjærgården, Stranda, Brygga, Fyret om sommeren |
+| `host/` | høst (september–november) | Eplehagen, Skogen, Vannet, Jordet |
+| `natt/` | nattmodus | Peisen |
+
+- **Jul og vinter deler motiver.** Julepynten (adventsstjerne, lyslenker, pynt på
+  treet) vises bare i juletiden.
+- **Rotasjon:** Motivet bytter med myk overblending hvert
+  `motivIntervallMinutter` (standard 60). Valget er tilfeldig, men aldri det samme
+  motivet to ganger på rad.
+- **Tid på døgnet:** Hvert motiv vises i fire varianter, regnet ut fra ekte
+  soloppgang og solnedgang fra MET Sunrise:
+  - **Morgen:** fra 1 time før til 1 time etter soloppgang.
+  - **Dag:** mellom morgen og skumring.
+  - **Skumring:** fra 1 time før til 1 time etter solnedgang.
+  - **Natt:** resten av døgnet.
+
+  Himmelen, sol eller måne (med riktig fase) og stjerner skifter med fasen. Det er
+  lys i vinduene morgen, skumring og natt. Mangler MET-data, regnes soltidene ut
+  lokalt.
+
+### Overraskelser
+
+Hvert 1.–5. minutt (`overraskelser.minMinutter` og `overraskelser.maksMinutter`
+i `config.json`) dukker det opp en tilfeldig figur som hører til motivet. Det blir
+aldri samme figur to ganger på rad.
+
+| Motiv / sesong | Overraskelser |
+|---|---|
+| Huset i lia | nissen titter fram bak et tre (jul), katten i vinduet, brøytebilen |
+| Fyret ved fjorden | selen dukker opp |
+| Elgen ved vannet | reven titter fram, haren hopper forbi |
+| Akebakken | barn aker ned bakken, nissen titter over bakkekanten (jul) |
+| Julegata | nissen opp av pipa (jul), noen lufter hunden |
+| Nordlys over fjellet | ugla blunker, reinsdyr vandrer forbi |
+| Alle i juletiden, skumring/natt | julenissen i slede |
+| Alle, natt | stjerneskudd |
+| Påske | kyllingen klekkes, påskeharen gjemmer et egg |
+| Vår | fugler bygger rede, blomster spretter opp |
+| 17. mai | barnetog med flagg, korpset marsjerer |
+| Sommer | måker, hval som spruter, is som smelter |
+| Høst | ekorn med nøtter, løv som blåser, drage |
+| Nyttårsaften | fyrverkeri |
+
+Det går **aldri mer enn 3 animasjoner samtidig** (snø og regn ikke medregnet).
+Rolige bakgrunnsanimasjoner som røyk, vinking, lyslenker, fyrlys og flagg teller
+med. Når en overraskelse kommer, settes de på pause etter behov.
+
+## Etiketten
+
+Etiketten står på passepartouten under bildet, i to kolonner. Den har ingen tittel
+og ingen motivnavn.
+
+**Venstre kolonne (vær og himmel):**
+
+1. Temperatur og vær fra Yr, f.eks. «3° tåke».
+2. Nedbør neste 6 timer · sol opp–ned · timer og minutter dagslys.
+3. Månefase (nymåne, tiltakende sigd, første kvarter, tiltakende måne, fullmåne,
+   avtakende måne, siste kvarter, avtakende sigd) · nordlysvarsel med Kp
+   (oktober–mars).
+
+**Høyre kolonne (nedtellinger):**
+
+1. Neste store hendelse: julaften, 17. mai eller en ferie fra `config.json`.
+2. Neste bursdag med alder, f.eks. «Mamma blir 37 år om 18 dager». På selve dagen
+   står det «Gratulerer med dagen, Mamma!», og det henger en flaggranke over bildet
+   med litt konfetti.
+3. Én sesongbasert «visste du»-linje:
+
+| Når | Linje |
+|---|---|
+| 1.–24. desember | «Adventsluke X er klar · trykk OK» / «… er åpnet» |
+| 25. des–februar | «Dagene blir lengre · X min mer dagslys siden solverv» |
+| mars–mai | «X min mer dagslys enn i går» |
+| juni–august | «Lyseste dag om X dager» / «Sommersolverv i dag» |
+| september–oktober | «Sommertid slutter om X dager» |
+| november | «Vintersolverv om X dager» |
+
+På 17. mai henger det også en flaggranke over bildet.
+
+## Nattmodus
+
+Mellom `nattmodus.fra` og `nattmodus.til` (standard 21:00–06:30) skjer dette:
+
+1. Motivet mørkner, og vinduene lyser varmere.
+2. Etter noen sekunder blendes bildet over til **Peisen**: en mid-century-stue med
+   levende peis, cognacfarget skinnstol og et vindu mot natten.
+3. Etiketten dempes. Det kommer ingen overraskelser, snø eller adventsvisninger.
+
+Sett `"peis": false` for å beholde det mørke motivet hele natten.
+
+## Adventskalender (1.–24. desember)
+
+- **På TV-en:** Trykk en piltast eller OK for å åpne kalenderen. Pilene flytter, OK
+  åpner, og Tilbake/Esc lukker. Bare luker til og med dagens dato kan åpnes.
+- **Lagring:** Åpnede luker lagres i nettleserens `localStorage` (nøkkel
+  `familieskjerm.advent`), per år. Den overlever omlasting og omstart av TV-en.
+- **Nullstille:** Kjør `localStorage.removeItem('familieskjerm.advent')` i
+  nettleserkonsollen, eller tøm nettstedsdataene.
+- **Innhold:** Innholdet legger du inn selv i `docs/luker.json`. Det finnes tre typer:
+  `vits` (med `svar`), `oppgave` og `animasjon`.
+- **Animasjoner:** `nisse` (julenissen i slede), `fyrverkeri`, `brøytebil`,
+  `nordlys`, `snøstorm` og `snømann`. Har motivet ingen vei, kjører brøytebilen langs
+  bunnen av bildet.
+
+## config.json
+
+```json
+{
+  "sted": { "navn": "Kristiansand", "lat": 58.1467, "lon": 7.9956, "tidssone": "Europe/Oslo" },
+  "motivIntervallMinutter": 60,
+  "overraskelser": { "minMinutter": 1, "maksMinutter": 5 },
+  "nattmodus": { "fra": "21:00", "til": "06:30", "peis": true },
+  "nordlys": { "kpTerskel": 5 },
+  "bursdager": [
+    { "navn": "Ola", "dato": "2016-03-14" },
+    { "navn": "Mamma", "dato": "02.01" }
+  ],
+  "ferier": [ { "navn": "Vinterferie", "fra": "2027-02-22", "til": "2027-02-26" } ]
+}
+```
+
+- **Plassering:** `docs/config.json`.
+- **Endringer:** Skjermen leser fila på nytt hvert 5. minutt. Ved skrivefeil beholdes
+  forrige versjon, og feilen vises i testmenyen.
+- **Bursdager, fødselsår er valgfritt:**
+  - **Med år** (`2016-03-14` eller `14.03.2016`) vises alderen: «Ola blir 11 år om 88 dager».
+  - **Uten år** (`14.03` eller `03-14`) vises ingen alder: «Mamma har bursdag om 18 dager».
+  - På selve dagen står det «Gratulerer med dagen, Mamma!» i begge tilfeller.
+- **Ferier** trenger årstall i `fra` og `til`.
+
+## Testmeny (tast T)
+
+Trykk **T** for å åpne testmenyen. T eller Esc lukker den. Her kan du velge:
+
+- **Sesong og motiv:** Motivlista følger valgt sesong. «Peisen» viser nattmodus.
+- **Tid på døgnet:** morgen, dag, skumring eller natt.
+- **Vær:** snø, regn eller opphold, i stedet for ekte vær fra Yr.
+- **Dato og klokkeslett, nattmodus og Kp-verdi:** f.eks. Kp 7 en kveld for å se
+  nordlys.
+- **Neste motiv:** blender til et nytt tilfeldig motiv.
+- **Overrask meg:** Den viser en tilfeldig overraskelse i motivet med en gang, eller
+  den du velger i lista ved siden av.
+- **Status:** viser `config.json`, aktivt motiv, sol, vær, Kp (med feil og om det er
+  lagrede verdier), neste automatiske omlasting og adventskalenderen.
+
+**TESTMODUS** står øverst til høyre så lenge noe er overstyrt.
+
+## Legge til et nytt motiv
+
+1. Lag en SVG med `viewBox="0 0 1600 900"`. Legg den i riktig mappe, f.eks.
+   `docs/scenes/vinter/skoyteisen.svg`. Kjør `npm run motiver` for å oppdatere
+   `docs/scenes/motiver.json` (lokalt med `npm start` dukker den opp av seg selv), og
+   commit begge filene.
+2. Del tegningen i grupper:
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"
+     data-navn="Skøyteisen" data-overraskelser="rev-tre hare">
+  <defs>…</defs>
+  <g id="himmel">…valgfritt: ting på himmelen bak landskapet (f.eks. nordlys)…</g>
+  <g id="land">…landskap, hus, trær, figurer…</g>
+  <g id="lys">…vinduer og lys som ikke skal mørkne om natten…</g>
+</svg>
+```
+
+3. Himmel, sol, måne og stjerner legges på automatisk. Ikke tegn himmel.
+4. **Hold øverst til venstre fri** (ca. x < 600, y < 330) for klokka.
+5. Nyttige klasser:
+   - `class="vindu"` på et rektangel: mørkt glass om dagen, varmt lys ellers.
+     `class="glod"` gir en lysglorie rundt.
+   - `class="kun-morkt"`: vises bare i skumring og natt (f.eks. fyrlys).
+   - `class="kun-jul"`: vises bare i juletiden.
+6. Bakgrunnsanimasjoner: legg `class="anim" data-anim="…"` på en gruppe. Disse
+   finnes (se `style.css`):
+   - `royk`: røyk, tre sirkler med klassen `puff p1/p2/p3`.
+   - `vinker`: en arm med klassen `vinkearm`.
+   - `blink`: lys med klassene `blink-a` og `blink-b`.
+   - `sveip`: fyrlys med klassen `sveip`.
+   - `gli`: båt med klassen `gli`.
+   - `nordlys`: bånd med klassen `band`.
+   - `vai`: flagg med klassen `vai`.
+   - `flamme`: flammer med klassen `flamme`.
+
+   Bruk maks to typer per motiv.
+7. Sol og måne kan flyttes med `data-sol="x,y"` og `data-maane="x,y"` på `<svg>`.
+8. Kjør `npm test`. Testen sjekker at alle motiver er gyldige og har ankere for
+   overraskelsene sine, og at `motiver.json` er oppdatert.
+
+### Ankere for overraskelser
+
+Et anker er en tom gruppe som forteller hvor en figur skal dukke opp:
+
+```xml
+<g class="anker" data-anker="rev-tre" transform="translate(380 842) scale(1.1)" data-fra="-80,0"/>
+```
+
+- **Posisjon:** `transform` bestemmer hvor figuren står (føttene i 0,0) og hvor stor
+  den er.
+- **Titte-figurer** (nisse, rev, sel, katt …): `data-fra="dx,dy"` er gjemmestedet.
+  Legg ankeret *før* treet, bakken eller huset i `#land`, så figuren gjemmer seg
+  bak det.
+- **Figurer som krysser bildet** (brøytebil, hare, barnetog …): `data-dx`/`data-dy`
+  er strekningen og `data-tid` antall sekunder. Med `data-sti="0,0 -250,100 …"` kan
+  figuren følge en bane, f.eks. ned en akebakke.
+- **Klipping:** Vil du at figuren skal klippes (katten i vinduet), pakk ankeret i
+  `<g clip-path="url(#…)">`.
+
+## Legge til en ny overraskelse
+
+Alle figurene ligger i `docs/surprises.js` under `DEFS`:
+
+```js
+'elg-titter': {
+  navn: 'Elgen titter fram',          // vises i testmenyen
+  sesonger: ['vinter', 'jul'],        // valgfritt: bare i disse temaene
+  faser: ['dag', 'skumring'],         // valgfritt: bare på disse tidene
+  svg: '<path d="…" fill="#2b2723"/>', // figuren, føttene i (0,0), vendt mot høyre
+  spill: (g, a) => titt(g, a, { fra: [80, 0] }), // returnerer varighet i ms
+},
+```
+
+- **Ferdige hjelpere:** `titt(g, a, …)` titter fram og trekker seg tilbake.
+  `kryss(g, a, …)` går, kjører eller flyr over bildet og speiler figuren når den går
+  mot venstre.
+- **Dyrere figurer:** Legg til `flyt: true` på figurer som krysser hele bildet. Da
+  tegnes de i et eget lag som skjermkortet flytter, og landskapet slipper å tegnes
+  på nytt.
+- **Ta den i bruk:** Skriv navnet i `data-overraskelser` på motivet, og legg et
+  anker med samme navn i SVG-en.
+
+## Ytelse og tilgjengelighet
+
+- **Statiske motiver:** Motivene er flate SVG-er uten filtre, og skyggen for
+  skumring og natt er ett halvgjennomsiktig lag.
+- **Trinnvis bevegelse:** Bakgrunnsanimasjonene går trinnvis (stop-motion, ca. 4–10
+  bilder i sekundet). Det passer papirklipp-stilen og gir TV-en mindre å tegne.
+- **Overraskelser over hele bildet** flyttes i egne lag av skjermkortet.
+- **Nedbør og konfetti** tegnes på ett lerret, og tegnesløyfa stopper helt når det
+  ikke er noe å tegne.
+- **Redusert bevegelse:** Hvis TV-en eller nettleseren ber om det
+  (`prefers-reduced-motion`), stopper bakgrunnsanimasjoner og nedbør. Overraskelser
+  tones da rolig inn og ut uten å bevege seg, og overblendingen blir kortere.
+
+## Filer
+
+- `docs/` – hele siden, slik den publiseres på GitHub Pages:
+  - `index.html`, `style.css` – rammen, passepartouten, etiketten og testmenyen.
+  - `config.json`, `luker.json` – dine innstillinger og luke-innhold.
+  - `app.js` – styrer klokke, motiv, tid på døgnet, nattmodus, etikett, testmeny og
+    omlasting kl. 04:00.
+  - `kilder.js` – henting fra MET og NOAA med cache i `localStorage`, og tolking av svarene.
+  - `advent.js`, `advent-tv.js` – reglene for adventskalenderen og visningen på TV.
+  - `scenes.js` – scenemotoren (lag, himmel, overblending).
+  - `scenes/` – motivbiblioteket, og `scenes/motiver.json` med lista over motiver.
+  - `surprises.js` – overraskelsene og planleggeren.
+  - `effects.js` – nedbør og konfetti.
+  - `etikett.js` – teksten på etiketten.
+  - `astro.js` – sol, måne, solverv og tid på døgnet.
+  - `themes.js`, `events.js`, `symbols.js` – sesonger, nedtellinger og værsymboler.
+  - `.nojekyll` – ber GitHub publisere filene som de er.
+- `server.js` – lokal testserver for `docs/` (port 3000) og `npm run motiver`.
+- `test/` – tester (`npm test`).
+
+Værdata: MET Norway (CC BY 4.0). Kp-prognose: NOAA Space Weather Prediction Center.

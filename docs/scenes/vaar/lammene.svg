@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" data-navn="Lammene" data-overraskelser="fuglerede blomster">
+<title>Lammene</title>
+<defs>
+<radialGradient id="glod"><stop offset="0" stop-color="#f6c46a" stop-opacity=".6"/><stop offset="1" stop-color="#f6c46a" stop-opacity="0"/></radialGradient>
+<linearGradient id="straale"><stop offset="0" stop-color="#f8e2a8" stop-opacity=".75"/><stop offset="1" stop-color="#f8e2a8" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="land">
+<path d="M-10,560 C75,556.7 315,540 500,540 C685,540 915,561.7 1100,560 C1285,558.3 1525,535 1610,530 L1610,910 L-10,910 Z" transform="translate(0 -6)" fill="rgba(43,39,35,.10)"/><path d="M-10,560 C75,556.7 315,540 500,540 C685,540 915,561.7 1100,560 C1285,558.3 1525,535 1610,530 L1610,910 L-10,910 Z" fill="#73846c"/>
+<rect x="1318" y="396.6" width="19.2" height="69.1" fill="#716c66"/><g class="anim royk" data-anim="royk" transform="translate(1327.6 396.6) scale(1)"><circle class="puff p1" cx="0" cy="-6" r="9" fill="#e3dccf"/><circle class="puff p2" cx="0" cy="-6" r="9" fill="#e3dccf"/><circle class="puff p3" cx="0" cy="-6" r="9" fill="#e3dccf"/></g><rect x="1150" y="470" width="240" height="130" fill="#9b3b2e"/><rect x="1164" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1178" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1192" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1206" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1220" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1234" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1248" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1262" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1276" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1290" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1304" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1318" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1332" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1346" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1360" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1374" y="470" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><path d="M1135.6,470 L1270,383.6 L1404.4,470 Z" fill="#2b2723"/><rect x="1265.2" y="530" width="28.8" height="70" fill="#2b2723"/>
+<path d="M-10,640 C91.7,636.7 330,624.2 600,620 C870,615.8 1441.7,615.8 1610,615 L1610,910 L-10,910 Z" transform="translate(0 -6)" fill="rgba(43,39,35,.10)"/><path d="M-10,640 C91.7,636.7 330,624.2 600,620 C870,615.8 1441.7,615.8 1610,615 L1610,910 L-10,910 Z" fill="#8a9773"/>
+<path d="M-10,700 C400,680 900,690 1610,672" stroke="#8f8a83" stroke-width="18" stroke-linecap="round" fill="none"/>
+<path d="M-10,712 C108.3,709.7 430,701.7 700,698 C970,694.3 1458.3,691.3 1610,690 L1610,910 L-10,910 Z" transform="translate(0 -6)" fill="rgba(43,39,35,.10)"/><path d="M-10,712 C108.3,709.7 430,701.7 700,698 C970,694.3 1458.3,691.3 1610,690 L1610,910 L-10,910 Z" fill="#a5b08a"/>
+<g transform="translate(400 790) scale(1.2)"><rect x="-26" y="-20" width="5" height="20" fill="#2b2723"/><rect x="18" y="-20" width="5" height="20" fill="#2b2723"/><ellipse cx="0" cy="-34" rx="38" ry="22" fill="#f2eee6"/><circle cx="-24" cy="-44" r="14" fill="#f2eee6"/><circle cx="12" cy="-50" r="14" fill="#f2eee6"/><ellipse cx="40" cy="-42" rx="11" ry="14" fill="#2b2723"/></g>
+<g transform="translate(520 800) scale(0.7)"><rect x="-26" y="-20" width="5" height="20" fill="#2b2723"/><rect x="18" y="-20" width="5" height="20" fill="#2b2723"/><ellipse cx="0" cy="-34" rx="38" ry="22" fill="#f2eee6"/><circle cx="-24" cy="-44" r="14" fill="#f2eee6"/><circle cx="12" cy="-50" r="14" fill="#f2eee6"/><ellipse cx="40" cy="-42" rx="11" ry="14" fill="#2b2723"/></g>
+<g transform="translate(900 770) scale(1)"><rect x="-26" y="-20" width="5" height="20" fill="#2b2723"/><rect x="18" y="-20" width="5" height="20" fill="#2b2723"/><ellipse cx="0" cy="-34" rx="38" ry="22" fill="#f2eee6"/><circle cx="-24" cy="-44" r="14" fill="#f2eee6"/><circle cx="12" cy="-50" r="14" fill="#f2eee6"/><ellipse cx="40" cy="-42" rx="11" ry="14" fill="#2b2723"/></g>
+<path d="M1492,720 L1496.2,464 L1503.8,464 L1508,720 Z" fill="#f2eee6"/><rect x="1493.6" y="672" width="7" height="3.8" fill="#2b2723" opacity=".7"/><rect x="1493.6" y="620.8" width="7" height="3.8" fill="#2b2723" opacity=".7"/><rect x="1493.6" y="569.6" width="7" height="3.8" fill="#2b2723" opacity=".7"/><rect x="1493.6" y="518.4" width="7" height="3.8" fill="#2b2723" opacity=".7"/><ellipse cx="1477.6" cy="489.6" rx="64" ry="54.4" fill="#9fae78"/><ellipse cx="1519.2" cy="464" rx="64" ry="64" fill="#b7c48f"/><ellipse cx="1493.6" cy="416" rx="44.8" ry="38.4" fill="#b7c48f"/>
+<g class="anker" data-anker="fuglerede" transform="translate(1500 450)"/>
+<g class="anker" data-anker="blomster" transform="translate(700 860) scale(1.4)"/>
+</g>
+<g id="lys">
+<circle class="glod" cx="1210" cy="528.5" r="54.1" fill="url(#glod)"/>
+<rect class="vindu" x="1193.2" y="509.2" width="33.6" height="38.6"/>
+<path d="M1210,509.2 v38.6 M1193.2,528.5 h33.6" stroke="#3a2a22" stroke-width="2.4"/>
+<circle class="glod" cx="1330" cy="528.5" r="54.1" fill="url(#glod)"/>
+<rect class="vindu" x="1313.2" y="509.2" width="33.6" height="38.6"/>
+<path d="M1330,509.2 v38.6 M1313.2,528.5 h33.6" stroke="#3a2a22" stroke-width="2.4"/>
+</g>
+</svg>

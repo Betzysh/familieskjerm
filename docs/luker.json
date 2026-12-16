@@ -1,0 +1,113 @@
+{
+  "1": {
+    "type": "animasjon",
+    "animasjon": "nisse",
+    "tekst": "Julenissen tar en prøvetur! Nå er det bare 23 dager igjen."
+  },
+  "2": {
+    "type": "vits",
+    "tekst": "Hva sa den ene snømannen til den andre?",
+    "svar": "«Lukter det gulrot her?»"
+  },
+  "3": {
+    "type": "oppgave",
+    "tekst": "Tegn en nisse og heng tegningen på kjøleskapet."
+  },
+  "4": {
+    "type": "vits",
+    "tekst": "Hvorfor har julenissen så stor sekk?",
+    "svar": "Fordi han ikke får plass til alt i lomma!"
+  },
+  "5": {
+    "type": "animasjon",
+    "animasjon": "snøstorm",
+    "tekst": "Snøstorm i stua! Hvem klarer å telle til 20 før den stopper?"
+  },
+  "6": {
+    "type": "oppgave",
+    "tekst": "Gi alle i familien en god klem i dag."
+  },
+  "7": {
+    "type": "vits",
+    "tekst": "Hva er hvitt og går opp og ned?",
+    "svar": "En snøball i heisen!"
+  },
+  "8": {
+    "type": "oppgave",
+    "tekst": "Finn tre ting i huset som er røde."
+  },
+  "9": {
+    "type": "animasjon",
+    "animasjon": "brøytebil",
+    "tekst": "Brøytebilen kommer – vink til sjåføren!"
+  },
+  "10": {
+    "type": "oppgave",
+    "tekst": "Syng «Musevisa» sammen før kveldsmaten."
+  },
+  "11": {
+    "type": "vits",
+    "tekst": "Hvorfor gikk pepperkaka til legen?",
+    "svar": "Den følte seg litt smuldrete."
+  },
+  "12": {
+    "type": "animasjon",
+    "animasjon": "nordlys",
+    "tekst": "Nordlys! Det kalles også «aurora borealis»."
+  },
+  "13": {
+    "type": "oppgave",
+    "tekst": "Luciadagen! Lag et lite lystog gjennom stua."
+  },
+  "14": {
+    "type": "vits",
+    "tekst": "Hva kaller du en nisse som har mistet skjegget?",
+    "svar": "En glattbarbert nisse!"
+  },
+  "15": {
+    "type": "oppgave",
+    "tekst": "Lag en papirsnøflake og heng den i vinduet."
+  },
+  "16": {
+    "type": "animasjon",
+    "animasjon": "fyrverkeri",
+    "tekst": "Feiring! Bare åtte dager igjen til julaften."
+  },
+  "17": {
+    "type": "vits",
+    "tekst": "Hvilke dyr er best til å synge julesanger?",
+    "svar": "Rein-dyrene – de holder tonen rent!"
+  },
+  "18": {
+    "type": "oppgave",
+    "tekst": "Hjelp til med å dekke på bordet i dag."
+  },
+  "19": {
+    "type": "animasjon",
+    "animasjon": "snømann",
+    "tekst": "Snømannen danser! Kan du danse som han?"
+  },
+  "20": {
+    "type": "oppgave",
+    "tekst": "Ring eller send en hilsen til besteforeldre."
+  },
+  "21": {
+    "type": "vits",
+    "tekst": "Hvorfor kan ikke juletreet strikke?",
+    "svar": "Fordi det alltid mister nålene!"
+  },
+  "22": {
+    "type": "oppgave",
+    "tekst": "Velg kveldens julefilm."
+  },
+  "23": {
+    "type": "animasjon",
+    "animasjon": "nisse",
+    "tekst": "Lille julaften! Nissen sjekker lista én gang til."
+  },
+  "24": {
+    "type": "animasjon",
+    "animasjon": "fyrverkeri",
+    "tekst": "GOD JUL! I dag er det julaften!"
+  }
+}

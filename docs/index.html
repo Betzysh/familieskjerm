@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Familieskjerm</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="passepartout">
+      <div id="bilde" class="blekk-mork">
+        <div id="motiver"></div>
+        <canvas id="partikler" width="1472" height="828"></canvas>
+        <svg id="flaggranke" viewBox="0 0 1472 120" aria-hidden="true"></svg>
+
+        <div id="klokke">
+          <div id="tid">--:--</div>
+          <div id="dato"></div>
+        </div>
+
+        <!-- Adventskalender -->
+        <div id="advent" hidden>
+          <div class="a-topp"><span class="a-tittel">Adventskalender</span><span class="a-hjelp">Piltaster flytter · OK åpner · Tilbake lukker</span></div>
+          <div id="advent-grid"></div>
+          <div id="advent-msg"></div>
+        </div>
+        <div id="luke-view" hidden>
+          <div class="lv-head"><span id="lv-nr"></span><span id="lv-type"></span></div>
+          <div id="lv-text"></div>
+          <div id="lv-svar" hidden></div>
+          <div id="lv-hint"></div>
+        </div>
+      </div>
+
+      <div id="kreditt">Vær og sol: MET Norway (CC BY 4.0) · Kp: NOAA SWPC</div>
+      <div id="etikett">
+        <div class="kol venstre">
+          <div class="hoved" id="e-v1"></div>
+          <div class="detalj" id="e-v2"></div>
+          <div class="detalj" id="e-v3"></div>
+        </div>
+        <div class="kol hoyre">
+          <div class="hoved" id="e-h1"></div>
+          <div class="detalj" id="e-h2"></div>
+          <div class="detalj" id="e-h3"></div>
+        </div>
+      </div>
+      <div id="test-badge" hidden>Testmodus</div>
+    </div>
+
+    <div id="test-menu" hidden>
+      <h2>Testmeny</h2>
+      <div class="cols">
+        <div>
+          <label>Sesong
+            <select id="t-sesong">
+              <option value="auto">Automatisk (etter dato)</option>
+              <option value="jul">Jul</option><option value="vinter">Vinter</option><option value="paske">Påske</option>
+              <option value="var">Vår</option><option value="mai17">17. mai</option><option value="sommer">Sommer</option><option value="host">Høst</option>
+            </select>
+          </label>
+          <label>Motiv <select id="t-motiv"><option value="auto">Automatisk (bytter selv)</option></select></label>
+          <label>Tid på døgnet
+            <select id="t-fase">
+              <option value="auto">Automatisk (etter solen)</option>
+              <option value="morgen">Morgen</option><option value="dag">Dag</option><option value="skumring">Skumring</option><option value="natt">Natt</option>
+            </select>
+          </label>
+          <label>Vær på skjermen
+            <select id="t-vaer">
+              <option value="auto">Ekte vær fra Yr</option><option value="sno">Snø</option><option value="regn">Regn</option><option value="opphold">Opphold</option>
+            </select>
+          </label>
+        </div>
+        <div>
+          <label class="row"><input type="checkbox" id="t-usetime"> Bruk egen dato og klokkeslett</label>
+          <label>Dato og klokkeslett <input type="datetime-local" id="t-time"></label>
+          <label>Nattmodus
+            <select id="t-natt"><option value="auto">Automatisk (config.json)</option><option value="on">Alltid på</option><option value="off">Av</option></select>
+          </label>
+          <label>Kp-verdi (tom = ekte prognose) <input type="number" id="t-kp" min="0" max="9" step="1"></label>
+        </div>
+      </div>
+      <div class="buttons">
+        <button id="t-apply">Bruk</button>
+        <button id="t-reset">Tilbake til vanlig</button>
+        <button id="t-neste">Neste motiv</button>
+        <span class="skille"></span>
+        <select id="t-hvem"><option value="tilfeldig">Tilfeldig overraskelse</option></select>
+        <button id="t-overrask">Overrask meg</button>
+      </div>
+      <div id="t-status"></div>
+      <p class="hint">T eller Esc lukker menyen.</p>
+    </div>
+  </div>
+
+  <script src="themes.js"></script>
+  <script src="events.js"></script>
+  <script src="symbols.js"></script>
+  <script src="kilder.js"></script>
+  <script src="astro.js"></script>
+  <script src="etikett.js"></script>
+  <script src="effects.js"></script>
+  <script src="scenes.js"></script>
+  <script src="surprises.js"></script>
+  <script src="advent.js"></script>
+  <script src="advent-tv.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+/* Familieskjerm – innrammet kunsttrykk. Alt er tegnet for 1920x1080 og skaleres i app.js. */
+:root {
+  --ramme: #2b2723; --passepartout: #efe9df; --blekk: #2b2723; --lin: #efe9df; --dempet: #84796d;
+  --falu: #9b3b2e; --rav: #d99a45; --salvie: #97a68c; --blaa: #2e4466; --oker: #c9a24a; --cognac: #9a5a34;
+  --serif: Georgia, "Times New Roman", "DejaVu Serif", serif;
+  --sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", "DejaVu Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--ramme); overflow: hidden; cursor: none; }
+body.menu-open { cursor: default; }
+[hidden] { display: none !important; }
+
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: var(--ramme); }
+
+/* ---------- Ramme og passepartout ---------- */
+#passepartout {
+  position: absolute; inset: 22px; background: var(--passepartout);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35), inset 0 3px 14px rgba(0, 0, 0, .16);
+}
+#bilde {
+  position: absolute; left: 202px; top: 46px; width: 1472px; height: 828px; overflow: hidden; contain: strict;
+  background: #a8bccb;
+  box-shadow: 0 0 0 5px #f8f5ef, 0 0 0 6px rgba(43, 39, 35, .14);
+}
+#bilde::after { /* skråkant-skygge innerst i passepartouten */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 30;
+  box-shadow: inset 2px 3px 6px rgba(43, 39, 35, .22);
+}
+
+/* ---------- Motivene ---------- */
+#motiver, .motiv, .motiv > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.motiv { opacity: 0; transition: opacity 4s ease-in-out; will-change: opacity; }
+.motiv.synlig { opacity: 1; }
+.motiv .lag { overflow: hidden; }
+.m-skygge, .m-figurer { pointer-events: none; }
+.m-figurer { overflow: hidden; }
+.m-figurer .figur { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+.fase-morgen .m-skygge { background: rgba(240, 190, 160, .10); }
+.fase-skumring .m-skygge { background: rgba(40, 52, 88, .34); }
+.fase-natt .m-skygge { background: rgba(14, 22, 42, .56); }
+.motiv.nattmodus .m-skygge { background: rgba(10, 14, 28, .70); }
+
+.stjerner { opacity: 0; }
+.fase-skumring .stjerner { opacity: .35; }
+.fase-natt .stjerner { opacity: 1; }
+
+.motiv .vindu { fill: #4a5260; }
+.motiv:not(.fase-dag) .vindu { fill: #f2c46d; }
+.motiv.nattmodus .vindu { fill: #f6ad55; }
+.fase-dag .glod { display: none; }
+.motiv.nattmodus .glod { opacity: 1; }
+.fase-dag .kun-morkt, .fase-morgen .kun-morkt { display: none; }
+.motiv:not(.sesong-jul) .kun-jul { display: none; }
+
+/* Rolige bakgrunnsanimasjoner – kjører bare når scenemotoren har slått dem på (.on). */
+.puff { opacity: 0; }
+.anim.on .puff { transform-box: fill-box; transform-origin: center; animation: royk 7s steps(21) infinite; }
+.anim.on .p2 { animation-delay: -2.33s; }
+.anim.on .p3 { animation-delay: -4.66s; }
+@keyframes royk {
+  0% { transform: translate(0, 0) scale(.6); opacity: 0; }
+  12% { opacity: .85; }
+  100% { transform: translate(22px, -80px) scale(2.4); opacity: 0; }
+}
+.anim.on .vinkearm { transform-box: fill-box; transform-origin: 0% 100%; animation: vink 3.2s steps(5) infinite; }
+@keyframes vink { 0%, 45%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-24deg); } 20% { transform: rotate(6deg); } }
+.anim.on .blink-a { animation: blink 2.4s steps(1) infinite; }
+.anim.on .blink-b { animation: blink 2.4s steps(1) -1.2s infinite; }
+@keyframes blink { 0% { opacity: 1; } 50% { opacity: .35; } }
+.anim.on .sveip { animation: sveip 9s steps(24) infinite; }
+@keyframes sveip {
+  0%, 100% { transform: scaleX(1); opacity: .9; } 25% { transform: scaleX(.04); opacity: .25; }
+  50% { transform: scaleX(-1); opacity: .9; } 75% { transform: scaleX(-.04); opacity: .25; }
+}
+.anim.on .gli { animation: gli 120s steps(240) infinite alternate; }
+@keyframes gli { from { transform: translateX(0); } to { transform: translateX(420px); } }
+.anim.on .band { animation: band 16s steps(64) infinite alternate; }
+.anim.on .b2 { animation-duration: 21s; animation-delay: -8s; }
+@keyframes band { from { transform: translateX(-50px); opacity: .65; } to { transform: translateX(50px); opacity: 1; } }
+.anim.on .vai { transform-box: fill-box; transform-origin: 0% 50%; animation: vai 3.4s steps(10) infinite; }
+@keyframes vai { 0%, 100% { transform: skewY(-4deg) scaleX(.96); } 50% { transform: skewY(4deg) scaleX(1); } }
+.anim.on .flamme { transform-box: fill-box; transform-origin: 50% 100%; animation: flamme 1.7s steps(10) infinite alternate; }
+.anim.on .f2 { animation-duration: 1.25s; animation-delay: -.5s; }
+.anim.on .f3 { animation-duration: 2.1s; animation-delay: -.9s; }
+@keyframes flamme { from { transform: scale(1, 1) skewX(0); } to { transform: scale(.9, 1.14) skewX(3deg); } }
+
+/* Ekte nordlys (Kp høy og mørkt): myke grønne og lilla slør bak landskapet. */
+.m-nordlys { pointer-events: none; }
+#stage:not(.nordlys-pa) .m-nordlys { display: none; }
+.m-nordlys { animation: inn 6s ease-in; }
+@keyframes inn { from { opacity: 0; } to { opacity: 1; } }
+.nb { position: absolute; left: -10%; top: 0; width: 120%; height: 62%; }
+.nb1 { background: radial-gradient(ellipse 42% 30% at 62% 52%, rgba(150, 215, 175, .55), transparent 70%),
+  radial-gradient(ellipse 28% 22% at 30% 44%, rgba(150, 215, 175, .35), transparent 70%); animation: nb 18s ease-in-out infinite alternate; }
+.nb2 { background: radial-gradient(ellipse 38% 20% at 72% 34%, rgba(177, 154, 214, .42), transparent 70%); animation: nb 24s ease-in-out -8s infinite alternate; }
+@keyframes nb { from { transform: translateX(-4%) scaleY(1); } to { transform: translateX(4%) scaleY(1.25); } }
+
+/* ---------- Nedbør, feiring og klokke ---------- */
+#partikler { position: absolute; left: 0; top: 0; width: 1472px; height: 828px; pointer-events: none; z-index: 5; }
+#flaggranke { position: absolute; left: 0; top: 0; width: 1472px; height: 120px; z-index: 6; pointer-events: none;
+  transform: translateY(-130px); transition: transform 2.5s ease-out; }
+#flaggranke.pa { transform: translateY(0); }
+#flaggranke .svai { transform-box: view-box; transform-origin: 736px 0; animation: svai 6s ease-in-out infinite alternate; }
+@keyframes svai { from { transform: rotate(-.6deg); } to { transform: rotate(.6deg); } }
+
+#klokke { position: absolute; left: 66px; top: 40px; z-index: 8; transition: color 3s; }
+#tid { font-family: var(--serif); font-size: 176px; line-height: .92; letter-spacing: -.01em; }
+#dato { font-family: var(--sans); font-size: 22px; letter-spacing: .32em; text-transform: uppercase; margin-top: 18px; padding-left: 6px; }
+.blekk-mork #klokke { color: var(--blekk); }
+.blekk-mork #dato { color: rgba(43, 39, 35, .72); }
+.blekk-lys #klokke { color: #f3eee5; text-shadow: 0 1px 22px rgba(10, 14, 28, .35); }
+.blekk-lys #dato { color: rgba(243, 238, 229, .8); }
+
+/* ---------- Etiketten på passepartouten ---------- */
+#etikett { position: absolute; left: 202px; top: 898px; width: 1472px; height: 128px; display: flex; justify-content: space-between;
+  transition: opacity 4s; }
+.kol { overflow: hidden; }
+.venstre { width: 800px; }
+.hoyre { width: 640px; text-align: right; }
+.hoved { font-family: var(--serif); font-size: 38px; line-height: 50px; color: var(--blekk); white-space: nowrap; }
+.detalj { font-family: var(--sans); font-size: 19px; line-height: 34px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--dempet); white-space: nowrap; }
+.detalj.fest { font-family: var(--serif); font-style: italic; font-size: 28px; letter-spacing: 0; text-transform: none; color: var(--falu); }
+#stage.natt #etikett { opacity: .35; }
+#kreditt { position: absolute; right: 202px; top: 17px; font-family: var(--sans); font-size: 11px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--dempet); opacity: .55; white-space: nowrap; }
+#stage.natt #kreditt { opacity: .2; }
+#test-badge { position: absolute; right: 202px; top: 14px; font-family: var(--sans); font-size: 14px; letter-spacing: .3em;
+  text-transform: uppercase; color: var(--falu); }
+
+/* ---------- Adventskalender ---------- */
+#advent { position: absolute; inset: 50px 110px; z-index: 20; background: rgba(246, 242, 234, .97); padding: 26px 40px;
+  box-shadow: 0 12px 40px rgba(20, 16, 12, .28); }
+.a-topp { display: flex; align-items: baseline; }
+.a-tittel { font-family: var(--serif); font-size: 44px; color: var(--blekk); }
+.a-hjelp { margin-left: auto; font-family: var(--sans); font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: var(--dempet); }
+#advent-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 22px; }
+.door { position: relative; height: 128px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 54px; color: #f3eee5; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .12); }
+.door:nth-child(5n+1) { background: var(--falu); } .door:nth-child(5n+2) { background: #73846c; }
+.door:nth-child(5n+3) { background: var(--blaa); } .door:nth-child(5n+4) { background: #b8913f; } .door:nth-child(5n) { background: var(--cognac); }
+.door.locked { opacity: .38; }
+.door.opened { background: #e6dfd2 !important; color: var(--falu); box-shadow: inset 0 0 0 2px #cdc3b2; }
+.door.today::after { content: ""; position: absolute; bottom: 14px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--rav); }
+.door.focus { outline: 5px solid var(--blekk); outline-offset: 4px; }
+.door.shake { animation: shake .4s; }
+.door.swing { animation: swing .7s ease-in forwards; transform-origin: left center; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes swing { to { transform: perspective(600px) rotateY(-75deg); } }
+#advent-msg { min-height: 30px; margin-top: 16px; text-align: center; font-family: var(--sans); font-size: 20px; letter-spacing: .08em; color: var(--falu); }
+
+#luke-view { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 980px; z-index: 25;
+  background: #f6f2ea; padding: 44px 64px 36px; text-align: center; box-shadow: 0 16px 50px rgba(20, 16, 12, .32); }
+.lv-head { display: flex; justify-content: space-between; font-family: var(--sans); font-size: 17px; letter-spacing: .24em; text-transform: uppercase; color: var(--dempet); }
+#lv-text { font-family: var(--serif); font-size: 46px; line-height: 1.25; color: var(--blekk); margin: 26px 0 18px; }
+#lv-svar { font-family: var(--serif); font-style: italic; font-size: 42px; color: var(--falu); margin-bottom: 8px; }
+#lv-hint { font-family: var(--sans); font-size: 15px; letter-spacing: .22em; text-transform: uppercase; color: var(--dempet); margin-top: 18px; }
+#luke-view.banner { top: auto; bottom: 36px; transform: translateX(-50%); width: 1180px; padding: 20px 40px; }
+#luke-view.banner #lv-text { font-size: 34px; margin: 8px 0; }
+
+/* ---------- Testmeny ---------- */
+#test-menu { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 1240px; z-index: 100;
+  background: #f6f2ea; color: var(--blekk); padding: 30px 40px; font-family: var(--sans); font-size: 19px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .45); }
+#test-menu h2 { font-family: var(--serif); font-weight: normal; font-size: 36px; margin: 0 0 10px; }
+#test-menu .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+#test-menu label { display: block; margin: 10px 0; }
+#test-menu label.row { display: flex; gap: 10px; align-items: center; }
+#test-menu select, #test-menu input[type=number], #test-menu input[type=datetime-local] { display: block; width: 100%; margin-top: 4px;
+  font: inherit; padding: 6px 10px; background: #fff; border: 1px solid #c9bfae; color: var(--blekk); }
+#test-menu .buttons { display: flex; gap: 12px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+#test-menu .skille { flex: 1; }
+#test-menu #t-hvem { width: auto; display: inline-block; margin: 0; }
+#test-menu button { font: inherit; padding: 10px 18px; background: var(--blekk); color: var(--lin); border: 0; cursor: pointer; }
+#test-menu button:focus, #test-menu select:focus, #test-menu input:focus { outline: 3px solid var(--rav); outline-offset: 2px; }
+#t-status { margin-top: 16px; font-size: 15px; line-height: 1.6; color: #5d554c; }
+#t-status .bad { color: var(--falu); }
+#test-menu .hint { margin: 10px 0 0; font-size: 14px; color: var(--dempet); }
+
+/* ---------- Redusert bevegelse ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .anim.on *, .anim.on, .nb, #flaggranke .svai, .m-nordlys { animation: none !important; }
+  .motiv { transition-duration: 1.2s; }
+  #flaggranke { transition: none; }
+}

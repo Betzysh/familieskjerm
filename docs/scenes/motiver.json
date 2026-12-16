@@ -1,0 +1,279 @@
+{
+  "motiver": [
+    {
+      "id": "17mai/bryggen",
+      "sesong": "17mai",
+      "navn": "Bryggen",
+      "fil": "scenes/17mai/bryggen.svg",
+      "overraskelser": [
+        "barnetog",
+        "korps"
+      ]
+    },
+    {
+      "id": "17mai/gata",
+      "sesong": "17mai",
+      "navn": "Hovedgata",
+      "fil": "scenes/17mai/gata.svg",
+      "overraskelser": [
+        "barnetog",
+        "korps"
+      ]
+    },
+    {
+      "id": "17mai/parken",
+      "sesong": "17mai",
+      "navn": "Parken",
+      "fil": "scenes/17mai/parken.svg",
+      "overraskelser": [
+        "barnetog",
+        "korps"
+      ]
+    },
+    {
+      "id": "17mai/skolen",
+      "sesong": "17mai",
+      "navn": "Skolen",
+      "fil": "scenes/17mai/skolen.svg",
+      "overraskelser": [
+        "barnetog",
+        "korps"
+      ]
+    },
+    {
+      "id": "host/eplehagen",
+      "sesong": "host",
+      "navn": "Eplehagen",
+      "fil": "scenes/host/eplehagen.svg",
+      "overraskelser": [
+        "ekorn",
+        "lov",
+        "drage"
+      ]
+    },
+    {
+      "id": "host/jordet",
+      "sesong": "host",
+      "navn": "Jordet",
+      "fil": "scenes/host/jordet.svg",
+      "overraskelser": [
+        "ekorn",
+        "lov",
+        "drage"
+      ]
+    },
+    {
+      "id": "host/skogen",
+      "sesong": "host",
+      "navn": "Skogen",
+      "fil": "scenes/host/skogen.svg",
+      "overraskelser": [
+        "ekorn",
+        "lov",
+        "drage"
+      ]
+    },
+    {
+      "id": "host/vannet",
+      "sesong": "host",
+      "navn": "Vannet",
+      "fil": "scenes/host/vannet.svg",
+      "overraskelser": [
+        "ekorn",
+        "lov",
+        "drage"
+      ]
+    },
+    {
+      "id": "jul/huset-i-lia",
+      "sesong": "jul",
+      "navn": "Huset i lia",
+      "fil": "scenes/jul/huset-i-lia.svg",
+      "overraskelser": [
+        "nisse-tre",
+        "katt-vindu",
+        "broytebil"
+      ]
+    },
+    {
+      "id": "jul/julegata",
+      "sesong": "jul",
+      "navn": "Julegata",
+      "fil": "scenes/jul/julegata.svg",
+      "overraskelser": [
+        "nisse-pipe",
+        "hundelufter"
+      ]
+    },
+    {
+      "id": "natt/peis",
+      "sesong": "natt",
+      "navn": "Peisen",
+      "fil": "scenes/natt/peis.svg",
+      "overraskelser": []
+    },
+    {
+      "id": "paaske/fjellhytta",
+      "sesong": "paaske",
+      "navn": "Fjellhytta",
+      "fil": "scenes/paaske/fjellhytta.svg",
+      "overraskelser": [
+        "kylling",
+        "paaskehare"
+      ]
+    },
+    {
+      "id": "paaske/gaarden",
+      "sesong": "paaske",
+      "navn": "Gården",
+      "fil": "scenes/paaske/gaarden.svg",
+      "overraskelser": [
+        "kylling",
+        "paaskehare"
+      ]
+    },
+    {
+      "id": "paaske/paaskeliljer",
+      "sesong": "paaske",
+      "navn": "Påskeliljer",
+      "fil": "scenes/paaske/paaskeliljer.svg",
+      "overraskelser": [
+        "kylling",
+        "paaskehare"
+      ]
+    },
+    {
+      "id": "paaske/skiloypa",
+      "sesong": "paaske",
+      "navn": "Skiløypa",
+      "fil": "scenes/paaske/skiloypa.svg",
+      "overraskelser": [
+        "kylling",
+        "paaskehare"
+      ]
+    },
+    {
+      "id": "sommer/brygga",
+      "sesong": "sommer",
+      "navn": "Brygga",
+      "fil": "scenes/sommer/brygga.svg",
+      "overraskelser": [
+        "maaker",
+        "hval",
+        "is"
+      ]
+    },
+    {
+      "id": "sommer/fyret-om-sommeren",
+      "sesong": "sommer",
+      "navn": "Fyret om sommeren",
+      "fil": "scenes/sommer/fyret-om-sommeren.svg",
+      "overraskelser": [
+        "maaker",
+        "hval",
+        "is"
+      ]
+    },
+    {
+      "id": "sommer/skjaergarden",
+      "sesong": "sommer",
+      "navn": "Skjærgården",
+      "fil": "scenes/sommer/skjaergarden.svg",
+      "overraskelser": [
+        "maaker",
+        "hval",
+        "is"
+      ]
+    },
+    {
+      "id": "sommer/stranda",
+      "sesong": "sommer",
+      "navn": "Stranda",
+      "fil": "scenes/sommer/stranda.svg",
+      "overraskelser": [
+        "maaker",
+        "hval",
+        "is"
+      ]
+    },
+    {
+      "id": "vaar/bjorkelia",
+      "sesong": "vaar",
+      "navn": "Bjørkelia",
+      "fil": "scenes/vaar/bjorkelia.svg",
+      "overraskelser": [
+        "fuglerede",
+        "blomster"
+      ]
+    },
+    {
+      "id": "vaar/elva",
+      "sesong": "vaar",
+      "navn": "Elva",
+      "fil": "scenes/vaar/elva.svg",
+      "overraskelser": [
+        "fuglerede",
+        "blomster"
+      ]
+    },
+    {
+      "id": "vaar/hagen",
+      "sesong": "vaar",
+      "navn": "Hagen",
+      "fil": "scenes/vaar/hagen.svg",
+      "overraskelser": [
+        "fuglerede",
+        "blomster"
+      ]
+    },
+    {
+      "id": "vaar/lammene",
+      "sesong": "vaar",
+      "navn": "Lammene",
+      "fil": "scenes/vaar/lammene.svg",
+      "overraskelser": [
+        "fuglerede",
+        "blomster"
+      ]
+    },
+    {
+      "id": "vinter/akebakken",
+      "sesong": "vinter",
+      "navn": "Akebakken",
+      "fil": "scenes/vinter/akebakken.svg",
+      "overraskelser": [
+        "aking",
+        "nisse-bakke"
+      ]
+    },
+    {
+      "id": "vinter/elgen-ved-vannet",
+      "sesong": "vinter",
+      "navn": "Elgen ved vannet",
+      "fil": "scenes/vinter/elgen-ved-vannet.svg",
+      "overraskelser": [
+        "rev-tre",
+        "hare"
+      ]
+    },
+    {
+      "id": "vinter/fyret-ved-fjorden",
+      "sesong": "vinter",
+      "navn": "Fyret ved fjorden",
+      "fil": "scenes/vinter/fyret-ved-fjorden.svg",
+      "overraskelser": [
+        "sel"
+      ]
+    },
+    {
+      "id": "vinter/nordlys-over-fjellet",
+      "sesong": "vinter",
+      "navn": "Nordlys over fjellet",
+      "fil": "scenes/vinter/nordlys-over-fjellet.svg",
+      "overraskelser": [
+        "ugle",
+        "rein"
+      ]
+    }
+  ]
+}

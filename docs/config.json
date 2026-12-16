@@ -1,0 +1,56 @@
+{
+  "sted": {
+    "navn": "Kristiansand",
+    "lat": 58.1467,
+    "lon": 7.9956,
+    "tidssone": "Europe/Oslo"
+  },
+  "motivIntervallMinutter": 60,
+  "overraskelser": {
+    "minMinutter": 1,
+    "maksMinutter": 5
+  },
+  "nattmodus": {
+    "fra": "21:00",
+    "til": "06:30",
+    "peis": true
+  },
+  "nordlys": {
+    "kpTerskel": 5
+  },
+  "bursdager": [
+    {
+      "navn": "Mamma",
+      "dato": "1990-01-02"
+    },
+    {
+      "navn": "Stella",
+      "dato": "2020-04-09"
+    },
+    {
+      "navn": "Nora",
+      "dato": "2022-10-16"
+    },
+    {
+      "navn": "Pappa",
+      "dato": "1983-11-07"
+    }
+  ],
+  "ferier": [
+    {
+      "navn": "Vinterferie",
+      "fra": "2027-02-22",
+      "til": "2027-02-26"
+    },
+    {
+      "navn": "Påskeferie",
+      "fra": "2027-03-22",
+      "til": "2027-03-29"
+    },
+    {
+      "navn": "Sommerferie",
+      "fra": "2027-06-19",
+      "til": "2027-08-15"
+    }
+  ]
+}

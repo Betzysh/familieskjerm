@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" data-navn="Skjærgården" data-overraskelser="maaker hval is">
+<title>Skjærgården</title>
+<defs>
+<radialGradient id="glod"><stop offset="0" stop-color="#f6c46a" stop-opacity=".6"/><stop offset="1" stop-color="#f6c46a" stop-opacity="0"/></radialGradient>
+<linearGradient id="straale"><stop offset="0" stop-color="#f8e2a8" stop-opacity=".75"/><stop offset="1" stop-color="#f8e2a8" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="land">
+<g class="anker" data-anker="maaker" transform="translate(-160 300)" data-dx="1920" data-dy="-40" data-tid="18"/>
+<path d="M-10,540 C75,538.3 230,530.8 500,530 C770,529.2 1425,534.2 1610,535 L1610,910 L-10,910 Z" fill="#8ea3b2"/>
+<rect x="-10" y="545" width="1620" height="375" fill="#6f8799"/><rect x="0" y="563" width="120" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="377" y="589" width="180" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="754" y="615" width="240" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="1131" y="641" width="120" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="208" y="667" width="180" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="585" y="693" width="240" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="962" y="719" width="120" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="39" y="745" width="180" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="416" y="771" width="240" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/>
+<g class="anker" data-anker="hval" transform="translate(1180 574) scale(0.6)"/>
+<rect x="1000" y="574" width="400" height="30" fill="#6f8799"/>
+<g class="anim" data-anim="gli"><g class="gli"><g transform="translate(560 640) scale(0.8)"><path d="M-60,0 L60,0 L44,18 L-46,18 Z" fill="#2e4466"/><rect x="-2" y="-120" width="4" height="120" fill="#2b2723"/><path d="M4,-116 L4,-8 L62,-8 Z" fill="#f2eee6"/><path d="M-4,-104 L-4,-8 L-50,-8 Z" fill="#e3dccf"/></g></g></g>
+<path d="M-10,700 C100,620 300,600 520,640 C640,662 700,720 760,780 L-10,800 Z" fill="#8f8a83"/>
+<rect x="120" y="520" width="200" height="120" fill="#f2eee6"/><rect x="134" y="520" width="1.6" height="120" fill="rgba(43,39,35,.08)"/><rect x="148" y="520" width="1.6" height="120" fill="rgba(43,39,35,.08)"/><rect x="162" y="520" width="1.6" height="120" fill="rgba(43,39,35,.08)"/><rect x="176" y="520" width="1.6" height="120" fill="rgba(43,39,35,.08)"/><rect x="190" y="520" width="1.6" height="120" fill="rgba(43,39,35,.08)"/><rect x="204" y="520" width="1.6" height="120" fill="rgba(43,39,35,.08)"/><rect x="218" y="520" width="1.6" height="120" fill="rgba(43,39,35,.08)"/><rect x="232" y="520" width="1.6" height="120" fill="rgba(43,39,35,.08)"/><rect x="246" y="520" width="1.6" height="120" fill="rgba(43,39,35,.08)"/><rect x="260" y="520" width="1.6" height="120" fill="rgba(43,39,35,.08)"/><rect x="274" y="520" width="1.6" height="120" fill="rgba(43,39,35,.08)"/><rect x="288" y="520" width="1.6" height="120" fill="rgba(43,39,35,.08)"/><rect x="302" y="520" width="1.6" height="120" fill="rgba(43,39,35,.08)"/><path d="M108,520 L220,448 L332,520 Z" fill="#9b3b2e"/><rect x="216" y="574" width="24" height="66" fill="#2b2723"/>
+<path d="M900,620 C1000,580 1200,570 1300,600 C1400,620 1500,600 1610,610 L1610,700 L900,700 Z" fill="#716c66"/>
+<rect x="1250" y="520" width="160" height="90" fill="#9b3b2e"/><rect x="1264" y="520" width="1.6" height="90" fill="rgba(43,39,35,.08)"/><rect x="1278" y="520" width="1.6" height="90" fill="rgba(43,39,35,.08)"/><rect x="1292" y="520" width="1.6" height="90" fill="rgba(43,39,35,.08)"/><rect x="1306" y="520" width="1.6" height="90" fill="rgba(43,39,35,.08)"/><rect x="1320" y="520" width="1.6" height="90" fill="rgba(43,39,35,.08)"/><rect x="1334" y="520" width="1.6" height="90" fill="rgba(43,39,35,.08)"/><rect x="1348" y="520" width="1.6" height="90" fill="rgba(43,39,35,.08)"/><rect x="1362" y="520" width="1.6" height="90" fill="rgba(43,39,35,.08)"/><rect x="1376" y="520" width="1.6" height="90" fill="rgba(43,39,35,.08)"/><rect x="1390" y="520" width="1.6" height="90" fill="rgba(43,39,35,.08)"/><path d="M1240.4,520 L1330,462.4 L1419.6,520 Z" fill="#2b2723"/><rect x="1274" y="560.5" width="19.2" height="49.5" fill="#2b2723"/>
+<path d="M-10,800 C300,770 600,790 900,820 L900,910 L-10,910 Z" fill="#716c66"/><path d="M-10,830 C300,800 600,815 880,845" stroke="#8f8a83" stroke-width="3" fill="none"/>
+<g class="anker" data-anker="is" transform="translate(300 818) scale(1.8)"/>
+</g>
+<g id="lys">
+<circle class="glod" cx="176" cy="574" r="45.1" fill="url(#glod)"/>
+<rect class="vindu" x="162" y="557.9" width="28" height="32.2"/>
+<path d="M176,557.9 v32.2 M162,574 h28" stroke="#3a2a22" stroke-width="2"/>
+<circle class="glod" cx="268" cy="574" r="45.1" fill="url(#glod)"/>
+<rect class="vindu" x="254" y="557.9" width="28" height="32.2"/>
+<path d="M268,557.9 v32.2 M254,574 h28" stroke="#3a2a22" stroke-width="2"/>
+<circle class="glod" cx="1330" cy="560.5" r="36.1" fill="url(#glod)"/>
+<rect class="vindu" x="1318.8" y="547.6" width="22.4" height="25.8"/>
+<path d="M1330,547.6 v25.8 M1318.8,560.5 h22.4" stroke="#3a2a22" stroke-width="1.6"/>
+</g>
+</svg>

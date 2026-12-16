@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" data-navn="Brygga" data-overraskelser="maaker hval is">
+<title>Brygga</title>
+<defs>
+<radialGradient id="glod"><stop offset="0" stop-color="#f6c46a" stop-opacity=".6"/><stop offset="1" stop-color="#f6c46a" stop-opacity="0"/></radialGradient>
+<linearGradient id="straale"><stop offset="0" stop-color="#f8e2a8" stop-opacity=".75"/><stop offset="1" stop-color="#f8e2a8" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="land">
+<g class="anker" data-anker="maaker" transform="translate(-160 300)" data-dx="1920" data-dy="-40" data-tid="18"/>
+<path d="M-10,520 C75,515 315,490 500,490 C685,490 915,518.3 1100,520 C1285,521.7 1525,503.3 1610,500 L1610,910 L-10,910 Z" fill="#73846c"/>
+<rect x="-10" y="540" width="1620" height="380" fill="#6f8799"/><rect x="0" y="558" width="120" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="377" y="584" width="180" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="754" y="610" width="240" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="1131" y="636" width="120" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="208" y="662" width="180" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="585" y="688" width="240" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="962" y="714" width="120" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="39" y="740" width="180" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="416" y="766" width="240" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/>
+<g class="anker" data-anker="hval" transform="translate(700 572) scale(0.55)"/>
+<rect x="560" y="572" width="300" height="26" fill="#6f8799"/>
+<rect x="1100" y="530" width="280" height="130" fill="#9b3b2e"/><rect x="1114" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1128" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1142" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1156" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1170" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1184" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1198" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1212" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1226" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1240" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1254" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1268" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1282" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1296" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1310" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1324" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1338" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1352" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><rect x="1366" y="530" width="1.6" height="130" fill="rgba(43,39,35,.08)"/><path d="M1083.2,530 L1240,429.2 L1396.8,530 Z" fill="#2b2723"/><rect x="1156" y="590" width="33.6" height="70" fill="#2b2723"/>
+<rect x="1080" y="660" width="320" height="16" fill="#b48a5c"/><rect x="1100" y="676" width="10" height="80" fill="#8f6a43"/><rect x="1200" y="676" width="10" height="80" fill="#8f6a43"/><rect x="1300" y="676" width="10" height="80" fill="#8f6a43"/><rect x="1380" y="676" width="10" height="80" fill="#8f6a43"/>
+<path d="M-10,780 L900,760 L900,790 L-10,812 Z" fill="#b48a5c"/><rect x="60" y="778.8" width="12" height="120" fill="#8f6a43"/><rect x="300" y="774" width="12" height="120" fill="#8f6a43"/><rect x="540" y="769.2" width="12" height="120" fill="#8f6a43"/><rect x="780" y="764.4" width="12" height="120" fill="#8f6a43"/>
+<g transform="translate(1000 740) scale(1)"><path d="M-50,0 L50,0 L38,14 L-40,14 Z" fill="#f2eee6"/><path d="M-50,0 L50,0 L46,4 L-47,4 Z" fill="#f2eee6"/></g>
+<g class="anker" data-anker="is" transform="translate(420 770) scale(1.8)"/>
+</g>
+<g id="lys">
+<circle class="glod" cx="1310" cy="588.5" r="54.7" fill="url(#glod)"/>
+<rect class="vindu" x="1293" y="569" width="34" height="39.1"/>
+<path d="M1310,569 v39.1 M1293,588.5 h34" stroke="#3a2a22" stroke-width="2.4"/>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" data-navn="Eplehagen" data-overraskelser="ekorn lov drage">
+<title>Eplehagen</title>
+<defs>
+<radialGradient id="glod"><stop offset="0" stop-color="#f6c46a" stop-opacity=".6"/><stop offset="1" stop-color="#f6c46a" stop-opacity="0"/></radialGradient>
+<linearGradient id="straale"><stop offset="0" stop-color="#f8e2a8" stop-opacity=".75"/><stop offset="1" stop-color="#f8e2a8" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="land">
+<g class="anker" data-anker="drage" transform="translate(1180 700) scale(1)"/>
+<path d="M-10,560 C91.7,555.8 330,537 600,535 C870,533 1441.7,545.8 1610,548 L1610,910 L-10,910 Z" transform="translate(0 -6)" fill="rgba(43,39,35,.10)"/><path d="M-10,560 C91.7,555.8 330,537 600,535 C870,533 1441.7,545.8 1610,548 L1610,910 L-10,910 Z" fill="#a8843a"/>
+<rect x="882" y="420.4" width="20.8" height="74.9" fill="#716c66"/><g class="anim royk" data-anim="royk" transform="translate(892.4 420.4) scale(1)"><circle class="puff p1" cx="0" cy="-6" r="9" fill="#e3dccf"/><circle class="puff p2" cx="0" cy="-6" r="9" fill="#e3dccf"/><circle class="puff p3" cx="0" cy="-6" r="9" fill="#e3dccf"/></g><rect x="700" y="500" width="260" height="140" fill="#9b3b2e"/><rect x="714" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="728" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="742" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="756" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="770" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="784" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="798" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="812" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="826" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="840" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="854" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="868" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="882" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="896" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="910" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="924" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><rect x="938" y="500" width="1.6" height="140" fill="rgba(43,39,35,.08)"/><path d="M684.4,500 L830,406.4 L975.6,500 Z" fill="#2b2723"/><rect x="798.8" y="570" width="31.2" height="70" fill="#2b2723"/>
+<path d="M-10,650 C108.3,647.7 430,637.7 700,636 C970,634.3 1458.3,639.3 1610,640 L1610,910 L-10,910 Z" transform="translate(0 -6)" fill="rgba(43,39,35,.10)"/><path d="M-10,650 C108.3,647.7 430,637.7 700,636 C970,634.3 1458.3,639.3 1610,640 L1610,910 L-10,910 Z" fill="#8a9773"/>
+<path d="M237.2,760 L243.6,600 L256.4,600 L262.8,760 Z" fill="#8f6a43"/><circle cx="195.6" cy="568" r="76.8" fill="#73846c"/><circle cx="307.6" cy="561.6" r="80" fill="#73846c"/><circle cx="250" cy="504" r="96" fill="#97a68c"/><circle cx="186" cy="561.6" r="11.2" fill="#9b3b2e"/><circle cx="282" cy="472" r="11.2" fill="#9b3b2e"/><circle cx="320.4" cy="536" r="11.2" fill="#9b3b2e"/><circle cx="234" cy="529.6" r="11.2" fill="#9b3b2e"/><circle cx="339.6" cy="584" r="11.2" fill="#9b3b2e"/><circle cx="160.4" cy="600" r="11.2" fill="#9b3b2e"/><circle cx="266" cy="584" r="11.2" fill="#9b3b2e"/>
+<path d="M1388,760 L1394,610 L1406,610 L1412,760 Z" fill="#8f6a43"/><circle cx="1349" cy="580" r="72" fill="#73846c"/><circle cx="1454" cy="574" r="75" fill="#73846c"/><circle cx="1400" cy="520" r="90" fill="#97a68c"/><circle cx="1340" cy="574" r="10.5" fill="#9b3b2e"/><circle cx="1430" cy="490" r="10.5" fill="#9b3b2e"/><circle cx="1466" cy="550" r="10.5" fill="#9b3b2e"/><circle cx="1385" cy="544" r="10.5" fill="#9b3b2e"/><circle cx="1484" cy="595" r="10.5" fill="#9b3b2e"/><circle cx="1316" cy="610" r="10.5" fill="#9b3b2e"/><circle cx="1415" cy="595" r="10.5" fill="#9b3b2e"/>
+<path d="M1160,760 l30,-10 l20,40 l-36,6 Z" fill="#b48a5c"/>
+<path d="M-10,770 C125,767 530,753.7 800,752 C1070,750.3 1475,758.7 1610,760 L1610,910 L-10,910 Z" transform="translate(0 -6)" fill="rgba(43,39,35,.10)"/><path d="M-10,770 C125,767 530,753.7 800,752 C1070,750.3 1475,758.7 1610,760 L1610,910 L-10,910 Z" fill="#a5b08a"/>
+<g class="anker" data-anker="ekorn" transform="translate(1700 830) scale(1.5)" data-dx="-1300" data-tid="10"/>
+<g class="anker" data-anker="lov" transform="translate(-150 600)" data-dx="1950" data-dy="120" data-tid="12"/>
+</g>
+<g id="lys">
+<circle class="glod" cx="752" cy="563" r="54.7" fill="url(#glod)"/>
+<rect class="vindu" x="735" y="543.5" width="34" height="39.1"/>
+<path d="M752,543.5 v39.1 M735,563 h34" stroke="#3a2a22" stroke-width="2.4"/>
+<circle class="glod" cx="830" cy="563" r="54.7" fill="url(#glod)"/>
+<rect class="vindu" x="813" y="543.5" width="34" height="39.1"/>
+<path d="M830,543.5 v39.1 M813,563 h34" stroke="#3a2a22" stroke-width="2.4"/>
+<circle class="glod" cx="908" cy="563" r="54.7" fill="url(#glod)"/>
+<rect class="vindu" x="891" y="543.5" width="34" height="39.1"/>
+<path d="M908,543.5 v39.1 M891,563 h34" stroke="#3a2a22" stroke-width="2.4"/>
+</g>
+</svg>

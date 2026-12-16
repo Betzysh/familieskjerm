@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" data-navn="Fyret om sommeren" data-overraskelser="maaker hval is">
+<title>Fyret om sommeren</title>
+<defs>
+<radialGradient id="glod"><stop offset="0" stop-color="#f6c46a" stop-opacity=".6"/><stop offset="1" stop-color="#f6c46a" stop-opacity="0"/></radialGradient>
+<linearGradient id="straale"><stop offset="0" stop-color="#f8e2a8" stop-opacity=".75"/><stop offset="1" stop-color="#f8e2a8" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="land">
+<g class="anker" data-anker="maaker" transform="translate(-160 300)" data-dx="1920" data-dy="-40" data-tid="18"/>
+<path d="M-10,560 C108.3,558 430,548.8 700,548 C970,547.2 1458.3,553.8 1610,555 L1610,910 L-10,910 Z" fill="#8ea3b2"/>
+<rect x="-10" y="570" width="1620" height="350" fill="#6f8799"/><rect x="0" y="588" width="120" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="377" y="614" width="180" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="754" y="640" width="240" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="1131" y="666" width="120" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="208" y="692" width="180" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="585" y="718" width="240" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="962" y="744" width="120" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="39" y="770" width="180" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/><rect x="416" y="796" width="240" height="3" rx="1.5" fill="#8ea3b2" opacity=".6"/>
+<g class="anker" data-anker="hval" transform="translate(420 600) scale(0.6)"/>
+<rect x="280" y="600" width="300" height="28" fill="#6f8799"/>
+<g class="anim" data-anim="gli"><g class="gli"><g transform="translate(760 680) scale(0.7)"><path d="M-60,0 L60,0 L44,18 L-46,18 Z" fill="#9b3b2e"/><rect x="-2" y="-120" width="4" height="120" fill="#2b2723"/><path d="M4,-116 L4,-8 L62,-8 Z" fill="#f2eee6"/><path d="M-4,-104 L-4,-8 L-50,-8 Z" fill="#e3dccf"/></g></g></g>
+<path d="M900,910 C960,760 1060,660 1200,630 C1350,600 1500,610 1610,620 L1610,910 Z" fill="#8f8a83"/><path d="M1000,800 L1080,740 L1160,780 Z" fill="#716c66"/>
+<path d="M1274,630 L1281.8,370 L1318.2,370 L1326,630 Z" fill="#f2eee6"/><path d="M1276,565 L1277,531.2 L1323,531.2 L1324.1,565 Z" fill="#9b3b2e"/><path d="M1278.8,468.8 L1279.9,435 L1320.2,435 L1321.2,468.8 Z" fill="#9b3b2e"/><rect x="1274.5" y="364" width="51" height="8" fill="#2b2723"/><rect x="1286.2" y="333.6" width="27.7" height="33.8" fill="#2b2723"/><path d="M1281.8,333.6 L1300,307.6 L1318.2,333.6 Z" fill="#9b3b2e"/>
+<path d="M-10,830 C200,800 400,810 600,850 L600,910 L-10,910 Z" fill="#716c66"/>
+<g class="anker" data-anker="is" transform="translate(260 830) scale(1.8)"/>
+</g>
+<g id="lys">
+<circle class="glod kun-morkt" cx="1300" cy="350.5" r="57.2" fill="url(#glod)"/>
+<g transform="translate(1300 350.5)"><g class="anim kun-morkt" data-anim="sveip"><g class="sveip"><path d="M0,-6 L676,-52 L676,52 L0,6 Z" fill="url(#straale)"/></g></g></g>
+<rect class="vindu" x="1289.1" y="338.8" width="21.8" height="23.4"/>
+</g>
+</svg>

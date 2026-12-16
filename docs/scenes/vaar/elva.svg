@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" data-navn="Elva" data-overraskelser="fuglerede blomster">
+<title>Elva</title>
+<defs>
+<radialGradient id="glod"><stop offset="0" stop-color="#f6c46a" stop-opacity=".6"/><stop offset="1" stop-color="#f6c46a" stop-opacity="0"/></radialGradient>
+<linearGradient id="straale"><stop offset="0" stop-color="#f8e2a8" stop-opacity=".75"/><stop offset="1" stop-color="#f8e2a8" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="land">
+<path d="M600,600 L900,420 L1200,600 Z" fill="#a9b4bd"/><path d="M816,470.4 L900,420 L984,470.4 L946.2,456.4 L912.6,478.4 L858,460.4 Z" fill="#f4f1ea"/><path d="M1040,600 L1300,450 L1560,600 Z" fill="#a9b4bd"/><path d="M1227.2,492 L1300,450 L1372.8,492 L1340,478 L1310.9,500 L1263.6,482 Z" fill="#f4f1ea"/>
+<path d="M-10,600 C75,595 331.7,570 500,570 C668.3,570 815,599.2 1000,600 C1185,600.8 1508.3,579.2 1610,575 L1610,910 L-10,910 Z" transform="translate(0 -6)" fill="rgba(43,39,35,.10)"/><path d="M-10,600 C75,595 331.7,570 500,570 C668.3,570 815,599.2 1000,600 C1185,600.8 1508.3,579.2 1610,575 L1610,910 L-10,910 Z" fill="#73846c"/>
+<path d="M600,600 C700,680 500,760 700,910 L1000,910 C820,760 980,680 820,600 Z" fill="#6f8799"/>
+<path d="M540,720 Q760,640 980,720 v14 Q760,660 540,734 Z" fill="#9a5a34"/><path d="M560,722 v-30 M960,722 v-30 M560,692 Q760,620 960,692" stroke="#7a4426" stroke-width="5" fill="none"/>
+<path d="M193.5,680 L196.9,472 L203.1,472 L206.5,680 Z" fill="#f2eee6"/><rect x="194.8" y="641" width="5.7" height="3.1" fill="#2b2723" opacity=".7"/><rect x="194.8" y="599.4" width="5.7" height="3.1" fill="#2b2723" opacity=".7"/><rect x="194.8" y="557.8" width="5.7" height="3.1" fill="#2b2723" opacity=".7"/><rect x="194.8" y="516.2" width="5.7" height="3.1" fill="#2b2723" opacity=".7"/><ellipse cx="181.8" cy="492.8" rx="52" ry="44.2" fill="#9fae78"/><ellipse cx="215.6" cy="472" rx="52" ry="52" fill="#b7c48f"/><ellipse cx="194.8" cy="433" rx="36.4" ry="31.2" fill="#b7c48f"/>
+<path d="M1293,660 L1296.6,436 L1303.4,436 L1307,660 Z" fill="#f2eee6"/><rect x="1294.4" y="618" width="6.2" height="3.4" fill="#2b2723" opacity=".7"/><rect x="1294.4" y="573.2" width="6.2" height="3.4" fill="#2b2723" opacity=".7"/><rect x="1294.4" y="528.4" width="6.2" height="3.4" fill="#2b2723" opacity=".7"/><rect x="1294.4" y="483.6" width="6.2" height="3.4" fill="#2b2723" opacity=".7"/><ellipse cx="1280.4" cy="458.4" rx="56" ry="47.6" fill="#9fae78"/><ellipse cx="1316.8" cy="436" rx="56" ry="56" fill="#b7c48f"/><ellipse cx="1294.4" cy="394" rx="39.2" ry="33.6" fill="#b7c48f"/>
+<path d="M1434.3,680 L1437.2,496 L1442.8,496 L1445.8,680 Z" fill="#f2eee6"/><rect x="1435.4" y="645.5" width="5.1" height="2.8" fill="#2b2723" opacity=".7"/><rect x="1435.4" y="608.7" width="5.1" height="2.8" fill="#2b2723" opacity=".7"/><rect x="1435.4" y="571.9" width="5.1" height="2.8" fill="#2b2723" opacity=".7"/><rect x="1435.4" y="535.1" width="5.1" height="2.8" fill="#2b2723" opacity=".7"/><ellipse cx="1423.9" cy="514.4" rx="46" ry="39.1" fill="#9fae78"/><ellipse cx="1453.8" cy="496" rx="46" ry="46" fill="#b7c48f"/><ellipse cx="1435.4" cy="461.5" rx="32.2" ry="27.6" fill="#b7c48f"/>
+<g class="anker" data-anker="fuglerede" transform="translate(1300 440)"/>
+<path d="M-10,820 C58.3,815 298.3,793.3 400,790 C501.7,786.7 566.7,798.3 600,800 L600,910 L-10,910 Z" transform="translate(0 -6)" fill="rgba(43,39,35,.10)"/><path d="M-10,820 C58.3,815 298.3,793.3 400,790 C501.7,786.7 566.7,798.3 600,800 L600,910 L-10,910 Z" fill="#a5b08a"/>
+<path d="M1000,810 C1050,805 1198.3,783.3 1300,780 C1401.7,776.7 1558.3,788.3 1610,790 L1610,910 L1000,910 Z" transform="translate(0 -6)" fill="rgba(43,39,35,.10)"/><path d="M1000,810 C1050,805 1198.3,783.3 1300,780 C1401.7,776.7 1558.3,788.3 1610,790 L1610,910 L1000,910 Z" fill="#a5b08a"/>
+<g class="anker" data-anker="blomster" transform="translate(1250 860) scale(1.4)"/>
+</g>
+<g id="lys">
+
+</g>
+</svg>

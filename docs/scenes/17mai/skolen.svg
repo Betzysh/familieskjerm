@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" data-navn="Skolen" data-overraskelser="barnetog korps">
+<title>Skolen</title>
+<defs>
+<radialGradient id="glod"><stop offset="0" stop-color="#f6c46a" stop-opacity=".6"/><stop offset="1" stop-color="#f6c46a" stop-opacity="0"/></radialGradient>
+<linearGradient id="straale"><stop offset="0" stop-color="#f8e2a8" stop-opacity=".75"/><stop offset="1" stop-color="#f8e2a8" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="land">
+<path d="M-10,540 C91.7,536.7 330,521.7 600,520 C870,518.3 1441.7,528.3 1610,530 L1610,910 L-10,910 Z" transform="translate(0 -6)" fill="rgba(43,39,35,.10)"/><path d="M-10,540 C91.7,536.7 330,521.7 600,520 C870,518.3 1441.7,528.3 1610,530 L1610,910 L-10,910 Z" fill="#73846c"/>
+<rect x="1134" y="413.5" width="49.6" height="72" fill="#716c66"/><rect x="700" y="490" width="620" height="170" fill="#9b3b2e"/><rect x="714" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="728" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="742" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="756" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="770" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="784" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="798" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="812" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="826" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="840" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="854" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="868" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="882" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="896" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="910" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="924" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="938" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="952" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="966" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="980" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="994" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1008" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1022" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1036" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1050" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1064" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1078" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1092" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1106" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1120" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1134" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1148" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1162" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1176" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1190" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1204" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1218" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1232" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1246" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1260" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1274" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1288" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><rect x="1302" y="490" width="1.6" height="170" fill="rgba(43,39,35,.08)"/><path d="M662.8,490 L1010,400 L1357.2,490 Z" fill="#2b2723"/><rect x="985.2" y="590" width="74.4" height="70" fill="#2b2723"/>
+<rect x="518" y="360" width="4" height="330" fill="#f2eee6"/><circle cx="520" cy="360" r="4" fill="#c9a24a"/><g class="anim" data-anim="vai"><g class="vai"><g transform="translate(522 364)"><rect width="118.8" height="86.7" fill="#9b3b2e"/><rect x="32.1" width="21.4" height="86.7" fill="#f2eee6"/><rect y="33" width="118.8" height="20.8" fill="#f2eee6"/><rect x="37.4" width="10.7" height="86.7" fill="#2e4466"/><rect y="38.2" width="118.8" height="10.4" fill="#2e4466"/></g></g></g>
+<path d="M153,700 L156.6,476 L163.4,476 L167,700 Z" fill="#f2eee6"/><rect x="154.4" y="658" width="6.2" height="3.4" fill="#2b2723" opacity=".7"/><rect x="154.4" y="613.2" width="6.2" height="3.4" fill="#2b2723" opacity=".7"/><rect x="154.4" y="568.4" width="6.2" height="3.4" fill="#2b2723" opacity=".7"/><rect x="154.4" y="523.6" width="6.2" height="3.4" fill="#2b2723" opacity=".7"/><ellipse cx="140.4" cy="498.4" rx="56" ry="47.6" fill="#9fae78"/><ellipse cx="176.8" cy="476" rx="56" ry="56" fill="#b7c48f"/><ellipse cx="154.4" cy="434" rx="39.2" ry="33.6" fill="#b7c48f"/>
+<path d="M1452.5,690 L1456.4,450 L1463.6,450 L1467.5,690 Z" fill="#f2eee6"/><rect x="1454" y="645" width="6.6" height="3.6" fill="#2b2723" opacity=".7"/><rect x="1454" y="597" width="6.6" height="3.6" fill="#2b2723" opacity=".7"/><rect x="1454" y="549" width="6.6" height="3.6" fill="#2b2723" opacity=".7"/><rect x="1454" y="501" width="6.6" height="3.6" fill="#2b2723" opacity=".7"/><ellipse cx="1439" cy="474" rx="60" ry="51" fill="#9fae78"/><ellipse cx="1478" cy="450" rx="60" ry="60" fill="#b7c48f"/><ellipse cx="1454" cy="405" rx="42" ry="36" fill="#b7c48f"/>
+<path d="M-10,690 C108.3,688.3 430,680 700,680 C970,680 1458.3,688.3 1610,690 L1610,910 L-10,910 Z" transform="translate(0 -6)" fill="rgba(43,39,35,.10)"/><path d="M-10,690 C108.3,688.3 430,680 700,680 C970,680 1458.3,688.3 1610,690 L1610,910 L-10,910 Z" fill="#a5b08a"/>
+<rect x="-10" y="790" width="1620" height="130" fill="#e3dccf"/>
+<g class="anker" data-anker="barnetog" transform="translate(-260 880)" data-dx="2120" data-tid="30"/>
+<g class="anker" data-anker="korps" transform="translate(1860 880)" data-dx="-2120" data-tid="34"/>
+</g>
+<g id="lys">
+<circle class="glod" cx="762" cy="566.5" r="54.7" fill="url(#glod)"/>
+<rect class="vindu" x="745" y="547" width="34" height="39.1"/>
+<path d="M762,547 v39.1 M745,566.5 h34" stroke="#3a2a22" stroke-width="2.4"/>
+<circle class="glod" cx="836.4" cy="566.5" r="54.7" fill="url(#glod)"/>
+<rect class="vindu" x="819.4" y="547" width="34" height="39.1"/>
+<path d="M836.4,547 v39.1 M819.4,566.5 h34" stroke="#3a2a22" stroke-width="2.4"/>
+<circle class="glod" cx="910.8" cy="566.5" r="54.7" fill="url(#glod)"/>
+<rect class="vindu" x="893.8" y="547" width="34" height="39.1"/>
+<path d="M910.8,547 v39.1 M893.8,566.5 h34" stroke="#3a2a22" stroke-width="2.4"/>
+<circle class="glod" cx="1109.2" cy="566.5" r="54.7" fill="url(#glod)"/>
+<rect class="vindu" x="1092.2" y="547" width="34" height="39.1"/>
+<path d="M1109.2,547 v39.1 M1092.2,566.5 h34" stroke="#3a2a22" stroke-width="2.4"/>
+<circle class="glod" cx="1183.6" cy="566.5" r="54.7" fill="url(#glod)"/>
+<rect class="vindu" x="1166.6" y="547" width="34" height="39.1"/>
+<path d="M1183.6,547 v39.1 M1166.6,566.5 h34" stroke="#3a2a22" stroke-width="2.4"/>
+<circle class="glod" cx="1258" cy="566.5" r="54.7" fill="url(#glod)"/>
+<rect class="vindu" x="1241" y="547" width="34" height="39.1"/>
+<path d="M1258,547 v39.1 M1241,566.5 h34" stroke="#3a2a22" stroke-width="2.4"/>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "familieskjerm",
+  "version": "4.0.0",
+  "description": "Levende infoskjerm for familien – statisk side for GitHub Pages (docs/), med lokal testserver",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "motiver": "node server.js --motiver",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}

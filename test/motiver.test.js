@@ -1,0 +1,56 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const { listMotiver, manifestTekst } = require('../server');
+const O = require('../docs/surprises');
+
+const ROOT = path.join(__dirname, '..', 'docs');
+const motiver = listMotiver();
+
+test('motivbiblioteket har nok motiver per sesong', () => {
+  const tell = (s) => motiver.filter((m) => m.sesong === s).length;
+  assert.ok(tell('jul') + tell('vinter') >= 6, 'minst 6 vinter/jul-motiver');
+  for (const s of ['paaske', 'vaar', '17mai', 'sommer', 'host']) assert.ok(tell(s) >= 4, `${s}: ${tell(s)}`);
+  assert.ok(motiver.find((m) => m.id === 'natt/peis'), 'peisen for nattmodus');
+  for (const navn of ['Huset i lia', 'Fyret ved fjorden', 'Elgen ved vannet', 'Akebakken', 'Julegata', 'Nordlys over fjellet']) {
+    assert.ok(motiver.find((m) => m.navn === navn), navn);
+  }
+});
+
+test('hvert motiv er gyldig og har ankere for overraskelsene sine', () => {
+  for (const m of motiver) {
+    const txt = fs.readFileSync(path.join(ROOT, m.fil), 'utf8');
+    assert.match(txt, /^<svg [^>]*viewBox="0 0 1600 900"/, `${m.id}: viewBox`);
+    assert.match(txt, /<g id="land">/, `${m.id}: land`);
+    assert.match(txt, /<g id="lys">/, `${m.id}: lys`);
+    assert.strictEqual((txt.match(/<g\b/g) || []).length, (txt.match(/<\/g>|<g\b[^>]*\/>/g) || []).length, `${m.id}: balanserte <g>`);
+    assert.doesNotMatch(txt, /<script|on\w+=/i, `${m.id}: ingen skript`);
+    for (const id of m.overraskelser) {
+      assert.ok(O.DEFS[id], `${m.id}: ukjent overraskelse ${id}`);
+      const harAnker = txt.includes(`data-anker="${id}"`) || O.DEFS[id].reserve;
+      assert.ok(harAnker, `${m.id}: mangler anker for ${id}`);
+    }
+    // Bakgrunnsanimasjoner: maks 2 typer per motiv (+ 1 overraskelse = 3 samtidig).
+    const typer = new Set([...txt.matchAll(/data-anim="([^"]+)"/g)].map((x) => x[1]));
+    assert.ok(typer.size <= 2, `${m.id}: ${[...typer]}`);
+  }
+});
+
+test('overraskelsene som er bestilt for hver sesong finnes', () => {
+  const alle = new Set(motiver.flatMap((m) => m.overraskelser));
+  for (const id of ['nisse-tre', 'katt-vindu', 'broytebil', 'sel', 'rev-tre', 'hare', 'aking', 'nisse-bakke', 'nisse-pipe', 'hundelufter', 'ugle', 'rein',
+    'kylling', 'paaskehare', 'fuglerede', 'blomster', 'barnetog', 'korps', 'maaker', 'hval', 'is', 'ekorn', 'lov', 'drage']) {
+    assert.ok(alle.has(id), id);
+  }
+  assert.deepStrictEqual(O.DEFS.slede.sesonger, ['jul']);
+  assert.deepStrictEqual(O.DEFS.slede.faser, ['skumring', 'natt']);
+  assert.deepStrictEqual(O.DEFS.stjerneskudd.faser, ['natt']);
+  assert.ok(O.passer(O.DEFS['nisse-tre'], { sesong: 'jul', fase: 'dag' }));
+  assert.ok(!O.passer(O.DEFS['nisse-tre'], { sesong: 'vinter', fase: 'dag' }));
+});
+
+test('docs/scenes/motiver.json er oppdatert (kjør «npm run motiver» etter nye SVG-er)', () => {
+  assert.strictEqual(fs.readFileSync(path.join(ROOT, 'scenes', 'motiver.json'), 'utf8'), manifestTekst(motiver));
+  for (const m of motiver) assert.ok(!m.fil.startsWith('/'), `${m.id}: relativ sti`);
+});
