@@ -46,6 +46,9 @@ test('tidssone og sted', () => {
   assert.strictEqual(V.tzOffset('Europe/Oslo', new Date('2026-07-01T12:00:00Z')), '+02:00');
   assert.strictEqual(V.localDate('Europe/Oslo', new Date('2026-12-15T23:30:00Z')), '2026-12-16');
   assert.deepStrictEqual(V.sted({ sted: { lat: 58.146712345, lon: 7.99561 } }), { navn: 'Kristiansand', lat: 58.1467, lon: 7.9956, tidssone: 'Europe/Oslo' });
+  assert.strictEqual(V.wallClockDate('Europe/Oslo', new Date('2026-12-17T17:00:00Z')).getHours(), 18);
+  assert.strictEqual(V.epochFromInput('2026-12-17T18:00', 'Europe/Oslo'), Date.parse('2026-12-17T17:00:00Z'));
+  assert.strictEqual(V.epochFromInput('2026-07-15T18:00', 'Europe/Oslo'), Date.parse('2026-07-15T16:00:00Z'));
 });
 
 test('månefase, nordlys og mørke', () => {

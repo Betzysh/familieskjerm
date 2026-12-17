@@ -35,6 +35,20 @@ test('statisk side: bare relative stier, ingen server-API-er', () => {
   }
   assert.ok(fs.existsSync(path.join(DOCS, '.nojekyll')), '.nojekyll');
   assert.ok(!fs.existsSync(path.join(DOCS, 'mobil.html')), 'mobilsiden er fjernet');
-  JSON.parse(fs.readFileSync(path.join(DOCS, 'config.json'), 'utf8'));
+  const config = JSON.parse(fs.readFileSync(path.join(DOCS, 'config.json'), 'utf8'));
+  assert.strictEqual(config.motivIntervallMinutter, 15);
+  assert.strictEqual(config.nattmodus.fra, '18:00');
+  assert.strictEqual(config.nattmodus.til, '06:30');
   JSON.parse(fs.readFileSync(path.join(DOCS, 'luker.json'), 'utf8'));
+  const fakta = JSON.parse(fs.readFileSync(path.join(DOCS, 'fakta.json'), 'utf8'));
+  for (const sesong of Object.values(fakta)) assert.ok(sesong.length >= 15);
+});
+
+test('tre informasjonskolonner og lokale ikoner finnes i statisk HTML', () => {
+  const html = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+  assert.strictEqual((html.match(/class="info-kolonne/g) || []).length, 3);
+  for (const id of ['vaer-hoved', 'familie-bursdag', 'dagens-fakta', 'advent-apne']) assert.match(html, new RegExp(`id="${id}"`));
+  assert.ok((html.match(/<svg /g) || []).length >= 4, 'monokrome inline SVG-ikoner');
+  assert.doesNotMatch(html, /🔆|☀️|🌙|🎂|⭐|🎁/, 'ingen emoji-ikoner');
+  assert.match(html, /src="fakta\.js"/);
 });

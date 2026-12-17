@@ -1,10 +1,10 @@
 # Familieskjerm
 
 En rolig, «levende» infoskjerm for TV-en i stua (1920×1080), laget for å se ut som et
-innrammet kunsttrykk på en Samsung The Frame. Skjermen har en tynn mørk ramme, en lys
-passepartout og en papirklipp-illustrasjon i 16:9 som skifter med årstid, tid på døgnet
-og været ute. Klokka står øverst i bildet. Under bildet står en liten etikett med vær,
-sol og måne til venstre og nedtellinger til høyre. Av og til sniker det seg en
+innrammet kunsttrykk på en Samsung The Frame. Et stort 16:9-papirkuttmotiv bruker
+omtrent 80 % av høyden, med bare en lys, elegant kant. Under bildet står tre synlige
+kolonner med vær og natur, familie og hendelser, og dagens fakta. Illustrasjonen
+skifter med årstid, tid på døgnet og været ute. Av og til sniker det seg en
 overraskelse inn i bildet for barna.
 
 Siden er **helt statisk** og ligger i `docs/`. Den hostes gratis på GitHub Pages, og
@@ -59,10 +59,16 @@ lagt til eller fjernet en SVG, og commit den oppdaterte fila.
 
 ### På TV-en
 
-- **Samsung The Frame:** Åpne adressen i TV-ens nettleser. Skjermen skalerer seg selv
-  til hele flaten. Slå av «Art Mode»-dimming og skjermsparer hvis TV-en har det.
+- **Samsung The Frame:** Åpne adressen i TV-ens nettleser. Layouten er prioritert for
+  1920×1080; kunstbildet fyller omtrent 98 % av skjermbredden og omtrent 80 % av
+  tilgjengelig høyde, og informasjonsområdet resten. SVG-lagene bruker cover-
+  beskjæring med `xMidYMid slice`, uten horisontal strekking. Hele siden vises
+  uten scrolling. Slå av
+  «Art Mode»-dimming og skjermsparer hvis TV-en har det.
 - **Raspberry Pi:** Start Chromium i kiosk-modus mot GitHub-adressen:
   `chromium --kiosk --noerrdialogs https://<bruker>.github.io/familieskjerm/`.
+- **Mobil:** I portrettformat blir informasjonskolonnene stablet under 16:9-bildet,
+  med større tekst og uten horisontal scrolling.
 - **Musepekeren** er skjult. Den vises når testmenyen er åpen.
 
 ## Datakilder og cache
@@ -109,11 +115,13 @@ Nettleseren henter dataene selv, med vanlige GET-kall uten egne headere:
 
 ## Bildet
 
-- **Ramme og passepartout:** mørk ramme `#2b2723`, lys passepartout `#efe9df` og en
-  smal, lys skråkant rundt bildet.
-- **Klokka:** stor serif (Georgia) øverst til venstre, med dato og ukenummer under i
-  små, sperrede versaler. På dag og morgen er teksten mørk. I skumring og natt er
-  den lys.
+- **Ramme og passepartout:** lys passepartout `#efe9df`, ingen mørk eller grå
+  ytterkant, og en tynn skygge rundt selve kunstverket.
+- **Klokka:** stor Georgia øverst til venstre, med dato og ukenummer under i små,
+  sperrede versaler. Georgia står først i fontstakken, med Georgia Pro, DejaVu
+  Serif, Liberation Serif og serif som lokale fallbacks på enheter uten Georgia.
+  Fonten hentes ikke fra en ekstern tjeneste. På dag og morgen er teksten mørk.
+  I skumring og natt er den lys.
 - **Palett:** dyp blå skumring, salviegrønt, falurødt, ravgult, linhvitt og
   eik/cognac. Ingen sterke primærfarger.
 - **Nedbør:** Snøen er fin og diskret og følger været fra Yr. Det snør når det snør
@@ -132,12 +140,12 @@ Motivene ligger som egne SVG-filer i `docs/scenes/<sesong>/`:
 | `17mai/` | 17. mai | Hovedgata, Skolen, Bryggen, Parken |
 | `sommer/` | sommer (juni–august) | Skjærgården, Stranda, Brygga, Fyret om sommeren |
 | `host/` | høst (september–november) | Eplehagen, Skogen, Vannet, Jordet |
-| `natt/` | nattmodus | Peisen |
+| `natt/` | manuelt fullskjermsbilde | Peisen |
 
 - **Jul og vinter deler motiver.** Julepynten (adventsstjerne, lyslenker, pynt på
   treet) vises bare i juletiden.
-- **Rotasjon:** Motivet bytter med myk overblending hvert
-  `motivIntervallMinutter` (standard 60). Valget er tilfeldig, men aldri det samme
+- **Rotasjon:** Motivet bytter med myk, 2,6 sekunders overblending hvert
+  `motivIntervallMinutter` (standard og nåværende verdi 15). Valget er tilfeldig, men aldri det samme
   motivet to ganger på rad.
 - **Tid på døgnet:** Hvert motiv vises i fire varianter, regnet ut fra ekte
   soloppgang og solnedgang fra MET Sunrise:
@@ -166,6 +174,7 @@ aldri samme figur to ganger på rad.
 | Nordlys over fjellet | ugla blunker, reinsdyr vandrer forbi |
 | Alle i juletiden, skumring/natt | julenissen i slede |
 | Alle, natt | stjerneskudd |
+| Utvalgte motiver, kveldsmodus | katten strekker seg ved varmen |
 | Påske | kyllingen klekkes, påskeharen gjemmer et egg |
 | Vår | fugler bygger rede, blomster spretter opp |
 | 17. mai | barnetog med flagg, korpset marsjerer |
@@ -177,53 +186,68 @@ Det går **aldri mer enn 3 animasjoner samtidig** (snø og regn ikke medregnet).
 Rolige bakgrunnsanimasjoner som røyk, vinking, lyslenker, fyrlys og flagg teller
 med. Når en overraskelse kommer, settes de på pause etter behov.
 
-## Etiketten
+## Informasjonsområdet
 
-Etiketten står på passepartouten under bildet, i to kolonner. Den har ingen tittel
-og ingen motivnavn.
+Under bildet ligger et flexibelt 4:1-grid med tre kolonner. Alle er synlige
+samtidig, og ingen informasjon roteres automatisk.
 
-**Venstre kolonne (vær og himmel):**
+**Vær og natur:**
 
-1. Temperatur og vær fra Yr, f.eks. «3° tåke».
-2. Nedbør neste 6 timer · sol opp–ned · timer og minutter dagslys.
-3. Månefase (nymåne, tiltakende sigd, første kvarter, tiltakende måne, fullmåne,
-   avtakende måne, siste kvarter, avtakende sigd) · nordlysvarsel med Kp
-   (oktober–mars).
+- Temperatur og vær fra Yr.
+- Nedbør de neste seks timene.
+- Soloppgang, solnedgang og dagslengde.
+- Endring i dagslyset siden i går.
+- Månefase og nordlysvarsel når det er tilgjengelig og relevant.
 
-**Høyre kolonne (nedtellinger):**
+Manglende data skjules uten å legge inn oppdiktede verdier.
 
-1. Neste store hendelse: julaften, 17. mai eller en ferie fra `config.json`.
-2. Neste bursdag med alder, f.eks. «Mamma blir 37 år om 18 dager». På selve dagen
-   står det «Gratulerer med dagen, Mamma!», og det henger en flaggranke over bildet
-   med litt konfetti.
-3. Én sesongbasert «visste du»-linje:
+**Familie og hendelser:**
 
-| Når | Linje |
-|---|---|
-| 1.–24. desember | «Adventsluke X er klar · trykk OK» / «… er åpnet» |
-| 25. des–februar | «Dagene blir lengre · X min mer dagslys siden solverv» |
-| mars–mai | «X min mer dagslys enn i går» |
-| juni–august | «Lyseste dag om X dager» / «Sommersolverv i dag» |
-| september–oktober | «Sommertid slutter om X dager» |
-| november | «Vintersolverv om X dager» |
+- Neste bursdag vises alltid, med alder dersom fødselsår finnes.
+- Neste relevante ferie kommer fra `config.json`.
+- Relevante merkedager vises sesongbasert.
+- Julaftennedtelling vises bare 1.–24. desember.
+- Adventstatus og knapp for dagens luke vises 1.–24. desember.
+
+På selve bursdagen står det «Gratulerer med dagen, …!», og det henger en
+flaggranke over bildet med litt konfetti.
+
+**Visste du at ...?:**
+
+Én lokal fakta fra `docs/fakta.json` vises hele dagen. Valget er deterministisk for
+datoen og sesongen, så fakta ikke byttes med vær- eller config-oppdateringer.
+Filen har minst 15 korte fakta for jul, vinter, påske, vår, 17. mai, sommer og høst.
+
+Kolonneoverskrifter og adventknappen bruker små lokale, monokrome SVG-ikoner i
+samme dempede stil og farge som teksten.
 
 På 17. mai henger det også en flaggranke over bildet.
 
-## Nattmodus
+## Kveldsmodus
 
-Mellom `nattmodus.fra` og `nattmodus.til` (standard 21:00–06:30) skjer dette:
+Mellom `nattmodus.fra` og `nattmodus.til` (standard 18:00–06:30) aktiveres
+kveldsstemningen automatisk i tidssonen `Europe/Oslo`, også mens siden går:
 
-1. Motivet mørkner, og vinduene lyser varmere.
-2. Etter noen sekunder blendes bildet over til **Peisen**: en mid-century-stue med
-   levende peis, cognacfarget skinnstol og et vindu mot natten.
-3. Etiketten dempes. Det kommer ingen overraskelser, snø eller adventsvisninger.
+1. De vanlige sesongbaserte motivene fortsetter å rotere hvert 15. minutt.
+2. Vinduene får varmere lys, fargene blir litt lunere, og utvalgte motiver får en
+   liten levende ild eller peisglød med rolig animasjon.
+3. Klokka, etiketten, vær, overraskelser og adventskalenderen er fortsatt aktive.
+4. Himmelfasen følger faktisk soloppgang og solnedgang. Kl. 18 på en lys sommerdag
+   kan derfor fortsatt ha daghimmel og mørk klokketekst.
 
-Sett `"peis": false` for å beholde det mørke motivet hele natten.
+Den gamle peisstuen er beholdt, men vises nå bare når du velger **Peisen (manuelt
+fullskjermsbilde)** eller «Vis fullskjerms peis manuelt» i testmenyen. Den
+aktiveres ikke automatisk av kveldsmodusen. Feltet `"peis"` beholdes i
+`nattmodus` for kompatibilitet med eksisterende config, og står nå som `false`.
 
 ## Adventskalender (1.–24. desember)
 
-- **På TV-en:** Trykk en piltast eller OK for å åpne kalenderen. Pilene flytter, OK
-  åpner, og Tilbake/Esc lukker. Bare luker til og med dagens dato kan åpnes.
+- **På TV-en og PC:** Klikk eller trykk på «Åpne dagens luke» i familie-kolonnen.
+  Alle 24 luker vises; fremtidige luker er låst og gir en beskjed. Luker kan åpnes
+  med museklikk, berøring eller tastatur. «Lukk» lukker med ett klikk.
+- **Fjernkontroll:** Piltaster flytter, OK åpner og Tilbake/Esc lukker. Dette virker
+  fortsatt i tillegg til muse- og berøringsstyring.
+- **Åpnet luke:** Når dagens luke er åpnet, står knappen «Se dagens luke igjen».
 - **Lagring:** Åpnede luker lagres i nettleserens `localStorage` (nøkkel
   `familieskjerm.advent`), per år. Den overlever omlasting og omstart av TV-en.
 - **Nullstille:** Kjør `localStorage.removeItem('familieskjerm.advent')` i
@@ -239,9 +263,9 @@ Sett `"peis": false` for å beholde det mørke motivet hele natten.
 ```json
 {
   "sted": { "navn": "Kristiansand", "lat": 58.1467, "lon": 7.9956, "tidssone": "Europe/Oslo" },
-  "motivIntervallMinutter": 60,
+  "motivIntervallMinutter": 15,
   "overraskelser": { "minMinutter": 1, "maksMinutter": 5 },
-  "nattmodus": { "fra": "21:00", "til": "06:30", "peis": true },
+  "nattmodus": { "fra": "18:00", "til": "06:30", "peis": false },
   "nordlys": { "kpTerskel": 5 },
   "bursdager": [
     { "navn": "Ola", "dato": "2016-03-14" },
@@ -264,11 +288,15 @@ Sett `"peis": false` for å beholde det mørke motivet hele natten.
 
 Trykk **T** for å åpne testmenyen. T eller Esc lukker den. Her kan du velge:
 
-- **Sesong og motiv:** Motivlista følger valgt sesong. «Peisen» viser nattmodus.
+- **Sesong og motiv:** Motivlista følger valgt sesong. «Peisen» viser det manuelle
+  fullskjermsmotivet.
 - **Tid på døgnet:** morgen, dag, skumring eller natt.
 - **Vær:** snø, regn eller opphold, i stedet for ekte vær fra Yr.
-- **Dato og klokkeslett, nattmodus og Kp-verdi:** f.eks. Kp 7 en kveld for å se
+- **Dato og klokkeslett, kveldsmodus og Kp-verdi:** f.eks. Kp 7 en kveld for å se
   nordlys.
+- **Tidsgrenseknapper:** «Kl. 17:59», «Kl. 18:00» og «Kl. 06:30» tester start og
+  stopp av kveldsmodusen uten å laste siden på nytt.
+- **Fullskjerms peis:** kan testes manuelt, uavhengig av automatisk kveldsmodus.
 - **Neste motiv:** blender til et nytt tilfeldig motiv.
 - **Overrask meg:** Den viser en tilfeldig overraskelse i motivet med en gang, eller
   den du velger i lista ved siden av.
@@ -315,7 +343,9 @@ Trykk **T** for å åpne testmenyen. T eller Esc lukker den. Her kan du velge:
 
    Bruk maks to typer per motiv.
 7. Sol og måne kan flyttes med `data-sol="x,y"` og `data-maane="x,y"` på `<svg>`.
-8. Kjør `npm test`. Testen sjekker at alle motiver er gyldige og har ankere for
+8. Et utvalgt motiv kan få en liten kveldsild med `data-kveldsild="x,y,scale"` på
+   `<svg>`. Den vises bare i kveldsmodus og legges over vinduet i lyspunktet.
+9. Kjør `npm test`. Testen sjekker at alle motiver er gyldige og har ankere for
    overraskelsene sine, og at `motiver.json` er oppdatert.
 
 ### Ankere for overraskelser
@@ -378,13 +408,14 @@ Alle figurene ligger i `docs/surprises.js` under `DEFS`:
 - `docs/` – hele siden, slik den publiseres på GitHub Pages:
   - `index.html`, `style.css` – rammen, passepartouten, etiketten og testmenyen.
   - `config.json`, `luker.json` – dine innstillinger og luke-innhold.
-  - `app.js` – styrer klokke, motiv, tid på døgnet, nattmodus, etikett, testmeny og
+  - `app.js` – styrer klokke, motiv, tid på døgnet, kveldsmodus, informasjon, testmeny og
     omlasting kl. 04:00.
   - `kilder.js` – henting fra MET og NOAA med cache i `localStorage`, og tolking av svarene.
   - `advent.js`, `advent-tv.js` – reglene for adventskalenderen og visningen på TV.
   - `scenes.js` – scenemotoren (lag, himmel, overblending).
   - `scenes/` – motivbiblioteket, og `scenes/motiver.json` med lista over motiver.
   - `surprises.js` – overraskelsene og planleggeren.
+  - `fakta.js`, `fakta.json` – daglig sesongfakta som velges én gang per dato.
   - `effects.js` – nedbør og konfetti.
   - `etikett.js` – teksten på etiketten.
   - `astro.js` – sol, måne, solverv og tid på døgnet.

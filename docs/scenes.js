@@ -72,6 +72,22 @@
     const m = typeof s === 'string' && s.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
     return m ? [+m[1], +m[2]] : def;
   };
+  function kveldsild(rot) {
+    const p = (rot.getAttribute('data-kveldsild') || '').split(',').map(Number);
+    if (p.length !== 3 || p.some((n) => !Number.isFinite(n))) return null;
+    const [x, y, scale] = p;
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('transform', `translate(${x} ${y}) scale(${scale})`);
+    g.setAttribute('class', 'kveldsild anim');
+    g.setAttribute('data-anim', 'kveldsild');
+    g.innerHTML = '<circle class="kvelds-glorie" cx="0" cy="-18" r="72" fill="#f0a04a" opacity=".45"/>' +
+      '<rect x="-30" y="-4" width="60" height="9" rx="4" fill="#7a4426" transform="rotate(7)"/>' +
+      '<rect x="-27" y="-10" width="56" height="8" rx="4" fill="#9a5a34" transform="rotate(-8)"/>' +
+      '<g class="flamme f1"><path d="M-24,0 C-30,-24 -10,-34 -14,-58 C5,-40 2,-20 9,-72 C30,-44 33,-14 18,0 Z" fill="#d99a45"/></g>' +
+      '<g class="flamme f2"><path d="M-10,0 C-13,-20 4,-27 0,-47 C16,-30 22,-13 13,0 Z" fill="#f3c66f"/></g>' +
+      '<g class="anker" data-anker="katt-peis" transform="translate(58 22) scale(.8)" data-fra="70,0"/>';
+    return g;
+  }
 
   // Sol eller måne etter fase.
   function himmellegeme(fase, rot, maaneFase) {
@@ -93,7 +109,7 @@
     const n = ++teller, p = `m${n}`;
     const rotInfo = new DOMParser().parseFromString(txt, 'image/svg+xml').documentElement;
     const el = document.createElement('div');
-    el.className = `motiv fase-${o.fase} sesong-${o.sesong}` + (o.natt ? ' nattmodus' : '');
+    el.className = `motiv fase-${o.fase} sesong-${o.sesong}` + (o.kveldsmodus ? ' kveldsmodus' : '');
     const [h1, h2, h3] = himmelFor(o.sesong, o.fase);
     el.innerHTML = `<div class="m-himmel" style="background:linear-gradient(180deg, ${h1} 0%, ${h2} 58%, ${h3} 100%)"></div>`;
 
@@ -117,7 +133,12 @@
     el.appendChild(figurer);
     const skygge = document.createElement('div'); skygge.className = 'm-skygge';
     el.appendChild(skygge);
-    el.appendChild(lag(txt, `${p}y-`, 'lys'));
+    const lys = lag(txt, `${p}y-`, 'lys');
+    if (o.kveldsmodus) {
+      const ild = kveldsild(rotInfo);
+      if (ild) lys.appendChild(ild);
+    }
+    el.appendChild(lys);
     const forgrunn = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     forgrunn.setAttribute('viewBox', '0 0 1600 900');
     forgrunn.setAttribute('preserveAspectRatio', 'xMidYMid slice');
@@ -129,13 +150,14 @@
     // Rolige bakgrunnsanimasjoner (røyk, vinking, lys ...) – i rekkefølgen de står i motivet.
     const typer = [];
     el.querySelectorAll('[data-anim]').forEach((a) => { const t = a.getAttribute('data-anim'); if (!typer.includes(t)) typer.push(t); });
+    typer.sort((a, b) => (a === 'kveldsild' ? -1 : 0) - (b === 'kveldsild' ? -1 : 0));
 
     const ankere = new Map();
     el.querySelectorAll('[data-anker]').forEach((a) => ankere.set(a.getAttribute('data-anker'), a));
     const overraskelser = (rotInfo.getAttribute('data-overraskelser') || '').split(/\s+/).filter(Boolean);
 
     return {
-      m, el, n, fase: o.fase, sesong: o.sesong, natt: !!o.natt, typer, overraskelser,
+      m, el, n, fase: o.fase, sesong: o.sesong, kveld: !!o.kveldsmodus, typer, overraskelser,
       anker: (navn) => ankere.get(navn) || null,
       settAmbient(maks) {
         const på = reduced ? [] : typer.slice(0, Math.max(0, maks));
@@ -155,7 +177,7 @@
       const h = host();
       const gamle = [...h.children];
       h.appendChild(inst.el);
-      const ms = o.straks ? 0 : reduced ? 1200 : (o.blendMs || 4000);
+      const ms = o.straks ? 0 : reduced ? 1200 : (o.blendMs || 2600);
       inst.el.style.transitionDuration = ms + 'ms';
       void inst.el.offsetWidth; // start overgangen
       inst.el.classList.add('synlig');

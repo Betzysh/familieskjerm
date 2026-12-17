@@ -20,7 +20,15 @@
   }
   function refresh() {
     try { status = adv.status(opts.today()); } catch { /* beholder forrige status */ }
+    syncOpenButton();
     render();
+  }
+  function syncOpenButton() {
+    const button = $('advent-apne');
+    if (!button || !status) return;
+    const synlig = status.aktiv && status.dag <= 24;
+    button.hidden = !synlig;
+    $('advent-apne-tekst').textContent = status.apnet.includes(status.maks) ? 'Se dagens luke igjen' : 'Åpne dagens luke';
   }
 
   function render() {
@@ -28,12 +36,13 @@
     if (!isOpen() || !s) return;
     const grid = $('advent-grid');
     if (!grid.children.length) {
-      grid.innerHTML = Array.from({ length: 24 }, (_, i) => `<div class="door" data-nr="${i + 1}">${i + 1}</div>`).join('');
+      grid.innerHTML = Array.from({ length: 24 }, (_, i) => `<button type="button" class="door" data-nr="${i + 1}" aria-label="Luke ${i + 1}">${i + 1}</button>`).join('');
     }
     for (const el of grid.children) {
       const n = Number(el.dataset.nr);
       el.className = 'door' + (n > s.maks ? ' locked' : '') + (s.apnet.includes(n) ? ' opened' : '') +
         (n === s.maks && s.dag <= 24 ? ' today' : '') + (n === focus ? ' focus' : '');
+      el.setAttribute('aria-label', `Luke ${n}${n > s.maks ? ', låst til ' + n + '. desember' : s.apnet.includes(n) ? ', allerede åpnet' : ''}`);
     }
   }
 
@@ -41,11 +50,21 @@
     if (!status || !status.aktiv) return false;
     focus = Math.max(1, Math.min(24, status.maks || 1));
     $('advent').hidden = false;
+    document.body.classList.add('advent-open');
     $('advent-msg').textContent = '';
     render(); bumpIdle(); refresh();
+    const current = $('advent-grid').querySelector(`[data-nr="${focus}"]`);
+    if (current) current.focus();
     return true;
   }
-  function closeCalendar() { $('advent').hidden = true; clearTimeout(idleTimer); render(); }
+  function closeCalendar() {
+    closeView();
+    $('advent').hidden = true;
+    document.body.classList.remove('advent-open');
+    clearTimeout(idleTimer); render();
+    const opener = $('advent-apne');
+    if (opener && !opener.hidden) opener.focus();
+  }
   function bumpIdle() { clearTimeout(idleTimer); idleTimer = setTimeout(() => { closeView(); closeCalendar(); }, 90000); }
 
   function move(dx, dy) {
@@ -128,10 +147,16 @@
     opts = o;
     adv = window.Advent.createAdvent({ storage: (() => { try { return window.localStorage; } catch { return null; } })(), getLuker: () => luker });
     refresh();
+    $('advent-lukk').addEventListener('click', closeCalendar);
+    $('luke-lukk').addEventListener('click', closeCalendar);
+    $('advent-grid').addEventListener('click', (e) => {
+      const door = e.target.closest('.door');
+      if (door) { focus = Number(door.dataset.nr); openDoor(focus); }
+    });
     lastLuker().then(refresh);
     setInterval(() => lastLuker().then(refresh), 60 * 60000); // nye luker.json kommer fram innen en time
     setInterval(refresh, 60000); // ny dato ved midnatt
   }
 
-  window.AdventTV = { init, onKey, refresh, isActive: () => isOpen() || viewOpen(), get status() { return status; } };
+  window.AdventTV = { init, onKey, refresh, openCalendar, closeCalendar, openDoor, isActive: () => isOpen() || viewOpen(), get status() { return status; } };
 })();

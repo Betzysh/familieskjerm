@@ -72,6 +72,30 @@ test('høyre kolonne: neste store hendelse og bursdag', () => {
   assert.strictEqual(bestemor.linjer[1], 'Bestemor har bursdag i morgen');
 });
 
+test('tre kolonner: vær, alltid synlig bursdag og datoavgrenset julaften', () => {
+  const now = d('2026-12-15T12:00+01:00');
+  const vaer = E.vaerOgNatur({
+    vaer: { naa: { temp: 2.6, symbol: 'rain', nedbor: 'rain' }, sum6: 1.25 },
+    astro: { sol: { opp: '2026-12-15T09:10:00+01:00', ned: '2026-12-15T15:31:00+01:00' }, maane: { fase: 60 } },
+    kp: 3, now, auroraOn: false, sted: KRS,
+  });
+  assert.strictEqual(vaer.hoved, '3° · Regn');
+  assert.strictEqual(vaer.linjer.length, 6);
+  assert.match(vaer.linjer[3], /Dagen er .* enn i går/);
+
+  const jul = E.familie({ now, config, advent: { aktiv: true, maks: 15, apnet: [] } });
+  assert.match(jul.bursdag, /^Mamma blir 38 år/);
+  assert.strictEqual(jul.merkedag, 'Julaften om 9 dager');
+  assert.strictEqual(jul.advent, 'Adventsluke 15 er klar');
+  assert.ok(jul.adventAktiv);
+
+  const etterJul = E.familie({ now: d('2026-12-25T12:00+01:00'), config, advent: null });
+  assert.ok(etterJul.bursdag);
+  assert.strictEqual(etterJul.merkedag, '');
+  const sommer = E.familie({ now: d('2026-07-15T12:00+02:00'), config, advent: null });
+  assert.strictEqual(sommer.merkedag, '');
+});
+
 test('sesongens fun fact', () => {
   const f = (s, adv) => E.funFact(d(s), adv, KRS);
   assert.strictEqual(f('2026-12-15T12:00+01:00', { apnet: [15] }), 'Adventsluke 15 er åpnet · ny luke i morgen');

@@ -95,11 +95,11 @@
   }
 
   // Tid på døgnet ut fra solen: morgen = ±1 t rundt soloppgang, skumring = ±1 t rundt solnedgang.
-  function dayPhase(date, sun) {
+  function dayPhase(date, sun, wallDate) {
     if (!sun || !sun.opp || !sun.ned) {
       if (sun && sun.midnattssol) return 'dag';
       if (sun && sun.mørketid) return 'natt';
-      const h = date.getHours();
+      const h = (wallDate || date).getHours();
       return h < 7 ? 'natt' : h < 9 ? 'morgen' : h < 15 ? 'dag' : h < 17 ? 'skumring' : 'natt';
     }
     const t = date.getTime(), H = 3600000;

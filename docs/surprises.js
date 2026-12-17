@@ -19,6 +19,9 @@
     `<g class="oyne"><circle cx="-6" cy="-82" r="2.2" fill="${P.ink}"/><circle cx="6" cy="-82" r="2.2" fill="${P.ink}"/></g><circle cx="0" cy="-76" r="3" fill="#d9a08e"/>`;
   const katt = `<path d="M-18,0 Q-21,-22 -14,-30 L-16,-46 L-6,-35 Q0,-37 6,-35 L16,-46 L14,-30 Q21,-22 18,0 Z" fill="${P.ink}"/>` +
     `<g class="oyne"><ellipse cx="-6" cy="-22" rx="3" ry="3.4" fill="${P.rav}"/><ellipse cx="6" cy="-22" rx="3" ry="3.4" fill="${P.rav}"/></g>`;
+  const kattPeis = `<ellipse cx="-2" cy="-11" rx="40" ry="12" fill="${P.ink}"/><path d="M25,-12 Q57,-25 45,-45 Q42,-58 36,-42 Q42,-21 18,-20 Z" fill="${P.ink}"/>` +
+    `<circle cx="-34" cy="-16" r="16" fill="${P.ink}"/><path d="M-45,-27 l5,-17 l10,14 M-37,-29 l10,-14 l2,17" fill="${P.ink}"/>` +
+    `<g class="oyne"><ellipse cx="-39" cy="-18" rx="2.5" ry="3" fill="${P.rav}"/><ellipse cx="-29" cy="-18" rx="2.5" ry="3" fill="${P.rav}"/></g>`;
   const broytebil = `<g class="kropp"><rect x="-110" y="-78" width="128" height="52" fill="${P.oker}"/><path d="M18,-96 h52 l22,32 v38 h-74 Z" fill="${P.oker}"/>` +
     `<rect x="28" y="-88" width="34" height="22" fill="${P.blaaL}"/><rect x="-110" y="-30" width="210" height="8" fill="${P.ink}"/>` +
     `<circle cx="-78" cy="-14" r="16" fill="${P.ink}"/><circle cx="-38" cy="-14" r="16" fill="${P.ink}"/><circle cx="62" cy="-14" r="16" fill="${P.ink}"/>` +
@@ -149,6 +152,10 @@
       spill: (g, a) => titt(g, a, { fra: [60, 0] }) },
     'katt-vindu': { navn: 'Katten titter ut av vinduet', svg: katt,
       spill: (g, a) => { const ms = titt(g, a, { fra: [0, 30], hold: 6000 }); blunk(g, 2500); return ms; } },
+    'katt-peis': { navn: 'Katten strekker seg ved varmen', global: true, kveld: true, svg: kattPeis,
+      spill: (g) => { const ms = 8500; tone(g, ms); boks(g, '20% 100%').animate(
+        [{ transform: 'scaleX(1)' }, { transform: 'scaleX(1.12)', offset: 0.42 }, { transform: 'scaleX(1)', offset: 0.7 }, { transform: 'scaleX(1)' }],
+        { duration: ms, easing: 'ease-in-out', fill: 'both' }); return ms; } },
     broytebil: { navn: 'Brøytebilen kjører forbi', flyt: true, svg: broytebil, reserve: 'bunn',
       spill: (g, a) => { const ms = kryss(g, a, { tid: 22 }); g.querySelectorAll('.blinklys').forEach((b) => loop(b, [{ opacity: 1 }, { opacity: 0.25 }], 700, 'steps(2, jump-none)')); loop(g.querySelector('.sprut'), [{ transform: tr(0, 0) }, { transform: tr(6, -6) }, { transform: tr(0, 0) }], 400); return ms; } },
     'nisse-pipe': { navn: 'Nissen titter opp av pipa', sesonger: ['jul'], svg: nisse,
@@ -254,13 +261,17 @@
   function passer(def, ctx) {
     if (def.sesonger && !def.sesonger.includes(ctx.sesong)) return false;
     if (def.faser && !def.faser.includes(ctx.fase)) return false;
+    if (def.kveld && !ctx.kveld) return false;
     return true;
   }
   // Hvilke overraskelser kan vises i dette motivet nå?
   function mulige(inst, ctx, { alle = false } = {}) {
     if (!inst) return [];
     const ids = inst.overraskelser.filter((id) => DEFS[id] && (inst.anker(id) || (DEFS[id].reserve && inst.anker(DEFS[id].reserve))));
-    for (const [id, def] of Object.entries(DEFS)) if (def.global && !def.spesiell && !ids.includes(id)) ids.push(id);
+    for (const [id, def] of Object.entries(DEFS)) {
+      const anker = inst.anker(id) || (def.reserve && inst.anker(def.reserve));
+      if (def.global && !def.spesiell && !ids.includes(id) && anker) ids.push(id);
+    }
     if (ctx.nyttaar && !ids.includes('fyrverkeri')) ids.push('fyrverkeri');
     return alle ? ids : ids.filter((id) => id === 'fyrverkeri' || passer(DEFS[id], ctx));
   }
@@ -285,13 +296,18 @@
       wrap.setAttribute('transform', `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`);
       const ytre = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       wrap.appendChild(g); ytre.appendChild(wrap); svg.appendChild(ytre); lag.appendChild(svg);
-      const k = (lag.clientWidth || 1472) / 1600;
+      const width = lag.clientWidth || 1472, height = lag.clientHeight || 828;
+      const k = Math.max(width / 1600, height / 900);
+      const cropX = (1600 * k - width) / 2;
+      const cropY = (900 * k - height) / 2;
       // Laget gjøres bare så stort som figuren (+ litt luft), så det er billig å flytte.
       try {
         const bb = ytre.getBBox(), pad = 70;
         const x = bb.x - pad, y = bb.y - pad, w = bb.width + 2 * pad, h = bb.height + 2 * pad;
+        const synligBunn = 900 - cropY / k;
+        const bunnKorreksjon = bb.y + bb.height > synligBunn ? cropY : 0;
         svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`); svg.setAttribute('preserveAspectRatio', 'none');
-        Object.assign(svg.style, { inset: 'auto', left: `${x * k}px`, top: `${y * k}px`, width: `${w * k}px`, height: `${h * k}px` });
+        Object.assign(svg.style, { inset: 'auto', left: `${x * k - cropX}px`, top: `${y * k - cropY - bunnKorreksjon}px`, width: `${w * k}px`, height: `${h * k}px` });
       } catch { /* behold fullt lag */ }
       g._flyt = { el: svg, m, k };
     } else anker.appendChild(g);

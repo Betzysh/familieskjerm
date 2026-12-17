@@ -22,12 +22,16 @@
 
         <!-- Adventskalender -->
         <div id="advent" hidden>
-          <div class="a-topp"><span class="a-tittel">Adventskalender</span><span class="a-hjelp">Piltaster flytter · OK åpner · Tilbake lukker</span></div>
+          <div class="a-topp">
+            <span class="a-tittel">Adventskalender</span>
+            <span class="a-hjelp">Klikk en luke · Bare åpne luker kan velges</span>
+            <button class="overlay-lukk" id="advent-lukk" type="button" aria-label="Lukk adventskalenderen">Lukk</button>
+          </div>
           <div id="advent-grid"></div>
           <div id="advent-msg"></div>
         </div>
         <div id="luke-view" hidden>
-          <div class="lv-head"><span id="lv-nr"></span><span id="lv-type"></span></div>
+          <div class="lv-head"><span id="lv-nr"></span><span id="lv-type"></span><button class="overlay-lukk" id="luke-lukk" type="button">Lukk</button></div>
           <div id="lv-text"></div>
           <div id="lv-svar" hidden></div>
           <div id="lv-hint"></div>
@@ -36,16 +40,40 @@
 
       <div id="kreditt">Vær og sol: MET Norway (CC BY 4.0) · Kp: NOAA SWPC</div>
       <div id="etikett">
-        <div class="kol venstre">
-          <div class="hoved" id="e-v1"></div>
-          <div class="detalj" id="e-v2"></div>
-          <div class="detalj" id="e-v3"></div>
-        </div>
-        <div class="kol hoyre">
-          <div class="hoved" id="e-h1"></div>
-          <div class="detalj" id="e-h2"></div>
-          <div class="detalj" id="e-h3"></div>
-        </div>
+        <section class="info-kolonne vaer-info" aria-labelledby="vaer-tittel">
+          <h2 class="info-tittel" id="vaer-tittel">
+            <svg class="info-ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
+            Vær og natur
+          </h2>
+          <div class="hoved" id="vaer-hoved"></div>
+          <div class="info-linje" id="vaer-nedbor"></div>
+          <div class="info-linje" id="vaer-sol"></div>
+          <div class="info-linje" id="vaer-dagslys"></div>
+          <div class="info-linje" id="vaer-endring"></div>
+          <div class="info-linje" id="vaer-maane"></div>
+          <div class="info-linje" id="vaer-nordlys"></div>
+        </section>
+        <section class="info-kolonne familie-info" aria-labelledby="familie-tittel">
+          <h2 class="info-tittel" id="familie-tittel">
+            <svg class="info-ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="1"/><path d="M7 3v6m10-6v6M3 11h18"/></svg>
+            Familie og hendelser
+          </h2>
+          <div class="hoved" id="familie-bursdag"></div>
+          <div class="info-linje" id="familie-ferie"></div>
+          <div class="info-linje" id="familie-merkedag"></div>
+          <div class="info-linje advent-status" id="familie-advent"></div>
+          <button id="advent-apne" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v12H3zM2 5h20v4H2zM12 5v16M8 5C5 5 5 1 8 2c2 1 4 3 4 3m4 0c3 0 3-4 0-3-2 1-4 3-4 3"/></svg>
+            <span id="advent-apne-tekst">Åpne dagens luke</span>
+          </button>
+        </section>
+        <section class="info-kolonne fakta-info" aria-labelledby="fakta-tittel">
+          <h2 class="info-tittel" id="fakta-tittel">
+            <svg class="info-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.8-5.1 2.8 1-5.7-4.1-4 5.7-.8z"/></svg>
+            Visste du at ...?
+          </h2>
+          <div class="fakta-tekst" id="dagens-fakta"></div>
+        </section>
       </div>
       <div id="test-badge" hidden>Testmodus</div>
     </div>
@@ -77,9 +105,10 @@
         <div>
           <label class="row"><input type="checkbox" id="t-usetime"> Bruk egen dato og klokkeslett</label>
           <label>Dato og klokkeslett <input type="datetime-local" id="t-time"></label>
-          <label>Nattmodus
-            <select id="t-natt"><option value="auto">Automatisk (config.json)</option><option value="on">Alltid på</option><option value="off">Av</option></select>
+          <label>Kveldsmodus
+            <select id="t-natt"><option value="auto">Automatisk 18:00–06:30</option><option value="on">Alltid på</option><option value="off">Av</option></select>
           </label>
+          <label class="row"><input type="checkbox" id="t-peis"> Vis fullskjerms peis manuelt</label>
           <label>Kp-verdi (tom = ekte prognose) <input type="number" id="t-kp" min="0" max="9" step="1"></label>
         </div>
       </div>
@@ -87,6 +116,9 @@
         <button id="t-apply">Bruk</button>
         <button id="t-reset">Tilbake til vanlig</button>
         <button id="t-neste">Neste motiv</button>
+        <button id="t-1759">Kl. 17:59</button>
+        <button id="t-1800">Kl. 18:00</button>
+        <button id="t-0630">Kl. 06:30</button>
         <span class="skille"></span>
         <select id="t-hvem"><option value="tilfeldig">Tilfeldig overraskelse</option></select>
         <button id="t-overrask">Overrask meg</button>
@@ -107,6 +139,7 @@
   <script src="surprises.js"></script>
   <script src="advent.js"></script>
   <script src="advent-tv.js"></script>
+  <script src="fakta.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

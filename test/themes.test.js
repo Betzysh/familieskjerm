@@ -35,3 +35,11 @@ test('norsk dato, uke og tekster', () => {
   assert.strictEqual(T.message(new Date(2026, 11, 23), 'jul'), 'Lille julaften');
   assert.strictEqual(T.message(new Date(2026, 11, 24), 'jul'), 'God jul!');
 });
+
+test('kveldsmodus følger grensene 18:00 og 06:30', () => {
+  const cfg = { fra: '18:00', til: '06:30' };
+  assert.strictEqual(T.isNightTime(new Date(2026, 11, 17, 17, 59), cfg), false);
+  assert.strictEqual(T.isNightTime(new Date(2026, 11, 17, 18, 0), cfg), true);
+  assert.strictEqual(T.isNightTime(new Date(2026, 11, 18, 6, 29), cfg), true);
+  assert.strictEqual(T.isNightTime(new Date(2026, 11, 18, 6, 30), cfg), false);
+});

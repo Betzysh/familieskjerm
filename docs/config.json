@@ -5,15 +5,15 @@
     "lon": 7.9956,
     "tidssone": "Europe/Oslo"
   },
-  "motivIntervallMinutter": 60,
+  "motivIntervallMinutter": 15,
   "overraskelser": {
     "minMinutter": 1,
     "maksMinutter": 5
   },
   "nattmodus": {
-    "fra": "21:00",
+    "fra": "18:00",
     "til": "06:30",
-    "peis": true
+    "peis": false
   },
   "nordlys": {
     "kpTerskel": 5

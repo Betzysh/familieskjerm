@@ -1,35 +1,36 @@
 /* Familieskjerm – innrammet kunsttrykk. Alt er tegnet for 1920x1080 og skaleres i app.js. */
 :root {
-  --ramme: #2b2723; --passepartout: #efe9df; --blekk: #2b2723; --lin: #efe9df; --dempet: #84796d;
+  --ramme: #efe9df; --passepartout: #efe9df; --blekk: #2b2723; --lin: #efe9df; --dempet: #84796d;
   --falu: #9b3b2e; --rav: #d99a45; --salvie: #97a68c; --blaa: #2e4466; --oker: #c9a24a; --cognac: #9a5a34;
   --serif: Georgia, "Times New Roman", "DejaVu Serif", serif;
   --sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", "DejaVu Sans", sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--ramme); overflow: hidden; cursor: none; }
-body.menu-open { cursor: default; }
+body.menu-open, body.advent-open { cursor: default; }
 [hidden] { display: none !important; }
 
 #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: var(--ramme); }
 
 /* ---------- Ramme og passepartout ---------- */
 #passepartout {
-  position: absolute; inset: 22px; background: var(--passepartout);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35), inset 0 3px 14px rgba(0, 0, 0, .16);
+  position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 4fr) minmax(0, 1fr);
+  gap: 12px; padding: 18px 20px 12px; background: var(--passepartout);
+  box-shadow: inset 0 0 0 1px rgba(43, 39, 35, .18);
 }
 #bilde {
-  position: absolute; left: 202px; top: 46px; width: 1472px; height: 828px; overflow: hidden; contain: strict;
+  position: relative; justify-self: stretch; align-self: stretch; width: 100%; height: 100%;
+  overflow: hidden; contain: strict;
   background: #a8bccb;
-  box-shadow: 0 0 0 5px #f8f5ef, 0 0 0 6px rgba(43, 39, 35, .14);
+  box-shadow: 0 0 0 1px rgba(43, 39, 35, .28);
 }
 #bilde::after { /* skråkant-skygge innerst i passepartouten */
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 30;
   box-shadow: inset 2px 3px 6px rgba(43, 39, 35, .22);
 }
-
 /* ---------- Motivene ---------- */
 #motiver, .motiv, .motiv > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.motiv { opacity: 0; transition: opacity 4s ease-in-out; will-change: opacity; }
+.motiv { opacity: 0; transition: opacity 2.6s ease-in-out; will-change: opacity; }
 .motiv.synlig { opacity: 1; }
 .motiv .lag { overflow: hidden; }
 .m-skygge, .m-figurer { pointer-events: none; }
@@ -38,7 +39,12 @@ body.menu-open { cursor: default; }
 .fase-morgen .m-skygge { background: rgba(240, 190, 160, .10); }
 .fase-skumring .m-skygge { background: rgba(40, 52, 88, .34); }
 .fase-natt .m-skygge { background: rgba(14, 22, 42, .56); }
-.motiv.nattmodus .m-skygge { background: rgba(10, 14, 28, .70); }
+.motiv.kveldsmodus .m-skygge {
+  background: linear-gradient(180deg, rgba(115, 77, 60, .04), rgba(210, 132, 68, .13));
+}
+.motiv.fase-natt.kveldsmodus .m-skygge {
+  background: linear-gradient(180deg, rgba(14, 22, 42, .46), rgba(165, 95, 48, .18));
+}
 
 .stjerner { opacity: 0; }
 .fase-skumring .stjerner { opacity: .35; }
@@ -46,9 +52,13 @@ body.menu-open { cursor: default; }
 
 .motiv .vindu { fill: #4a5260; }
 .motiv:not(.fase-dag) .vindu { fill: #f2c46d; }
-.motiv.nattmodus .vindu { fill: #f6ad55; }
+.motiv.kveldsmodus .vindu { fill: #f6b75e; }
 .fase-dag .glod { display: none; }
-.motiv.nattmodus .glod { opacity: 1; }
+.motiv.kveldsmodus .glod { display: block; opacity: 1; }
+.kveldsild { display: none; }
+.motiv.kveldsmodus .kveldsild { display: block; }
+.motiv.kveldsmodus .kveldsild .kvelds-glorie { animation: kvelds-glorie 3.8s ease-in-out infinite alternate; }
+@keyframes kvelds-glorie { from { opacity: .38; } to { opacity: .58; } }
 .fase-dag .kun-morkt, .fase-morgen .kun-morkt { display: none; }
 .motiv:not(.sesong-jul) .kun-jul { display: none; }
 
@@ -96,47 +106,50 @@ body.menu-open { cursor: default; }
 @keyframes nb { from { transform: translateX(-4%) scaleY(1); } to { transform: translateX(4%) scaleY(1.25); } }
 
 /* ---------- Nedbør, feiring og klokke ---------- */
-#partikler { position: absolute; left: 0; top: 0; width: 1472px; height: 828px; pointer-events: none; z-index: 5; }
-#flaggranke { position: absolute; left: 0; top: 0; width: 1472px; height: 120px; z-index: 6; pointer-events: none;
+#partikler { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+#flaggranke { position: absolute; left: 0; top: 0; width: 100%; height: 120px; z-index: 6; pointer-events: none;
   transform: translateY(-130px); transition: transform 2.5s ease-out; }
 #flaggranke.pa { transform: translateY(0); }
 #flaggranke .svai { transform-box: view-box; transform-origin: 736px 0; animation: svai 6s ease-in-out infinite alternate; }
 @keyframes svai { from { transform: rotate(-.6deg); } to { transform: rotate(.6deg); } }
 
-#klokke { position: absolute; left: 66px; top: 40px; z-index: 8; transition: color 3s; }
-#tid { font-family: var(--serif); font-size: 176px; line-height: .92; letter-spacing: -.01em; }
-#dato { font-family: var(--sans); font-size: 22px; letter-spacing: .32em; text-transform: uppercase; margin-top: 18px; padding-left: 6px; }
+#klokke { position: absolute; left: 64px; top: 38px; z-index: 8; transition: color 3s; }
+#tid { font-family: Georgia, "Georgia Pro", "DejaVu Serif", "Liberation Serif", serif; font-size: 164px; line-height: .92; letter-spacing: -.01em; }
+#dato { font-family: var(--sans); font-size: 21px; letter-spacing: .32em; text-transform: uppercase; margin-top: 16px; padding-left: 6px; }
 .blekk-mork #klokke { color: var(--blekk); }
 .blekk-mork #dato { color: rgba(43, 39, 35, .72); }
 .blekk-lys #klokke { color: #f3eee5; text-shadow: 0 1px 22px rgba(10, 14, 28, .35); }
 .blekk-lys #dato { color: rgba(243, 238, 229, .8); }
 
 /* ---------- Etiketten på passepartouten ---------- */
-#etikett { position: absolute; left: 202px; top: 898px; width: 1472px; height: 128px; display: flex; justify-content: space-between;
-  transition: opacity 4s; }
-.kol { overflow: hidden; }
-.venstre { width: 800px; }
-.hoyre { width: 640px; text-align: right; }
-.hoved { font-family: var(--serif); font-size: 38px; line-height: 50px; color: var(--blekk); white-space: nowrap; }
-.detalj { font-family: var(--sans); font-size: 19px; line-height: 34px; letter-spacing: .16em; text-transform: uppercase;
+#etikett { position: relative; width: 100%; height: 100%; display: grid;
+  grid-template-columns: 1.08fr 1fr .92fr; gap: 38px; }
+.info-kolonne { min-width: 0; overflow: hidden; padding-right: 32px; border-right: 1px solid rgba(43, 39, 35, .16); }
+.info-kolonne:last-child { padding-right: 0; border-right: 0; }
+.info-tittel { display: flex; gap: 10px; align-items: center; margin: 0 0 5px; font-family: var(--sans);
+  font-size: 15px; line-height: 18px; letter-spacing: .22em; text-transform: uppercase; color: var(--dempet); font-weight: 400; }
+.info-ikon { width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hoved { font-family: var(--serif); font-size: 28px; line-height: 31px; color: var(--blekk); white-space: nowrap; }
+.info-linje { font-family: var(--sans); font-size: 16px; line-height: 19px; letter-spacing: .11em; text-transform: uppercase;
   color: var(--dempet); white-space: nowrap; }
-.detalj.fest { font-family: var(--serif); font-style: italic; font-size: 28px; letter-spacing: 0; text-transform: none; color: var(--falu); }
-#stage.natt #etikett { opacity: .35; }
-#kreditt { position: absolute; right: 202px; top: 17px; font-family: var(--sans); font-size: 11px; letter-spacing: .14em;
+.hoved.fest { font-style: italic; color: var(--falu); }
+.fakta-tekst { padding-top: 9px; font-family: var(--serif); font-size: 27px; line-height: 1.28; color: var(--blekk); }
+#kreditt { position: absolute; right: 20px; top: 4px; font-family: var(--sans); font-size: 9px; letter-spacing: .14em;
   text-transform: uppercase; color: var(--dempet); opacity: .55; white-space: nowrap; }
-#stage.natt #kreditt { opacity: .2; }
-#test-badge { position: absolute; right: 202px; top: 14px; font-family: var(--sans); font-size: 14px; letter-spacing: .3em;
+#test-badge { position: absolute; left: 20px; top: 3px; font-family: var(--sans); font-size: 12px; letter-spacing: .3em;
   text-transform: uppercase; color: var(--falu); }
 
 /* ---------- Adventskalender ---------- */
-#advent { position: absolute; inset: 50px 110px; z-index: 20; background: rgba(246, 242, 234, .97); padding: 26px 40px;
+#advent { position: absolute; inset: 24px 110px; z-index: 20; background: rgba(246, 242, 234, .98); padding: 26px 40px;
   box-shadow: 0 12px 40px rgba(20, 16, 12, .28); }
-.a-topp { display: flex; align-items: baseline; }
+.a-topp { display: flex; align-items: center; gap: 22px; }
 .a-tittel { font-family: var(--serif); font-size: 44px; color: var(--blekk); }
 .a-hjelp { margin-left: auto; font-family: var(--sans); font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: var(--dempet); }
+.overlay-lukk { font-family: var(--sans); font-size: 17px; letter-spacing: .12em; text-transform: uppercase; padding: 10px 18px;
+  color: var(--blekk); background: transparent; border: 1px solid rgba(43, 39, 35, .45); cursor: pointer; }
 #advent-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 22px; }
 .door { position: relative; height: 128px; display: flex; align-items: center; justify-content: center;
-  font-family: var(--serif); font-size: 54px; color: #f3eee5; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .12); }
+  font-family: var(--serif); font-size: 54px; color: #f3eee5; border: 0; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .12); cursor: pointer; }
 .door:nth-child(5n+1) { background: var(--falu); } .door:nth-child(5n+2) { background: #73846c; }
 .door:nth-child(5n+3) { background: var(--blaa); } .door:nth-child(5n+4) { background: #b8913f; } .door:nth-child(5n) { background: var(--cognac); }
 .door.locked { opacity: .38; }
@@ -148,6 +161,11 @@ body.menu-open { cursor: default; }
 @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 @keyframes swing { to { transform: perspective(600px) rotateY(-75deg); } }
 #advent-msg { min-height: 30px; margin-top: 16px; text-align: center; font-family: var(--sans); font-size: 20px; letter-spacing: .08em; color: var(--falu); }
+#advent-apne { display: inline-flex; align-items: center; gap: 9px; margin-top: 7px; padding: 7px 12px; border: 1px solid rgba(43, 39, 35, .38);
+  background: transparent; color: var(--blekk); font: 16px/1.2 var(--sans); letter-spacing: .09em; text-transform: uppercase; cursor: pointer; }
+#advent-apne svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+#advent-apne:focus-visible, .overlay-lukk:focus-visible, .door:focus-visible { outline: 3px solid var(--rav); outline-offset: 3px; }
+#advent, #luke-view, #advent-apne { cursor: default; }
 
 #luke-view { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 980px; z-index: 25;
   background: #f6f2ea; padding: 44px 64px 36px; text-align: center; box-shadow: 0 16px 50px rgba(20, 16, 12, .32); }
@@ -177,9 +195,25 @@ body.menu-open { cursor: default; }
 #t-status .bad { color: var(--falu); }
 #test-menu .hint { margin: 10px 0 0; font-size: 14px; color: var(--dempet); }
 
+/* Portrettvisning: beholder 16:9-bildet, men stabler informasjonen for lesbar mobiltekst. */
+#stage.portrett #passepartout { display: block; padding: 24px; }
+#stage.portrett #bilde { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+#stage.portrett #etikett { display: grid; grid-template-columns: 1fr; width: 100%; height: auto; gap: 28px; margin-top: 32px; }
+#stage.portrett .info-kolonne { min-height: 330px; padding: 0 0 24px; border-right: 0; border-bottom: 1px solid rgba(43, 39, 35, .2); }
+#stage.portrett .info-kolonne:last-child { border-bottom: 0; }
+#stage.portrett .info-tittel { gap: 20px; font-size: 42px; line-height: 50px; letter-spacing: .14em; }
+#stage.portrett .info-ikon { width: 48px; height: 48px; flex-basis: 48px; }
+#stage.portrett .hoved { font-size: 58px; line-height: 68px; white-space: normal; }
+#stage.portrett .info-linje { font-size: 42px; line-height: 49px; letter-spacing: .06em; white-space: normal; }
+#stage.portrett .fakta-tekst { font-size: 58px; line-height: 1.25; }
+#stage.portrett #advent-apne { margin-top: 18px; padding: 15px 22px; font-size: 40px; }
+#stage.portrett #advent-apne svg { width: 42px; height: 42px; }
+#stage.portrett #kreditt, #stage.portrett #test-badge { top: 5px; font-size: 20px; }
+
 /* ---------- Redusert bevegelse ---------- */
 @media (prefers-reduced-motion: reduce) {
   .anim.on *, .anim.on, .nb, #flaggranke .svai, .m-nordlys { animation: none !important; }
   .motiv { transition-duration: 1.2s; }
   #flaggranke { transition: none; }
+  .kveldsild .kvelds-glorie { animation: none !important; }
 }

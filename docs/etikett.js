@@ -7,7 +7,9 @@
   const S = node ? require('./symbols') : root.Vaersymboler;
 
   const pad = (n) => String(n).padStart(2, '0');
-  const hm = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const hm = (d) => new Intl.DateTimeFormat('nb-NO', {
+    timeZone: 'Europe/Oslo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).format(new Date(d));
   const num = (x) => String(x).replace('.', ',');
   const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
   const temp = (t) => { const r = Math.round(t); return `${r < 0 ? '−' + Math.abs(r) : r}°`; };
@@ -40,6 +42,32 @@
     return [l1, l2.join(' · '), l3.join(' · ')];
   }
 
+  function vaerOgNatur({ vaer, astro, kp, now, auroraOn, vaerFeil, sted }) {
+    const linjer = [];
+    const hoved = vaer && vaer.naa
+      ? `${temp(vaer.naa.temp)} · ${cap(S.describe(vaer.naa.symbol).tekst || '')}`.trim()
+      : vaerFeil ? '' : 'Venter på været fra Yr';
+    if (vaer && vaer.naa) linjer.push(vaer.sum6 > 0 ? `${num(Math.round(vaer.sum6 * 10) / 10)} mm nedbør neste 6 t` : 'Opphold neste 6 t');
+    else linjer.push('');
+    const sol = astro && astro.sol;
+    if (sol && sol.opp && sol.ned) {
+      const opp = new Date(sol.opp), ned = new Date(sol.ned);
+      const min = Math.round((ned - opp) / 60000);
+      linjer.push(`Sol ${hm(opp)}–${hm(ned)}`);
+      linjer.push(`${Math.floor(min / 60)} t ${min % 60} min dagslys`);
+      const lat = (sted && sted.lat) || 58.1467, lon = (sted && sted.lon) || 7.9956;
+      const iGaar = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+      const endring = Math.round(A.daylightMinutes(now, lat, lon) - A.daylightMinutes(iGaar, lat, lon));
+      linjer.push(endring > 0 ? `Dagen er ${endring} min lengre enn i går`
+        : endring < 0 ? `Dagen er ${Math.abs(endring)} min kortere enn i går` : 'Dagen er like lang som i går');
+    } else linjer.push('', '', '');
+    if (astro && astro.maane && astro.maane.fase != null) linjer.push(`Månen: ${cap(A.moonPhaseName(astro.maane.fase))}`);
+    else linjer.push('');
+    if (A.isAuroraSeason(now) && kp != null) linjer.push(`Nordlys: Kp ${num(Math.round(kp * 10) / 10)}${auroraOn ? ' – se opp!' : ` – ${A.auroraText(kp)}`}`);
+    else linjer.push('');
+    return { hoved, linjer };
+  }
+
   // ---- Høyre kolonne: nedtellinger ----
   function storHendelse(e) {
     if (e.kind === 'ferie' && e.ongoing) return `${e.title} – til ${F.DAYS[e.end.getDay()]} ${dagMnd(e.end)}`;
@@ -56,6 +84,33 @@
     const b = list[0];
     if (!b) return { tekst: '', idag };
     return { tekst: b.age ? `${b.name} blir ${b.age} år ${om(b.days)}` : `${b.name} har bursdag ${om(b.days)}`, idag };
+  }
+
+  function familie({ now, config, advent }) {
+    const alle = N.upcoming(now, config, 200);
+    const b = bursdagTekst(alle.filter((e) => e.kind === 'bursdag'));
+    const ferie = alle.find((e) => e.kind === 'ferie');
+    const iDesember = now.getMonth() === 11 && now.getDate() <= 24;
+    const julaften = iDesember ? alle.find((e) => e.kind === 'jul') : null;
+    const mai17 = alle.find((e) => e.kind === 'mai17' && e.days <= 45);
+    const merkedag = julaften ? (julaften.days === 0 ? 'God jul! I dag er det julaften.'
+      : `Julaften ${om(julaften.days)}`) : mai17 ? (mai17.days === 0 ? 'Gratulerer med dagen, Norge!' : `17. mai ${om(mai17.days)}`) : '';
+    const status = advent && advent.aktiv
+      ? (advent.apnet.includes(advent.maks) ? `Adventsluke ${advent.maks} er åpnet` : `Adventsluke ${advent.maks} er klar`)
+      : '';
+    let feiring = null;
+    if (b.idag.length) feiring = { type: 'bursdag', nokkel: 'b:' + b.idag.map((e) => e.name).join('+') + ':' + startOfDay(now).getTime() };
+    else if (mai17 && mai17.days === 0) feiring = { type: 'mai17', nokkel: 'mai17:' + now.getFullYear() };
+    return {
+      bursdag: b.tekst || 'Ingen bursdag er registrert i config.json',
+      ferie: ferie ? storHendelse(ferie) : '',
+      merkedag,
+      advent: status,
+      adventAktiv: !!(advent && advent.aktiv),
+      adventDagApnet: !!(advent && advent.aktiv && advent.apnet.includes(advent.maks)),
+      bursdagIDag: b.idag.length > 0,
+      feiring,
+    };
   }
 
   // Sesongbasert «visste du»-linje.
@@ -95,21 +150,16 @@
   }
 
   function hoyre({ now, config, advent }) {
-    const alle = N.upcoming(now, config, 200);
-    const stor = alle.find((e) => e.kind !== 'bursdag');
-    const b = bursdagTekst(alle.filter((e) => e.kind === 'bursdag'));
-    let feiring = null;
-    if (b.idag.length) feiring = { type: 'bursdag', nokkel: 'b:' + b.idag.map((e) => e.name).join('+') + ':' + startOfDay(now).getTime() };
-    else if (stor && stor.kind === 'mai17' && stor.days === 0) feiring = { type: 'mai17', nokkel: 'mai17:' + y(now) };
+    const h = familie({ now, config, advent });
     return {
-      linjer: [stor ? storHendelse(stor) : '', b.tekst, funFact(now, advent, config && config.sted)],
-      bursdagIDag: b.idag.length > 0,
-      feiring,
+      linjer: [h.merkedag || h.ferie, h.bursdag, h.advent || funFact(now, advent, config && config.sted)],
+      bursdagIDag: h.bursdagIDag,
+      feiring: h.feiring,
     };
   }
   const y = (d) => d.getFullYear();
 
-  const api = { venstre, hoyre, funFact, temp };
+  const api = { venstre, hoyre, vaerOgNatur, familie, funFact, temp };
   if (node) module.exports = api;
   else root.Etikett = api;
 })(typeof window !== 'undefined' ? window : globalThis);

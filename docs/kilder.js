@@ -22,6 +22,25 @@
   function localDate(timeZone, date = new Date()) {
     return new Intl.DateTimeFormat('sv-SE', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
   }
+  function wallClockDate(timeZone, date = new Date()) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+      timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+    }).formatToParts(date).filter((x) => x.type !== 'literal').map((x) => [x.type, Number(x.value)]));
+    return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second, 0);
+  }
+  function epochFromInput(value, timeZone) {
+    const m = typeof value === 'string' && value.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    if (!m) return NaN;
+    const target = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+    let guess = target;
+    for (let i = 0; i < 3; i++) {
+      const wall = wallClockDate(timeZone, new Date(guess));
+      const represented = Date.UTC(wall.getFullYear(), wall.getMonth(), wall.getDate(), wall.getHours(), wall.getMinutes());
+      guess += target - represented;
+    }
+    return guess;
+  }
 
   function sted(cfg) {
     const s = (cfg && cfg.sted) || {};
@@ -197,7 +216,7 @@
     return { vaer, astro, nordlys, hent };
   }
 
-  const api = { MET, NOAA_KP, TTL, tzOffset, localDate, sted, parseForecast, trimForecast, parseSun, parseMoon, parseKp, createKilder };
+  const api = { MET, NOAA_KP, TTL, tzOffset, localDate, wallClockDate, epochFromInput, sted, parseForecast, trimForecast, parseSun, parseMoon, parseKp, createKilder };
   if (node) module.exports = api;
   else root.Kilder = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,4 +1,4 @@
-// Familieskjermen: klokke, motiv, vær, etikett, nattmodus, overraskelser og testmeny.
+// Familieskjermen: klokke, motiv, vær, informasjon, kveldsmodus, overraskelser og testmeny.
 (function () {
   const F = window.Familieskjerm, A = window.Astro, E = window.Etikett, FX = window.FX, M = window.Motiver, O = window.Overraskelser;
   const $ = (id) => document.getElementById(id);
@@ -9,20 +9,29 @@
 
   // ---- Skalering til skjermen (alt er tegnet for 1920x1080) ----
   function fit() {
-    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
-    stage.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px, ${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
+    const portrett = innerWidth <= 700 && innerHeight > innerWidth;
+    const hoyde = portrett ? 2600 : 1080;
+    const s = portrett ? innerWidth / 1920 : Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.classList.toggle('portrett', portrett);
+    stage.style.transform = portrett
+      ? `translate(0, 0) scale(${s})`
+      : `translate(${(innerWidth - 1920 * s) / 2}px, ${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
+    stage.style.height = `${hoyde}px`;
   }
   addEventListener('resize', fit);
   fit();
 
   // ---- Testoverstyringer ----
-  const STANDARD = { sesong: 'auto', motiv: 'auto', fase: 'auto', vaer: 'auto', natt: 'auto', kp: null, offsetMs: 0 };
+  const STANDARD = { sesong: 'auto', motiv: 'auto', fase: 'auto', vaer: 'auto', natt: 'auto', peis: false, kp: null, offsetMs: 0 };
   const test = Object.assign({}, STANDARD);
-  const now = () => new Date(Date.now() + test.offsetMs);
+  const tidsSone = () => 'Europe/Oslo';
+  const nowInstant = () => new Date(Date.now() + test.offsetMs);
+  const now = () => window.Kilder.wallClockDate(tidsSone(), nowInstant());
   const isTesting = () => Object.keys(STANDARD).some((k) => test[k] !== STANDARD[k]);
 
   // ---- Data: config.json fra samme mappe, vær/sol/måne/Kp direkte fra MET og NOAA (cachet i localStorage) ----
-  const data = { config: {}, configError: null, vaer: null, vaerError: null, astro: null, astroError: null, kp: null, kpError: null };
+  const data = { config: {}, configError: null, fakta: {}, faktaError: null, vaer: null, vaerError: null,
+    astro: null, astroError: null, kp: null, kpError: null };
   const lager = (() => { try { const s = window.localStorage; s.getItem('x'); return s; } catch { return null; } })();
   const kilder = window.Kilder.createKilder({ storage: lager, getConfig: () => data.config });
   async function loadConfig() {
@@ -41,6 +50,16 @@
   }
   const loadWeather = () => Promise.all([load('vaer', kilder.vaer), load('astro', kilder.astro), load('kp', kilder.nordlys)])
     .then(() => { lastEtikett = ''; tick(); }).catch(() => {});
+  async function loadFacts() {
+    try {
+      const r = await fetch('fakta.json', { cache: 'no-cache' });
+      if (!r.ok) throw new Error(`fakta.json: HTTP ${r.status}`);
+      data.fakta = await r.json();
+      data.faktaError = null;
+      lastEtikett = '';
+      tick();
+    } catch (e) { data.faktaError = e.message; }
+  }
 
   const sted = () => Object.assign({ lat: 58.1467, lon: 7.9956 }, data.config.sted || {});
   function metSol(d) {
@@ -54,18 +73,17 @@
     return s.opp ? { opp: s.opp.toISOString(), ned: s.ned.toISOString() } : s;
   }
   const kpNow = () => (test.kp != null ? test.kp : data.kp ? data.kp.kpNaa : null);
-  function auroraOn(d, sol) {
+  function auroraOn(instant, d, sol) {
     const kp = kpNow(), terskel = data.kp ? data.kp.terskel : (data.config.nordlys || {}).kpTerskel || 5;
     if (!A.isAuroraSeason(d) || kp == null || kp < terskel) return false;
-    return test.fase !== 'auto' ? test.fase === 'natt' : A.darkForAurora(d, sol, 0);
+    return test.fase !== 'auto' ? test.fase === 'natt' : A.darkForAurora(instant, sol, 0);
   }
 
-  // ---- Nattmodus ----
-  let nightOn = false, peisFra = 0;
-  const peisPa = () => (data.config.nattmodus || {}).peis !== false;
+  // ---- Kveldsstemning og manuelt fullskjermsbilde ----
+  let eveningOn = false, fullPeis = false;
 
   // ---- Motivvalg og rotasjon ----
-  let motiv = null, motivSesong = null, nesteBytte = 0, sisteNokkel = '', forrigeId = null;
+  let motiv = null, motivSesong = null, nesteBytte = 0, sisteNokkel = '';
   function velgMotiv(sesong, unngå) {
     const liste = M.forSesong(sesong);
     if (!liste.length) return null;
@@ -77,7 +95,7 @@
 
   // ---- Animasjonsbudsjett: maks 3 samtidig utenom snø/regn ----
   let feiring = null, nordlysPa = false;
-  const opptatt = () => (feiring && !nightOn ? 1 : 0) + (nordlysPa ? 1 : 0);
+  const opptatt = () => (feiring ? 1 : 0) + (nordlysPa ? 1 : 0);
   function oppdaterAmbient() {
     const inst = M.aktiv();
     if (inst) inst.settAmbient(Math.min(2, Math.max(0, 3 - opptatt() - O.antall())));
@@ -89,42 +107,57 @@
     const tving = test.motiv !== 'auto' && (!motiv || motiv.id !== test.motiv);
     if (!motiv || sesong !== motivSesong || tving || (test.motiv === 'auto' && Date.now() >= nesteBytte)) {
       const nytt = velgMotiv(sesong, motiv && motiv.id);
-      if (nytt) { forrigeId = motiv && motiv.id; motiv = nytt; motivSesong = sesong; nesteBytte = Date.now() + intervallMs(); }
+      if (nytt) { motiv = nytt; motivSesong = sesong; nesteBytte = Date.now() + intervallMs(); }
     }
     if (!motiv) return;
-    const peis = nightOn && peisPa() && Date.now() >= peisFra && M.finn('natt/peis');
-    const vis = peis || motiv;
+    const vis = fullPeis ? M.finn('natt/peis') || motiv : motiv;
     const maaneFase = data.astro && data.astro.maane ? data.astro.maane.fase : null;
-    const nokkel = [vis.id, fase, sesong, nightOn, maaneFase == null ? '' : Math.round(maaneFase / 10)].join('|');
+    const nokkel = [vis.id, fase, sesong, eveningOn, fullPeis, maaneFase == null ? '' : Math.round(maaneFase / 10)].join('|');
     if (nokkel === sisteNokkel) return;
     const forste = !sisteNokkel;
     sisteNokkel = nokkel;
     O.stoppAlle();
-    M.vis(vis, { fase, sesong, natt: nightOn, maaneFase, straks: forste, ambientMaks: Math.min(2, 3 - opptatt()), vedBytte: oppdaterAmbient });
+    M.vis(vis, { fase, sesong, kveldsmodus: eveningOn, fullPeis, maaneFase, straks: forste, blendMs: 2600,
+      ambientMaks: Math.min(2, 3 - opptatt()), vedBytte: () => {
+        oppdaterAmbient();
+        fyllOverraskelser();
+        showStatus();
+      } });
   }
 
   // ---- Klokke og etikett ----
   function fitLine(el) {
     el.style.fontSize = ''; el.style.letterSpacing = '';
     let size = parseFloat(getComputedStyle(el).fontSize), n = 0;
-    while (el.scrollWidth > el.clientWidth + 1 && size > 13 && n++ < 30) { size -= 1; el.style.fontSize = size + 'px'; }
+    while (el.scrollWidth > el.clientWidth + 1 && size > 12 && n++ < 30) { size -= 1; el.style.fontSize = size + 'px'; }
   }
-  function settLinje(id, tekst, cls) {
+  function settLinje(id, tekst, cls, fit = true) {
     const el = $(id);
     if (el.textContent === tekst && (!cls || el.classList.contains(cls))) return;
     el.textContent = tekst;
     el.classList.toggle('fest', cls === 'fest');
-    fitLine(el);
+    el.hidden = !tekst;
+    if (fit) fitLine(el);
   }
   let lastEtikett = '';
-  function renderEtikett(d, sol, aurora) {
-    const v = E.venstre({ vaer: data.vaer, astro: { sol, maane: data.astro && data.astro.maane }, kp: kpNow(), now: d, auroraOn: aurora, vaerFeil: !!data.vaerError });
-    const h = E.hoyre({ now: d, config: data.config, advent: window.AdventTV.status });
-    const nokkel = JSON.stringify([v, h.linjer, h.bursdagIDag]);
+  function renderEtikett(d, sesong, sol, aurora) {
+    const v = E.vaerOgNatur({ vaer: data.vaer, astro: { sol, maane: data.astro && data.astro.maane }, kp: kpNow(), now: d,
+      auroraOn: aurora, vaerFeil: !!data.vaerError, sted: sted() });
+    const h = E.familie({ now: d, config: data.config, advent: window.AdventTV.status });
+    const fakta = window.Fakta.dagens(d, data.fakta, sesong);
+    const nokkel = JSON.stringify([v, h, fakta, d.getMonth(), d.getDate()]);
     if (nokkel !== lastEtikett) {
       lastEtikett = nokkel;
-      settLinje('e-v1', v[0]); settLinje('e-v2', v[1]); settLinje('e-v3', v[2]);
-      settLinje('e-h1', h.linjer[0]); settLinje('e-h2', h.linjer[1], h.bursdagIDag ? 'fest' : ''); settLinje('e-h3', h.linjer[2]);
+      settLinje('vaer-hoved', v.hoved);
+      ['nedbor', 'sol', 'dagslys', 'endring', 'maane', 'nordlys'].forEach((id, i) => settLinje(`vaer-${id}`, v.linjer[i]));
+      settLinje('familie-bursdag', h.bursdag, h.bursdagIDag ? 'fest' : '');
+      settLinje('familie-ferie', h.ferie);
+      settLinje('familie-merkedag', h.merkedag);
+      settLinje('familie-advent', h.advent);
+      settLinje('dagens-fakta', fakta, '', false);
+      const apne = $('advent-apne');
+      apne.hidden = !(d.getMonth() === 11 && d.getDate() <= 24 && h.adventAktiv);
+      $('advent-apne-tekst').textContent = h.adventDagApnet ? 'Se dagens luke igjen' : 'Åpne dagens luke';
     }
     return h.feiring;
   }
@@ -142,7 +175,7 @@
   })();
   let feiringNokkel = null, sisteKonfetti = 0;
   function settFeiring(f) {
-    const aktiv = f && !nightOn ? f : null;
+    const aktiv = f || null;
     const nokkel = aktiv ? aktiv.nokkel : null;
     if (nokkel !== feiringNokkel) {
       feiringNokkel = nokkel; feiring = aktiv;
@@ -165,19 +198,21 @@
   // ---- Hovedløkka (hvert sekund) ----
   let sistMinutt = -1;
   function tick() {
-    const d = now();
+    const instant = nowInstant(), d = now();
     const sesong = test.sesong === 'auto' ? F.themeFor(d) : test.sesong;
     const sol = solFor(d);
 
-    const natt = test.natt === 'on' || (test.natt === 'auto' && F.isNightTime(d, data.config.nattmodus));
-    if (natt !== nightOn) {
-      nightOn = natt;
-      peisFra = Date.now() + (sistMinutt === -1 ? 0 : 9000); // mørkne først, så peisen
-      stage.classList.toggle('natt', natt);
-      FX.setPaused(natt);
-      if (natt) O.stoppAlle();
+    const kveld = test.natt === 'on' || (test.natt === 'auto' && F.isNightTime(d, data.config.nattmodus));
+    const peis = !!test.peis || test.motiv === 'natt/peis';
+    if (kveld !== eveningOn || peis !== fullPeis) {
+      eveningOn = kveld;
+      fullPeis = peis;
+      stage.classList.toggle('kveld', eveningOn);
+      stage.classList.toggle('peis', fullPeis);
+      FX.setPaused(fullPeis);
+      if (fullPeis) O.stoppAlle();
     }
-    const fase = nightOn ? 'natt' : test.fase !== 'auto' ? test.fase : A.dayPhase(d, sol);
+    const fase = fullPeis ? 'natt' : test.fase !== 'auto' ? test.fase : A.dayPhase(instant, sol, d);
     oppdaterScene(d, sesong, fase);
 
     FX.setLysHimmel(fase === 'dag' || fase === 'morgen');
@@ -188,7 +223,7 @@
     const dato = `${F.DAYS[d.getDay()]} ${d.getDate()}. ${F.MONTHS[d.getMonth()]} · uke ${F.isoWeek(d)}`;
     if ($('dato').textContent !== dato) $('dato').textContent = dato;
 
-    const aurora = auroraOn(d, sol) && !nightOn;
+    const aurora = auroraOn(instant, d, sol) && !fullPeis;
     if (aurora !== nordlysPa || Date.now() < nordlysBlinkTil) {
       nordlysPa = aurora || Date.now() < nordlysBlinkTil;
       stage.classList.toggle('nordlys-pa', nordlysPa);
@@ -196,11 +231,11 @@
     }
 
     if (Date.now() >= stormTil) {
-      const pr = nightOn ? null : nedbor();
+      const pr = fullPeis ? null : nedbor();
       FX.particles.set(pr ? pr.type : null, pr ? pr.strength : 2);
     }
 
-    settFeiring(renderEtikett(d, sol, aurora));
+    settFeiring(renderEtikett(d, sesong, sol, aurora));
     if (d.getMinutes() !== sistMinutt) { sistMinutt = d.getMinutes(); showStatus(); }
     $('test-badge').hidden = !isTesting();
   }
@@ -211,9 +246,9 @@
     const c = data.config.overraskelser || {};
     const inst = M.aktiv();
     return {
-      inst, sesong: inst ? inst.sesong : null, fase: inst ? inst.fase : null,
+      inst, sesong: inst ? inst.sesong : null, fase: inst ? inst.fase : null, kveld: eveningOn,
       nyttaar: (d.getMonth() === 11 && d.getDate() === 31 && d.getHours() >= 17) || (d.getMonth() === 0 && d.getDate() === 1 && d.getHours() < 2),
-      blokkert: nightOn || window.AdventTV.isActive() || !inst || inst.m.sesong === 'natt',
+      blokkert: fullPeis || window.AdventTV.isActive() || !inst || inst.m.sesong === 'natt',
       ledige: Math.max(0, 3 - opptatt() - Math.min(2, inst ? inst.typer.length : 0)) || 1,
       minMin: c.minMinutter, maksMin: c.maksMinutter,
     };
@@ -234,7 +269,7 @@
   let nordlysBlinkTil = 0;
   window.AdventTV.init({
     today: () => ymd(now()),
-    blocked: () => nightOn || !$('test-menu').hidden,
+    blocked: () => fullPeis || !$('test-menu').hidden,
     play: (navn) => {
       const n = String(navn || '').toLowerCase().replace('ø', 'o');
       if (n === 'nordlys') { nordlysBlinkTil = Date.now() + 20000; tick(); return 20000; }
@@ -247,13 +282,13 @@
   // ---- Skjult testmeny (T) ----
   const menu = $('test-menu');
   const toLocalInput = (d) => `${ymd(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  const klokke = (ms) => { const d = new Date(ms); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  const klokke = (ms) => { const d = window.Kilder.wallClockDate(tidsSone(), new Date(ms)); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
   function fyllMotiver() {
     const ses = $('t-sesong').value === 'auto' ? F.themeFor(now()) : $('t-sesong').value;
     const valgt = test.motiv;
     $('t-motiv').innerHTML = '<option value="auto">Automatisk (bytter selv)</option>' +
       M.forSesong(ses).map((m) => `<option value="${esc(m.id)}">${esc(m.navn)}</option>`).join('') +
-      (M.finn('natt/peis') ? '<option value="natt/peis">Peisen (nattmodus)</option>' : '');
+      (M.finn('natt/peis') ? '<option value="natt/peis">Peisen (manuelt fullskjermsbilde)</option>' : '');
     $('t-motiv').value = [...$('t-motiv').options].some((o) => o.value === valgt) ? valgt : 'auto';
   }
   function fyllOverraskelser() {
@@ -273,16 +308,18 @@
     const items = N.readConfig(data.config).items;
     const nm = data.config.nattmodus || {};
     lines.push(cfgErr.length ? bad(`config.json: ${cfgErr.join('; ')}`)
-      : `config.json: ${items.filter((i) => i.kind === 'bursdag').length} bursdager, ${items.filter((i) => i.kind === 'ferie').length} ferier, nattmodus ${nm.fra || '–'}–${nm.til || '–'}${nm.peis === false ? '' : ' med peis'}, nytt motiv hvert ${Math.round(intervallMs() / 60000)}. minutt.`);
+      : `config.json: ${items.filter((i) => i.kind === 'bursdag').length} bursdager, ${items.filter((i) => i.kind === 'ferie').length} ferier, kveldsmodus ${nm.fra || '–'}–${nm.til || '–'}, nytt motiv hvert ${Math.round(intervallMs() / 60000)}. minutt.`);
     const inst = M.aktiv();
     lines.push(inst ? `Motiv: ${esc(inst.m.navn)} (${esc(inst.m.id)}), ${inst.fase}, bakgrunnsanimasjoner: ${inst.ambientPå} av ${inst.typer.length} (${inst.typer.join(', ') || 'ingen'}), overraskelser nå: ${O.antall()}.` : bad('Motiv: ingen lastet (sjekk scenes/motiver.json)'));
     const sol = solFor(d);
-    lines.push(`Sol: ${sol.opp ? klokke(Date.parse(sol.opp)) : '–'}–${sol.ned ? klokke(Date.parse(sol.ned)) : '–'} ${metSol(d) ? '(MET)' : '(utregnet)'} · fase etter solen: ${A.dayPhase(d, sol)}.`);
+    lines.push(`Sol: ${sol.opp ? klokke(Date.parse(sol.opp)) : '–'}–${sol.ned ? klokke(Date.parse(sol.ned)) : '–'} ${metSol(d) ? '(MET)' : '(utregnet)'} · fase etter solen: ${A.dayPhase(nowInstant(), sol, d)}.`);
     const feil = (k) => (data[k + 'Error'] ? ' ' + bad(data[k + 'Error']) : '');
     lines.push(data.vaer ? `Vær (MET): hentet ${klokke(Date.parse(data.vaer.hentet))}${data.vaer.gammel ? ' – viser siste lagrede svar' : ''}, ${esc(data.vaer.naa.symbol)}.${feil('vaer')}` : data.vaerError ? bad(`Vær: ${data.vaerError} – linjen er skjult`) : 'Vær: venter …');
     lines.push(data.astro ? `Sol/måne (MET Sunrise): ${data.astro.gammel ? 'siste lagrede svar' : 'ok'}.${feil('astro')}` : data.astroError ? bad(`Sol/måne: ${data.astroError} – bruker utregnede soltider`) : 'Sol/måne: venter …');
     lines.push(data.kp ? `Kp (NOAA): nå ${data.kp.kpNaa ?? '–'}, maks neste 12 t ${data.kp.kpMaks12t ?? '–'}, terskel ${data.kp.terskel}${data.kp.gammel ? ', siste lagrede svar' : ''}.${feil('kp')}` : data.kpError ? bad(`Kp: ${data.kpError}`) : 'Kp: venter …');
     lines.push(`Neste automatiske omlasting: ${new Date(nesteOmlasting).toLocaleString('nb-NO', { weekday: 'short', hour: '2-digit', minute: '2-digit' })}.`);
+    lines.push(`Kveldsmodus: ${eveningOn ? 'på' : 'av'} (${tidsSone()}). Fullskjerms peis: ${fullPeis ? 'på (manuelt)' : 'av'}.`);
+    if (data.faktaError) lines.push(bad(`fakta.json: ${data.faktaError} – faktakolonnen er skjult`));
     const adv = window.AdventTV.status;
     if (adv) lines.push(adv.feil ? bad(adv.feil) : `Adventskalender: ${adv.aktiv ? `${adv.apnet.length} av ${adv.maks} luker åpnet` : 'ikke aktiv (bare i desember)'}.`);
     if (M.reduced) lines.push('Nettleseren ber om redusert bevegelse – animasjonene er dempet.');
@@ -291,6 +328,7 @@
   function openMenu() {
     for (const k of ['sesong', 'fase', 'vaer', 'natt']) $(`t-${k}`).value = test[k];
     $('t-kp').value = test.kp ?? '';
+    $('t-peis').checked = test.peis;
     $('t-usetime').checked = test.offsetMs !== 0;
     $('t-time').value = toLocalInput(now());
     fyllMotiver(); fyllOverraskelser();
@@ -305,16 +343,27 @@
   $('t-sesong').addEventListener('change', fyllMotiver);
   $('t-apply').addEventListener('click', () => {
     for (const k of ['sesong', 'motiv', 'fase', 'vaer', 'natt']) test[k] = $(`t-${k}`).value;
+    test.peis = $('t-peis').checked;
     const kp = $('t-kp').value.trim();
     test.kp = kp === '' ? null : Math.max(0, Math.min(9, Number(kp)));
-    test.offsetMs = $('t-usetime').checked && $('t-time').value ? new Date($('t-time').value).getTime() - Date.now() : 0;
-    if (test.motiv === 'natt/peis') { test.motiv = 'auto'; test.natt = 'on'; }
+    test.offsetMs = $('t-usetime').checked && $('t-time').value ? window.Kilder.epochFromInput($('t-time').value, tidsSone()) - Date.now() : 0;
     afterChange();
   });
   $('t-time').addEventListener('input', () => { $('t-usetime').checked = true; });
   $('t-reset').addEventListener('click', () => { Object.assign(test, STANDARD); motiv = null; openMenu(); afterChange(); });
   $('t-neste').addEventListener('click', () => { test.motiv = 'auto'; $('t-motiv').value = 'auto'; nesteBytte = 0; afterChange(); });
   $('t-overrask').addEventListener('click', () => { overrask($('t-hvem').value); setTimeout(showStatus, 200); });
+  $('advent-apne').addEventListener('click', () => window.AdventTV.openCalendar());
+  function simulerKlokke(hm) {
+    const d = now();
+    $('t-time').value = `${ymd(d)}T${hm}`;
+    $('t-usetime').checked = true;
+    test.offsetMs = window.Kilder.epochFromInput($('t-time').value, tidsSone()) - Date.now();
+    afterChange();
+  }
+  $('t-1759').addEventListener('click', () => simulerKlokke('17:59'));
+  $('t-1800').addEventListener('click', () => simulerKlokke('18:00'));
+  $('t-0630').addEventListener('click', () => simulerKlokke('06:30'));
 
   addEventListener('keydown', (e) => {
     const inField = /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName);
@@ -323,7 +372,7 @@
       return;
     }
     if ((e.key === 't' || e.key === 'T') && !e.ctrlKey && !e.metaKey && !e.altKey) { openMenu(); return; }
-    if (nightOn) return;
+    if (fullPeis) return;
     if (window.AdventTV.onKey(e)) e.preventDefault();
   });
 
@@ -346,7 +395,7 @@
   const startMotiver = () => M.init().then(() => { sisteNokkel = ''; tick(); })
     .catch((e) => { console.error(e); setTimeout(startMotiver, 5 * 60000); });
   startMotiver();
-  loadConfig().then(() => { tick(); O.start({ ctx }); loadWeather(); });
+  loadConfig().then(() => { tick(); O.start({ ctx }); loadWeather(); loadFacts(); });
   setInterval(loadConfig, 5 * 60000);
   setInterval(loadWeather, 30 * 60000); // cachen avgjør om det faktisk blir et nytt kall
   setInterval(() => { try { tick(); } catch (e) { console.error(e); } sjekkOmlasting(); }, 1000);

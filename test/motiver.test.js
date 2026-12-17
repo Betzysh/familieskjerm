@@ -48,6 +48,19 @@ test('overraskelsene som er bestilt for hver sesong finnes', () => {
   assert.deepStrictEqual(O.DEFS.stjerneskudd.faser, ['natt']);
   assert.ok(O.passer(O.DEFS['nisse-tre'], { sesong: 'jul', fase: 'dag' }));
   assert.ok(!O.passer(O.DEFS['nisse-tre'], { sesong: 'vinter', fase: 'dag' }));
+  assert.ok(O.DEFS['katt-peis'].kveld);
+  assert.ok(!O.passer(O.DEFS['katt-peis'], { kveld: false }));
+  assert.ok(O.passer(O.DEFS['katt-peis'], { kveld: true }));
+});
+
+test('kveldsild finnes bare i utvalgte motiver', () => {
+  const medIld = motiver.filter((m) => fs.readFileSync(path.join(ROOT, m.fil), 'utf8').includes('data-kveldsild='));
+  assert.ok(medIld.length >= 4);
+  assert.ok(medIld.length < motiver.length / 2);
+  for (const m of medIld) {
+    const txt = fs.readFileSync(path.join(ROOT, m.fil), 'utf8');
+    assert.match(txt, /data-kveldsild="\d+,\d+,(?:\d+(?:\.\d+)?|\.\d+)"/, m.id);
+  }
 });
 
 test('docs/scenes/motiver.json er oppdatert (kjør «npm run motiver» etter nye SVG-er)', () => {
