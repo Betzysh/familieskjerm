@@ -211,6 +211,7 @@
   function tick() {
     const instant = nowInstant(), d = now();
     const sesong = test.sesong === 'auto' ? F.themeFor(d) : test.sesong;
+    stage.dataset.sesong = sesong;
     const sol = solFor(d);
 
     const kveld = test.natt === 'on' || (test.natt === 'auto' && F.isNightTime(d, data.config.nattmodus));

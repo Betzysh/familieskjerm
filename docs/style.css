@@ -14,7 +14,7 @@ body.menu-open, body.advent-open { cursor: default; }
 
 /* ---------- Ramme og passepartout ---------- */
 #passepartout {
-  position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 4fr) minmax(0, 1fr);
+  position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 3.55fr) minmax(0, 1fr);
   gap: 12px; padding: 18px 20px 12px; background: var(--passepartout);
   box-shadow: inset 0 0 0 1px rgba(43, 39, 35, .18);
 }
@@ -122,46 +122,87 @@ body.menu-open, body.advent-open { cursor: default; }
 .blekk-lys #dato { color: rgba(243, 238, 229, .8); }
 
 /* ---------- Etiketten på passepartouten ---------- */
-#etikett { position: relative; width: 100%; height: 100%; display: grid;
-  grid-template-columns: 1.08fr 1fr .92fr; gap: 58px; }
-.info-kolonne { min-width: 0; overflow: hidden; padding-right: 0; border-right: 0; }
+#etikett { position: relative; width: 100%; height: 100%; display: grid; isolation: isolate;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, .98fr) 190px; column-gap: 32px; padding: 11px 0 0;
+  background: #f1eee7; --kant-bak: #dce5e5; --kant-midt: #e5ebe7; --kant-for: #f1eee7; }
+#eventyrkant { position: absolute; left: -20px; top: -58px; z-index: 1; width: calc(100% + 40px); height: 96px;
+  overflow: visible; pointer-events: none; }
+.eventyr-bak { fill: var(--kant-bak); }
+.eventyr-midt { fill: var(--kant-midt); opacity: .94; }
+.eventyr-forgrunn { fill: var(--kant-for); }
+.eventyr-dekor { display: none; fill: none; stroke: #7f7768; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .58; }
+#stage[data-sesong="jul"] .eventyr-jul, #stage[data-sesong="jul"] .eventyr-vinter,
+#stage[data-sesong="vinter"] .eventyr-vinter, #stage[data-sesong="var"] .eventyr-var,
+#stage[data-sesong="paske"] .eventyr-paske, #stage[data-sesong="mai17"] .eventyr-mai17,
+#stage[data-sesong="sommer"] .eventyr-sommer, #stage[data-sesong="host"] .eventyr-host { display: block; }
+#stage[data-sesong="vinter"] #etikett, #stage[data-sesong="jul"] #etikett {
+  --kant-bak: #d7e0e3; --kant-midt: #e3e8e5; --kant-for: #f0eee7;
+}
+#stage[data-sesong="jul"] #etikett { --kant-bak: #dce4e2; --kant-midt: #e7e9e2; --kant-for: #f0eee6; }
+#stage[data-sesong="var"] #etikett, #stage[data-sesong="paske"] #etikett {
+  --kant-bak: #dfe8d3; --kant-midt: #e8ead9; --kant-for: #f0eddf;
+}
+#stage[data-sesong="mai17"] #etikett { --kant-bak: #dfe8d9; --kant-midt: #e7ebdd; --kant-for: #f0ecdf; }
+#stage[data-sesong="sommer"] #etikett { --kant-bak: #e4dfcb; --kant-midt: #ebe5d6; --kant-for: #f2ecdf; }
+#stage[data-sesong="host"] #etikett { --kant-bak: #ded3c0; --kant-midt: #e8ddca; --kant-for: #f1e8da; }
+.eventyr-glimt { animation: eventyr-glimt 19s 6s infinite; }
+.dyrespor { animation: eventyr-spor 24s 4s infinite; }
+.eventyr-svev { animation: eventyr-svev 22s 8s infinite; }
+@keyframes eventyr-glimt {
+  0%, 72%, 82%, 100% { opacity: .38; }
+  75%, 79% { opacity: .92; }
+}
+@keyframes eventyr-spor { 0%, 72%, 100% { opacity: .15; } 77%, 92% { opacity: .62; } }
+@keyframes eventyr-svev { 0%, 65%, 100% { opacity: .18; } 70%, 85% { opacity: .62; } }
+.info-kolonne { position: relative; z-index: 2; min-width: 0; overflow: hidden; padding-right: 0; border-right: 0;
+  background: transparent; }
+.vaer-info { padding-top: 8px; }
+.familie-info { padding-top: 0; }
+.fakta-info { padding-top: 16px; }
 .info-tittel { display: flex; gap: 10px; align-items: center; margin: 0 0 5px; font-family: var(--sans);
-  font-size: 14px; line-height: 18px; letter-spacing: .24em; text-transform: uppercase; color: #817363; font-weight: 400; }
+  font-size: 16px; line-height: 20px; letter-spacing: .17em; text-transform: uppercase; color: #6f5e4f; font-weight: 400; }
 .info-ikon { width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .hoved { font-family: var(--serif); font-size: 31px; line-height: 1.12; color: #4a3f36; white-space: nowrap; }
-.info-linje { font-family: var(--sans); font-size: 14px; line-height: 19px; letter-spacing: .1em; text-transform: uppercase;
-  color: #7d7063; white-space: nowrap; }
+.info-linje { font-family: var(--sans); font-size: 18px; line-height: 23px; letter-spacing: .055em; text-transform: uppercase;
+  color: #52443a; white-space: nowrap; }
 .hoved.fest { font-style: italic; color: var(--falu); }
-.etikett-label { margin-bottom: 3px; font: 13px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #918270; }
+.etikett-label { margin-bottom: 3px; font: 15px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #6d5949; }
 .vaer-hero { display: flex; align-items: baseline; gap: 17px; min-height: 70px; margin-top: -2px; }
 #vaer-temp { font-family: Georgia, "Georgia Pro", "DejaVu Serif", serif; font-size: 74px; line-height: .92; letter-spacing: -.06em; color: #4a3f36; }
-#vaer-beskrivelse { font-family: var(--serif); font-size: 27px; font-style: italic; line-height: 1.1; color: #655447; }
-.vaer-detaljer { display: grid; grid-template-columns: minmax(150px, .9fr) minmax(220px, 1.3fr); column-gap: 28px; align-items: center; margin-top: -1px; }
-.vaer-nedbor { grid-column: 1; grid-row: 1; }
-.solbue { position: relative; grid-column: 2; grid-row: 1 / span 2; height: 38px; }
+#vaer-beskrivelse { font-family: var(--serif); font-size: 30px; font-style: italic; line-height: 1.1; color: #574438; }
+.vaer-detaljer { display: grid; grid-template-columns: 245px 1fr; column-gap: 20px; align-items: center; margin-top: 0; }
+.solbue { position: relative; grid-column: 2; grid-row: 1; height: 38px; }
 .solbue svg { width: 100%; height: 100%; overflow: visible; }
 .solbue-spor { fill: none; stroke: #c7b9a8; stroke-width: 2; stroke-linecap: round; }
 .solbue-prikk { fill: #efe9df; stroke: #9a7450; stroke-width: 1.5; }
 .solbue-sol { fill: none; stroke: #9a7450; stroke-width: 2; }
-.sol-tekst { grid-column: 1; grid-row: 2; display: flex; gap: 11px; white-space: nowrap; }
-.sol-tekst .info-linje { font-size: 13px; }
-.vaer-endring { grid-column: 1 / -1; margin-top: 1px; font-size: 13px; letter-spacing: .08em; }
+.sol-tekst { grid-column: 1; grid-row: 1; display: block; white-space: nowrap; }
+.sol-tekst .info-linje { display: block; font-size: 17px; line-height: 22px; }
 .natur-linje { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 7px; }
-.natur-linje .info-linje { font-size: 13px; line-height: 16px; letter-spacing: .07em; }
+.natur-linje .info-linje { font-size: 16px; line-height: 21px; letter-spacing: .035em; }
 .bursdag-merke { display: flex; gap: 17px; align-items: center; min-height: 72px; margin-top: 0; }
 .kake-illustrasjon { width: 48px; height: 58px; flex: 0 0 48px; fill: none; stroke: #8a745d; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .kake-illustrasjon .lys { stroke: #a17f58; }
-.familie-info .hoved { max-width: 470px; white-space: normal; font-size: 30px; }
-.familie-info > .info-linje { margin-left: 65px; font-size: 14px; line-height: 21px; letter-spacing: .08em; }
-.familie-info > .advent-status { font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 23px; letter-spacing: 0; text-transform: none; color: #8a5e43; }
-#advent-apne { margin-left: 65px; margin-top: 5px; border: 0; border-bottom: 1px solid rgba(110, 83, 62, .5); padding: 4px 2px 5px;
-  font: 13px/1 var(--sans); letter-spacing: .12em; color: #6f5847; }
-#advent-apne svg { width: 24px; height: 24px; stroke-width: 1.2; }
-.oppdagelse { display: flex; gap: 24px; align-items: center; margin-top: 10px; }
+.familie-info .bursdag-merke { max-width: 100%; }
+.familie-info .hoved { max-width: 100%; white-space: nowrap; font-size: 33px; }
+.familie-info > .info-linje { width: auto; max-width: 100%; margin-left: 65px; font-size: 18px; line-height: 25px; letter-spacing: .025em; }
+.familie-info > .advent-status { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 24px; letter-spacing: 0; text-transform: none; color: #7a4e34; }
+#advent-apne { position: relative; z-index: 3; align-self: end; justify-self: end; margin: 0 0 4px; border: 0; padding: 0;
+  color: #6f5847; text-align: left; }
+.eventyrdor { width: 76px; height: 96px; flex: 0 0 76px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.dor-sno { fill: #f1eee7; stroke: #a99c8c; }
+.dor-ramme { fill: #d3b995; stroke: #80664f; }
+.dor-dor { fill: #a97b58; stroke: #684d39; }
+.dor-hank, .dor-stjerne { fill: #806049; stroke: #806049; }
+.dor-tekst { display: flex; flex-direction: column; width: 108px; gap: 4px; }
+.dor-dato { font: 35px/1 Georgia, "Georgia Pro", serif; color: #594536; }
+#advent-apne-tekst { font: 11px/1.2 var(--sans); letter-spacing: .08em; color: #765d4a; }
+#advent-apne-tekst { font-size: 15px; line-height: 1.2; color: #594536; font-weight: 600; }
+.oppdagelse { display: flex; gap: 18px; align-items: center; margin-top: 10px; }
 .oppdagelse-bilde { width: 96px; height: 116px; flex: 0 0 96px; fill: none; stroke: #8b765e; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .oppdagelse-bilde .fugl { fill: #efe9df; }
 .oppdagelse-bilde .stjerne { fill: none; stroke: #a17f58; }
-.fakta-tekst { padding-top: 0; font-family: Georgia, "Georgia Pro", "DejaVu Serif", serif; font-size: 29px; font-style: italic; line-height: 1.26; color: #58483c; }
+.fakta-tekst { padding-top: 0; font-family: Georgia, "Georgia Pro", "DejaVu Serif", serif; font-size: 33px; font-style: italic; line-height: 1.2; color: #49362b; }
 #kreditt { position: absolute; right: 20px; top: 4px; font-family: var(--sans); font-size: 9px; letter-spacing: .14em;
   text-transform: uppercase; color: var(--dempet); opacity: .55; white-space: nowrap; }
 #test-badge { position: absolute; left: 20px; top: 3px; font-family: var(--sans); font-size: 12px; letter-spacing: .3em;
@@ -225,8 +266,10 @@ body.menu-open, body.advent-open { cursor: default; }
 /* Portrettvisning: beholder 16:9-bildet, men stabler informasjonen for lesbar mobiltekst. */
 #stage.portrett #passepartout { display: block; padding: 24px; }
 #stage.portrett #bilde { width: 100%; height: auto; aspect-ratio: 16 / 9; }
-#stage.portrett #etikett { display: grid; grid-template-columns: 1fr; width: 100%; height: auto; gap: 28px; margin-top: 32px; }
+#stage.portrett #etikett { display: grid; grid-template-columns: 1fr; width: 100%; height: auto; gap: 28px; margin-top: 32px; padding-top: 18px; }
 #stage.portrett .info-kolonne { min-height: 330px; padding: 0 0 24px; }
+#stage.portrett #eventyrkant { left: -24px; top: -22px; width: calc(100% + 48px); height: 86px; }
+#stage.portrett .info-kolonne { background: transparent; }
 #stage.portrett .info-tittel { gap: 20px; font-size: 42px; line-height: 50px; letter-spacing: .14em; }
 #stage.portrett .info-ikon { width: 48px; height: 48px; flex-basis: 48px; }
 #stage.portrett .hoved { font-size: 58px; line-height: 68px; white-space: normal; }
@@ -240,14 +283,17 @@ body.menu-open, body.advent-open { cursor: default; }
 #stage.portrett .bursdag-merke { align-items: flex-start; }
 #stage.portrett .kake-illustrasjon { width: 96px; height: 110px; flex-basis: 96px; }
 #stage.portrett .etikett-label { font-size: 30px; }
-#stage.portrett .familie-info > .info-linje, #stage.portrett #advent-apne { margin-left: 116px; }
+#stage.portrett .familie-info > .info-linje { margin-left: 116px; }
 #stage.portrett .familie-info > .info-linje { font-size: 38px; line-height: 45px; }
 #stage.portrett .oppdagelse { align-items: flex-start; }
 #stage.portrett .oppdagelse-bilde { width: 180px; height: 210px; flex-basis: 180px; }
 #stage.portrett .info-linje { font-size: 42px; line-height: 49px; letter-spacing: .06em; white-space: normal; }
 #stage.portrett .fakta-tekst { font-size: 58px; line-height: 1.25; }
-#stage.portrett #advent-apne { margin-top: 18px; padding: 15px 22px; font-size: 40px; }
-#stage.portrett #advent-apne svg { width: 42px; height: 42px; }
+#stage.portrett #advent-apne { right: 10px; bottom: 10px; margin: 0; padding: 0; font-size: 34px; }
+#stage.portrett #advent-apne svg { width: 130px; height: 160px; flex-basis: 130px; }
+#stage.portrett .dor-tekst { width: 210px; }
+#stage.portrett .dor-dato { font-size: 76px; }
+#stage.portrett #advent-apne-tekst { font-size: 27px; }
 #stage.portrett #kreditt, #stage.portrett #test-badge { top: 5px; font-size: 20px; }
 
 /* ---------- Redusert bevegelse ---------- */
@@ -255,5 +301,5 @@ body.menu-open, body.advent-open { cursor: default; }
   .anim.on *, .anim.on, .nb, #flaggranke .svai, .m-nordlys { animation: none !important; }
   .motiv { transition-duration: 1.2s; }
   #flaggranke { transition: none; }
-  .kveldsild .kvelds-glorie { animation: none !important; }
+  .kveldsild .kvelds-glorie, .eventyr-glimt, .dyrespor, .eventyr-svev { animation: none !important; }
 }

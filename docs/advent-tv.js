@@ -28,6 +28,8 @@
     if (!button || !status) return;
     const synlig = status.aktiv && status.dag <= 24;
     button.hidden = !synlig;
+    const dag = $('advent-dag');
+    if (dag) dag.textContent = status.dag || '';
     $('advent-apne-tekst').textContent = status.apnet.includes(status.maks) ? 'Se dagens luke igjen' : 'Åpne dagens luke';
   }
 

@@ -2,7 +2,7 @@
 
 En rolig, «levende» infoskjerm for TV-en i stua (1920×1080), laget for å se ut som et
 innrammet kunsttrykk på en Samsung The Frame. Et stort 16:9-papirkuttmotiv bruker
-omtrent 80 % av høyden, med bare en lys, elegant kant. Under bildet står tre synlige
+omtrent 75 % av høyden, med bare en lys, elegant kant. Under bildet står tre synlige
 kolonner med vær og natur, familie og hendelser, og dagens fakta. Illustrasjonen
 skifter med årstid, tid på døgnet og været ute. Av og til sniker det seg en
 overraskelse inn i bildet for barna.
@@ -60,7 +60,7 @@ lagt til eller fjernet en SVG, og commit den oppdaterte fila.
 ### På TV-en
 
 - **Samsung The Frame:** Åpne adressen i TV-ens nettleser. Layouten er prioritert for
-  1920×1080; kunstbildet fyller omtrent 98 % av skjermbredden og omtrent 80 % av
+  1920×1080; kunstbildet fyller omtrent 98 % av skjermbredden og omtrent 75 % av
   tilgjengelig høyde, og informasjonsområdet resten. SVG-lagene bruker cover-
   beskjæring med `xMidYMid slice`, uten horisontal strekking. Hele siden vises
   uten scrolling. Slå av
@@ -188,20 +188,37 @@ med. Når en overraskelse kommer, settes de på pause etter behov.
 
 ## Informasjonsområdet
 
-Under bildet ligger et flexibelt 4:1-grid med tre naturlige informasjonsområder.
+Under bildet ligger et flexibelt informasjonsgrid som bruker omtrent den siste
+fjerdedelen av skjermen, med tre naturlige informasjonsområder.
 Alle er synlige samtidig, men uten vertikale skillelinjer eller
 dashboard-kort, og informasjonen roteres ikke automatisk. Uttrykket er formet som
-en «nordisk almanakk møter illustrert barnebok»: lys passepartout, Georgia på
-temperatur, bursdag og fakta, samt små luftige versaler på etiketter.
+«Eventyrkanten – nordisk almanakk møter illustrert barnebok»: lys passepartout,
+Georgia på temperatur, bursdag og fakta, samt små luftige versaler på etiketter.
+
+En lokal SVG-kant lager en myk, bølgende overgang mellom kunstbildet og
+informasjonen. Farger og små detaljer følger automatisk aktiv sesong:
+
+- **Jul/vinter:** snødekte former, granbar, stjerner og dyrespor.
+- **Vår/påske:** blomster, fugler, sommerfugl og diskrete egg.
+- **17. mai:** dempede flagg og vårblomster.
+- **Sommer:** strandgress, skjell og krabbe.
+- **Høst:** blad, sopp og nøtter.
+
+Dekorasjonslaget ligger bak teksten, tar ikke imot museklikk og har bare noen
+sjelden synlige glimt/spor-animasjoner. `prefers-reduced-motion` stopper disse.
+Den organiserte dekorasjonen ligger i et separat, 96 px høyt overgangsbånd.
+Selve informasjonsområdet har en gjennomgående, ensfarget linhvit bakgrunn, og
+familieområdet reserverer en fast sone til adventsdøren. Dette hindrer spor,
+grener, stjerner og sesongfigurer fra å ligge fysisk bak tekst eller klikkeflater.
+De viktigste detaljlinjene er samtidig større og mørkere for lesing fra sofaen.
 
 **Vær og natur:**
 
 - Temperatur og vær fra Yr.
-- Nedbør de neste seks timene.
-- Soloppgang, solnedgang og dagslengde, vist sammen med en liten
+- Soloppgang, solnedgang og dagslengde samlet i én lesbar gruppe, med en liten
   grafisk dagslysbue.
-- Endring i dagslyset siden i går.
-- Månefase og nordlysvarsel når det er tilgjengelig og relevant.
+- Nedbør de neste seks timene, endring siden i går, månefase og nordlysvarsel
+  samlet i en tydelig naturgruppe under.
 
 Manglende data skjules uten å legge inn oppdiktede verdier.
 
@@ -211,7 +228,9 @@ Manglende data skjules uten å legge inn oppdiktede verdier.
 - Neste relevante ferie kommer fra `config.json`.
 - Relevante merkedager vises sesongbasert.
 - Julaftennedtelling vises bare 1.–24. desember.
-- Adventstatus og en liten illustrert luke-knapp vises 1.–24. desember.
+- Adventstatus og en liten tredør med dagens dato vises 1.–24. desember. Døren
+  åpner samme kalender og bruker fortsatt `localStorage`; når dagens luke er
+  åpnet står det «Se dagens luke igjen».
 
 På selve bursdagen står det «Gratulerer med dagen, …!», og det henger en
 flaggranke over bildet med litt konfetti.
@@ -226,6 +245,10 @@ stjerneillustrasjon.
 
 Kolonneoverskrifter, bursdagskake, adventluke og faktategning bruker små lokale,
 monokrome SVG-er i dempede jordfarger.
+
+Adventsdøren ligger i en egen kolonne helt til høyre. Dermed kan den være stor
+uten å overlappe familie- eller oppdagelsesteksten, og oppdagelsen beholder sin
+fulle bredde.
 
 På 17. mai henger det også en flaggranke over bildet.
 
@@ -248,7 +271,8 @@ aktiveres ikke automatisk av kveldsmodusen. Feltet `"peis"` beholdes i
 
 ## Adventskalender (1.–24. desember)
 
-- **På TV-en og PC:** Klikk eller trykk på «Åpne dagens luke» i familie-kolonnen.
+- **På TV-en og PC:** Klikk eller trykk på eventyrdøren med dagens dato. Døren har
+  en egen, forstørret klikkflate med tydelig tekst.
   Alle 24 luker vises; fremtidige luker er låst og gir en beskjed. Luker kan åpnes
   med museklikk, berøring eller tastatur. «Lukk» lukker med ett klikk.
 - **Fjernkontroll:** Piltaster flytter, OK åpner og Tilbake/Esc lukker. Dette virker
