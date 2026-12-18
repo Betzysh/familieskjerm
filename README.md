@@ -195,22 +195,11 @@ dashboard-kort, og informasjonen roteres ikke automatisk. Uttrykket er formet so
 «Eventyrkanten – nordisk almanakk møter illustrert barnebok»: lys passepartout,
 Georgia på temperatur, bursdag og fakta, samt små luftige versaler på etiketter.
 
-En lokal SVG-kant lager en myk, bølgende overgang mellom kunstbildet og
-informasjonen. Farger og små detaljer følger automatisk aktiv sesong:
-
-- **Jul/vinter:** snødekte former, granbar, stjerner og dyrespor.
-- **Vår/påske:** blomster, fugler, sommerfugl og diskrete egg.
-- **17. mai:** dempede flagg og vårblomster.
-- **Sommer:** strandgress, skjell og krabbe.
-- **Høst:** blad, sopp og nøtter.
-
-Dekorasjonslaget ligger bak teksten, tar ikke imot museklikk og har bare noen
-sjelden synlige glimt/spor-animasjoner. `prefers-reduced-motion` stopper disse.
-Den organiserte dekorasjonen ligger i et separat, 96 px høyt overgangsbånd.
-Selve informasjonsområdet har en gjennomgående, ensfarget linhvit bakgrunn, og
-familieområdet reserverer en fast sone til adventsdøren. Dette hindrer spor,
-grener, stjerner og sesongfigurer fra å ligge fysisk bak tekst eller klikkeflater.
-De viktigste detaljlinjene er samtidig større og mørkere for lesing fra sofaen.
+Overgangen mellom kunstbildet og informasjonen er ren og minimalistisk: én
+tynn skillelinje over en gjennomgående, ensfarget linhvit flate. Det ligger ingen
+bølgende snøkant, dyrespor eller andre dekorasjoner i overgangsbåndet. Familie-
+området reserverer fortsatt en fast sone til adventsdøren, og tekstlinjene er
+større og mørkere for lesing fra sofaen.
 
 **Vær og natur:**
 

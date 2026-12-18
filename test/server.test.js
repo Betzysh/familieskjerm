@@ -52,19 +52,15 @@ test('tre informasjonskolonner og lokale ikoner finnes i statisk HTML', () => {
   assert.match(html, /id="solbue"/);
   assert.match(html, /class="kake-illustrasjon"/);
   assert.match(html, /class="oppdagelse-bilde"/);
-  assert.match(html, /id="eventyrkant"/);
   assert.match(html, /class="eventyrdor"/);
   assert.match(html, /id="advent-dag"/);
-  for (const sesong of ['eventyr-jul', 'eventyr-vinter', 'eventyr-var', 'eventyr-paske', 'eventyr-mai17', 'eventyr-sommer', 'eventyr-host']) {
-    assert.match(html, new RegExp(sesong));
-  }
+  assert.doesNotMatch(html, /id="eventyrkant"|class="eventyr-dekor/, 'ingen dekorativ overgang bak tekst');
   assert.doesNotMatch(html, /🔆|☀️|🌙|🎂|⭐|🎁/, 'ingen emoji-ikoner');
   assert.match(html, /src="fakta\.js"/);
 
   const css = fs.readFileSync(path.join(DOCS, 'style.css'), 'utf8');
-  assert.match(css, /#eventyrkant \{[^}]*pointer-events:\s*none/s);
-  assert.match(css, /#eventyrkant \{[^}]*height:\s*96px/s, 'dekorasjonen ligger i et eget overgangsbånd');
   assert.match(css, /#etikett \{[^}]*background:\s*#f1eee7/s, 'jevnt, lyst tekstområde');
+  assert.match(css, /#etikett \{[^}]*border-top:\s*1px solid/s, 'en tynn, ren skillelinje');
   assert.match(css, /grid-template-columns:[^;]*190px/, 'egen sone for adventsdøren');
   assert.match(css, /\.info-linje \{[^}]*font-size:\s*18px/s, 'lesbar TV-tekst');
   assert.match(css, /grid-template-rows:\s*minmax\(0, 3\.55fr\) minmax\(0, 1fr\)/, '75/25-fordeling');
@@ -73,9 +69,6 @@ test('tre informasjonskolonner og lokale ikoner finnes i statisk HTML', () => {
   assert.match(css, /\.eventyrdor \{[^}]*width:\s*76px; height:\s*96px/s, 'større adventsdør');
   assert.match(css, /prefers-reduced-motion/);
   assert.doesNotMatch(css, /\.info-kolonne \{[^}]*border-right:\s*1px/s);
-  for (const sesong of ['jul', 'vinter', 'var', 'paske', 'mai17', 'sommer', 'host']) {
-    assert.match(css, new RegExp(`#stage\\[data-sesong="${sesong}"\\]`));
-  }
   const app = fs.readFileSync(path.join(DOCS, 'app.js'), 'utf8');
   assert.match(app, /stage\.dataset\.sesong = sesong/);
 });
