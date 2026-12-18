@@ -43,36 +43,67 @@
         <section class="info-kolonne vaer-info" aria-labelledby="vaer-tittel">
           <h2 class="info-tittel" id="vaer-tittel">
             <svg class="info-ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
-            Vær og natur
+            Utenfor i dag
           </h2>
-          <div class="hoved" id="vaer-hoved"></div>
-          <div class="info-linje" id="vaer-nedbor"></div>
-          <div class="info-linje" id="vaer-sol"></div>
-          <div class="info-linje" id="vaer-dagslys"></div>
-          <div class="info-linje" id="vaer-endring"></div>
-          <div class="info-linje" id="vaer-maane"></div>
-          <div class="info-linje" id="vaer-nordlys"></div>
+          <div class="vaer-hero" id="vaer-hoved">
+            <span id="vaer-temp"></span>
+            <span id="vaer-beskrivelse"></span>
+          </div>
+          <div class="vaer-detaljer">
+            <div class="info-linje vaer-nedbor" id="vaer-nedbor"></div>
+            <div class="solbue" id="solbue" aria-hidden="true">
+              <svg viewBox="0 0 260 36" preserveAspectRatio="none">
+                <path class="solbue-spor" d="M10 29 Q130 -15 250 29"/>
+                <circle class="solbue-prikk" id="solbue-prikk" cx="10" cy="29" r="5"/>
+                <path class="solbue-sol" id="solbue-sol" d="M-3 0h6M0-3v6M-2-2l4 4M2-2l-4 4"/>
+              </svg>
+            </div>
+            <div class="sol-tekst">
+              <span class="info-linje" id="vaer-sol"></span>
+              <span class="info-linje" id="vaer-dagslys"></span>
+            </div>
+            <div class="info-linje vaer-endring" id="vaer-endring"></div>
+          </div>
+          <div class="natur-linje">
+            <span class="info-linje" id="vaer-maane"></span>
+            <span class="info-linje" id="vaer-nordlys"></span>
+          </div>
         </section>
         <section class="info-kolonne familie-info" aria-labelledby="familie-tittel">
           <h2 class="info-tittel" id="familie-tittel">
             <svg class="info-ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="1"/><path d="M7 3v6m10-6v6M3 11h18"/></svg>
-            Familie og hendelser
+            Familien
           </h2>
-          <div class="hoved" id="familie-bursdag"></div>
+          <div class="bursdag-merke">
+            <svg class="kake-illustrasjon" viewBox="0 0 56 64" aria-hidden="true">
+              <path d="M8 30h40v23H8zM8 30c8-8 32-8 40 0M14 42h28"/>
+              <path class="lys" d="M18 24V13m10 11V9m10 15V14M18 13c-4-5 1-8 1-8s4 4-1 8Zm10-4c-4-5 1-8 1-8s4 4-1 8Zm10 5c-4-5 1-8 1-8s4 4-1 8Z"/>
+            </svg>
+            <div>
+              <div class="etikett-label">Neste bursdag</div>
+              <div class="hoved" id="familie-bursdag"></div>
+            </div>
+          </div>
           <div class="info-linje" id="familie-ferie"></div>
           <div class="info-linje" id="familie-merkedag"></div>
           <div class="info-linje advent-status" id="familie-advent"></div>
           <button id="advent-apne" type="button" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v12H3zM2 5h20v4H2zM12 5v16M8 5C5 5 5 1 8 2c2 1 4 3 4 3m4 0c3 0 3-4 0-3-2 1-4 3-4 3"/></svg>
+            <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 4h22v26H6zM17 4v26M6 16h22"/><path d="M10 8h3v5h-3zm11 12h3v6h-3z"/><path d="M6 4l6 6h5"/></svg>
             <span id="advent-apne-tekst">Åpne dagens luke</span>
           </button>
         </section>
         <section class="info-kolonne fakta-info" aria-labelledby="fakta-tittel">
           <h2 class="info-tittel" id="fakta-tittel">
-            <svg class="info-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.8-5.1 2.8 1-5.7-4.1-4 5.7-.8z"/></svg>
-            Visste du at ...?
+            Dagens oppdagelse
           </h2>
-          <div class="fakta-tekst" id="dagens-fakta"></div>
+          <div class="oppdagelse">
+            <svg class="oppdagelse-bilde" viewBox="0 0 110 120" aria-hidden="true">
+              <path d="M54 106c1-36 1-54 12-78M56 62C38 59 29 47 27 31c18 4 28 13 29 31Zm3-16C72 45 84 35 88 20 72 21 61 31 59 46Z"/>
+              <path class="fugl" d="M18 78c13-16 27-13 37 0-12-5-22-2-30 9-1-7-3-9-7-9Zm21-9c13-16 28-16 43-3-15-2-25 3-31 13-2-6-6-9-12-10Z"/>
+              <path class="stjerne" d="m84 10 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+            </svg>
+            <div class="fakta-tekst" id="dagens-fakta"></div>
+          </div>
         </section>
       </div>
       <div id="test-badge" hidden>Testmodus</div>

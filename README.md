@@ -188,14 +188,18 @@ med. Når en overraskelse kommer, settes de på pause etter behov.
 
 ## Informasjonsområdet
 
-Under bildet ligger et flexibelt 4:1-grid med tre kolonner. Alle er synlige
-samtidig, og ingen informasjon roteres automatisk.
+Under bildet ligger et flexibelt 4:1-grid med tre naturlige informasjonsområder.
+Alle er synlige samtidig, men uten vertikale skillelinjer eller
+dashboard-kort, og informasjonen roteres ikke automatisk. Uttrykket er formet som
+en «nordisk almanakk møter illustrert barnebok»: lys passepartout, Georgia på
+temperatur, bursdag og fakta, samt små luftige versaler på etiketter.
 
 **Vær og natur:**
 
 - Temperatur og vær fra Yr.
 - Nedbør de neste seks timene.
-- Soloppgang, solnedgang og dagslengde.
+- Soloppgang, solnedgang og dagslengde, vist sammen med en liten
+  grafisk dagslysbue.
 - Endring i dagslyset siden i går.
 - Månefase og nordlysvarsel når det er tilgjengelig og relevant.
 
@@ -203,11 +207,11 @@ Manglende data skjules uten å legge inn oppdiktede verdier.
 
 **Familie og hendelser:**
 
-- Neste bursdag vises alltid, med alder dersom fødselsår finnes.
+- Neste bursdag vises alltid som hovedlinje, med alder dersom fødselsår finnes.
 - Neste relevante ferie kommer fra `config.json`.
 - Relevante merkedager vises sesongbasert.
 - Julaftennedtelling vises bare 1.–24. desember.
-- Adventstatus og knapp for dagens luke vises 1.–24. desember.
+- Adventstatus og en liten illustrert luke-knapp vises 1.–24. desember.
 
 På selve bursdagen står det «Gratulerer med dagen, …!», og det henger en
 flaggranke over bildet med litt konfetti.
@@ -217,9 +221,11 @@ flaggranke over bildet med litt konfetti.
 Én lokal fakta fra `docs/fakta.json` vises hele dagen. Valget er deterministisk for
 datoen og sesongen, så fakta ikke byttes med vær- eller config-oppdateringer.
 Filen har minst 15 korte fakta for jul, vinter, påske, vår, 17. mai, sommer og høst.
+Teksten står i Georgia kursiv ved siden av en liten monokrom blad-, fugl- og
+stjerneillustrasjon.
 
-Kolonneoverskrifter og adventknappen bruker små lokale, monokrome SVG-ikoner i
-samme dempede stil og farge som teksten.
+Kolonneoverskrifter, bursdagskake, adventluke og faktategning bruker små lokale,
+monokrome SVG-er i dempede jordfarger.
 
 På 17. mai henger det også en flaggranke over bildet.
 

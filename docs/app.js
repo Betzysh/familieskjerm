@@ -148,7 +148,18 @@
     const nokkel = JSON.stringify([v, h, fakta, d.getMonth(), d.getDate()]);
     if (nokkel !== lastEtikett) {
       lastEtikett = nokkel;
-      settLinje('vaer-hoved', v.hoved);
+      settLinje('vaer-temp', v.temperatur, '', false);
+      settLinje('vaer-beskrivelse', v.beskrivelse || v.hoved, '', false);
+      $('vaer-hoved').hidden = !(v.temperatur || v.beskrivelse || v.hoved);
+      const solbue = $('solbue');
+      solbue.hidden = v.dagslysProsent == null;
+      if (v.dagslysProsent != null) {
+        const t = v.dagslysProsent / 100, x = 10 + 240 * t, y = 29 - 88 * t * (1 - t);
+        $('solbue-prikk').setAttribute('cx', x.toFixed(2));
+        $('solbue-prikk').setAttribute('cy', y.toFixed(2));
+        $('solbue-sol').setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+        solbue.setAttribute('aria-label', `Dagens lys: ${Math.round(v.dagslysProsent)} prosent gjennomført`);
+      }
       ['nedbor', 'sol', 'dagslys', 'endring', 'maane', 'nordlys'].forEach((id, i) => settLinje(`vaer-${id}`, v.linjer[i]));
       settLinje('familie-bursdag', h.bursdag, h.bursdagIDag ? 'fest' : '');
       settLinje('familie-ferie', h.ferie);

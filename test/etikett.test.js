@@ -80,6 +80,9 @@ test('tre kolonner: vær, alltid synlig bursdag og datoavgrenset julaften', () =
     kp: 3, now, auroraOn: false, sted: KRS,
   });
   assert.strictEqual(vaer.hoved, '3° · Regn');
+  assert.strictEqual(vaer.temperatur, '3°');
+  assert.strictEqual(vaer.beskrivelse, 'Regn');
+  assert.ok(vaer.dagslysProsent >= 0 && vaer.dagslysProsent <= 100);
   assert.strictEqual(vaer.linjer.length, 6);
   assert.match(vaer.linjer[3], /Dagen er .* enn i går/);
 

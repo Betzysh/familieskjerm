@@ -49,6 +49,9 @@ test('tre informasjonskolonner og lokale ikoner finnes i statisk HTML', () => {
   assert.strictEqual((html.match(/class="info-kolonne/g) || []).length, 3);
   for (const id of ['vaer-hoved', 'familie-bursdag', 'dagens-fakta', 'advent-apne']) assert.match(html, new RegExp(`id="${id}"`));
   assert.ok((html.match(/<svg /g) || []).length >= 4, 'monokrome inline SVG-ikoner');
+  assert.match(html, /id="solbue"/);
+  assert.match(html, /class="kake-illustrasjon"/);
+  assert.match(html, /class="oppdagelse-bilde"/);
   assert.doesNotMatch(html, /🔆|☀️|🌙|🎂|⭐|🎁/, 'ingen emoji-ikoner');
   assert.match(html, /src="fakta\.js"/);
 });

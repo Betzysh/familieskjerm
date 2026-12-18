@@ -123,17 +123,45 @@ body.menu-open, body.advent-open { cursor: default; }
 
 /* ---------- Etiketten på passepartouten ---------- */
 #etikett { position: relative; width: 100%; height: 100%; display: grid;
-  grid-template-columns: 1.08fr 1fr .92fr; gap: 38px; }
-.info-kolonne { min-width: 0; overflow: hidden; padding-right: 32px; border-right: 1px solid rgba(43, 39, 35, .16); }
-.info-kolonne:last-child { padding-right: 0; border-right: 0; }
+  grid-template-columns: 1.08fr 1fr .92fr; gap: 58px; }
+.info-kolonne { min-width: 0; overflow: hidden; padding-right: 0; border-right: 0; }
 .info-tittel { display: flex; gap: 10px; align-items: center; margin: 0 0 5px; font-family: var(--sans);
-  font-size: 15px; line-height: 18px; letter-spacing: .22em; text-transform: uppercase; color: var(--dempet); font-weight: 400; }
+  font-size: 14px; line-height: 18px; letter-spacing: .24em; text-transform: uppercase; color: #817363; font-weight: 400; }
 .info-ikon { width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.hoved { font-family: var(--serif); font-size: 28px; line-height: 31px; color: var(--blekk); white-space: nowrap; }
-.info-linje { font-family: var(--sans); font-size: 16px; line-height: 19px; letter-spacing: .11em; text-transform: uppercase;
-  color: var(--dempet); white-space: nowrap; }
+.hoved { font-family: var(--serif); font-size: 31px; line-height: 1.12; color: #4a3f36; white-space: nowrap; }
+.info-linje { font-family: var(--sans); font-size: 14px; line-height: 19px; letter-spacing: .1em; text-transform: uppercase;
+  color: #7d7063; white-space: nowrap; }
 .hoved.fest { font-style: italic; color: var(--falu); }
-.fakta-tekst { padding-top: 9px; font-family: var(--serif); font-size: 27px; line-height: 1.28; color: var(--blekk); }
+.etikett-label { margin-bottom: 3px; font: 13px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #918270; }
+.vaer-hero { display: flex; align-items: baseline; gap: 17px; min-height: 70px; margin-top: -2px; }
+#vaer-temp { font-family: Georgia, "Georgia Pro", "DejaVu Serif", serif; font-size: 74px; line-height: .92; letter-spacing: -.06em; color: #4a3f36; }
+#vaer-beskrivelse { font-family: var(--serif); font-size: 27px; font-style: italic; line-height: 1.1; color: #655447; }
+.vaer-detaljer { display: grid; grid-template-columns: minmax(150px, .9fr) minmax(220px, 1.3fr); column-gap: 28px; align-items: center; margin-top: -1px; }
+.vaer-nedbor { grid-column: 1; grid-row: 1; }
+.solbue { position: relative; grid-column: 2; grid-row: 1 / span 2; height: 38px; }
+.solbue svg { width: 100%; height: 100%; overflow: visible; }
+.solbue-spor { fill: none; stroke: #c7b9a8; stroke-width: 2; stroke-linecap: round; }
+.solbue-prikk { fill: #efe9df; stroke: #9a7450; stroke-width: 1.5; }
+.solbue-sol { fill: none; stroke: #9a7450; stroke-width: 2; }
+.sol-tekst { grid-column: 1; grid-row: 2; display: flex; gap: 11px; white-space: nowrap; }
+.sol-tekst .info-linje { font-size: 13px; }
+.vaer-endring { grid-column: 1 / -1; margin-top: 1px; font-size: 13px; letter-spacing: .08em; }
+.natur-linje { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 7px; }
+.natur-linje .info-linje { font-size: 13px; line-height: 16px; letter-spacing: .07em; }
+.bursdag-merke { display: flex; gap: 17px; align-items: center; min-height: 72px; margin-top: 0; }
+.kake-illustrasjon { width: 48px; height: 58px; flex: 0 0 48px; fill: none; stroke: #8a745d; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.kake-illustrasjon .lys { stroke: #a17f58; }
+.familie-info .hoved { max-width: 470px; white-space: normal; font-size: 30px; }
+.familie-info > .info-linje { margin-left: 65px; font-size: 14px; line-height: 21px; letter-spacing: .08em; }
+.familie-info > .advent-status { font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 23px; letter-spacing: 0; text-transform: none; color: #8a5e43; }
+#advent-apne { margin-left: 65px; margin-top: 5px; border: 0; border-bottom: 1px solid rgba(110, 83, 62, .5); padding: 4px 2px 5px;
+  font: 13px/1 var(--sans); letter-spacing: .12em; color: #6f5847; }
+#advent-apne svg { width: 24px; height: 24px; stroke-width: 1.2; }
+.oppdagelse { display: flex; gap: 24px; align-items: center; margin-top: 10px; }
+.oppdagelse-bilde { width: 96px; height: 116px; flex: 0 0 96px; fill: none; stroke: #8b765e; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.oppdagelse-bilde .fugl { fill: #efe9df; }
+.oppdagelse-bilde .stjerne { fill: none; stroke: #a17f58; }
+.fakta-tekst { padding-top: 0; font-family: Georgia, "Georgia Pro", "DejaVu Serif", serif; font-size: 29px; font-style: italic; line-height: 1.26; color: #58483c; }
 #kreditt { position: absolute; right: 20px; top: 4px; font-family: var(--sans); font-size: 9px; letter-spacing: .14em;
   text-transform: uppercase; color: var(--dempet); opacity: .55; white-space: nowrap; }
 #test-badge { position: absolute; left: 20px; top: 3px; font-family: var(--sans); font-size: 12px; letter-spacing: .3em;
@@ -161,9 +189,8 @@ body.menu-open, body.advent-open { cursor: default; }
 @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 @keyframes swing { to { transform: perspective(600px) rotateY(-75deg); } }
 #advent-msg { min-height: 30px; margin-top: 16px; text-align: center; font-family: var(--sans); font-size: 20px; letter-spacing: .08em; color: var(--falu); }
-#advent-apne { display: inline-flex; align-items: center; gap: 9px; margin-top: 7px; padding: 7px 12px; border: 1px solid rgba(43, 39, 35, .38);
-  background: transparent; color: var(--blekk); font: 16px/1.2 var(--sans); letter-spacing: .09em; text-transform: uppercase; cursor: pointer; }
-#advent-apne svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+#advent-apne { display: inline-flex; align-items: center; gap: 9px; background: transparent; text-transform: uppercase; cursor: pointer; }
+#advent-apne svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 #advent-apne:focus-visible, .overlay-lukk:focus-visible, .door:focus-visible { outline: 3px solid var(--rav); outline-offset: 3px; }
 #advent, #luke-view, #advent-apne { cursor: default; }
 
@@ -199,11 +226,24 @@ body.menu-open, body.advent-open { cursor: default; }
 #stage.portrett #passepartout { display: block; padding: 24px; }
 #stage.portrett #bilde { width: 100%; height: auto; aspect-ratio: 16 / 9; }
 #stage.portrett #etikett { display: grid; grid-template-columns: 1fr; width: 100%; height: auto; gap: 28px; margin-top: 32px; }
-#stage.portrett .info-kolonne { min-height: 330px; padding: 0 0 24px; border-right: 0; border-bottom: 1px solid rgba(43, 39, 35, .2); }
-#stage.portrett .info-kolonne:last-child { border-bottom: 0; }
+#stage.portrett .info-kolonne { min-height: 330px; padding: 0 0 24px; }
 #stage.portrett .info-tittel { gap: 20px; font-size: 42px; line-height: 50px; letter-spacing: .14em; }
 #stage.portrett .info-ikon { width: 48px; height: 48px; flex-basis: 48px; }
 #stage.portrett .hoved { font-size: 58px; line-height: 68px; white-space: normal; }
+#stage.portrett .vaer-hero { display: block; min-height: 0; }
+#stage.portrett #vaer-temp { display: block; font-size: 126px; }
+#stage.portrett #vaer-beskrivelse { display: block; font-size: 50px; }
+#stage.portrett .vaer-detaljer { display: block; margin-top: 18px; }
+#stage.portrett .solbue { height: 72px; margin: 18px 0; }
+#stage.portrett .sol-tekst, #stage.portrett .natur-linje { display: block; }
+#stage.portrett .sol-tekst .info-linje, #stage.portrett .natur-linje .info-linje { display: block; font-size: 36px; line-height: 43px; }
+#stage.portrett .bursdag-merke { align-items: flex-start; }
+#stage.portrett .kake-illustrasjon { width: 96px; height: 110px; flex-basis: 96px; }
+#stage.portrett .etikett-label { font-size: 30px; }
+#stage.portrett .familie-info > .info-linje, #stage.portrett #advent-apne { margin-left: 116px; }
+#stage.portrett .familie-info > .info-linje { font-size: 38px; line-height: 45px; }
+#stage.portrett .oppdagelse { align-items: flex-start; }
+#stage.portrett .oppdagelse-bilde { width: 180px; height: 210px; flex-basis: 180px; }
 #stage.portrett .info-linje { font-size: 42px; line-height: 49px; letter-spacing: .06em; white-space: normal; }
 #stage.portrett .fakta-tekst { font-size: 58px; line-height: 1.25; }
 #stage.portrett #advent-apne { margin-top: 18px; padding: 15px 22px; font-size: 40px; }

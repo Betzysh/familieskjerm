@@ -65,7 +65,14 @@
     else linjer.push('');
     if (A.isAuroraSeason(now) && kp != null) linjer.push(`Nordlys: Kp ${num(Math.round(kp * 10) / 10)}${auroraOn ? ' – se opp!' : ` – ${A.auroraText(kp)}`}`);
     else linjer.push('');
-    return { hoved, linjer };
+    const temperatur = vaer && vaer.naa ? temp(vaer.naa.temp) : '';
+    const beskrivelse = vaer && vaer.naa ? cap(S.describe(vaer.naa.symbol).tekst || '') : '';
+    let dagslysProsent = null;
+    if (sol && sol.opp && sol.ned) {
+      const opp = Date.parse(sol.opp), ned = Date.parse(sol.ned);
+      dagslysProsent = Math.max(0, Math.min(100, ((now.getTime() - opp) / (ned - opp)) * 100));
+    }
+    return { hoved, temperatur, beskrivelse, dagslysProsent, linjer };
   }
 
   // ---- Høyre kolonne: nedtellinger ----
