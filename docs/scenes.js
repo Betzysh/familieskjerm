@@ -44,8 +44,12 @@
     return liste;
   }
   const alle = () => liste;
-  const forSesong = (key, date = null) => liste.filter((m) =>
-    (MAPPER[key] || [key]).includes(m.sesong) && (!date || F.isMotifDateActive(date, m.fra, m.til)));
+  const forSesong = (key, date = null, perioder = {}) => liste.filter((m) => {
+    if (!(MAPPER[key] || [key]).includes(m.sesong)) return false;
+    if (!date || !m.periode) return true;
+    const periode = perioder[m.periode];
+    return !!periode && F.isMotifDateActive(date, periode.fra, periode.til);
+  });
   const finn = (id) => liste.find((m) => m.id === id);
 
   function hent(m) {

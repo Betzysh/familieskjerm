@@ -6,6 +6,16 @@
     "tidssone": "Europe/Oslo"
   },
   "motivIntervallMinutter": 15,
+  "motivPerioder": {
+    "juletorg": {
+      "fra": "12-01",
+      "til": "12-26"
+    },
+    "skidalen": {
+      "fra": "12-01",
+      "til": "02-28"
+    }
+  },
   "overraskelser": {
     "minMinutter": 1,
     "maksMinutter": 5

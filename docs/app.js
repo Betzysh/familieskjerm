@@ -85,7 +85,7 @@
   // ---- Motivvalg og rotasjon ----
   let motiv = null, motivSesong = null, nesteBytte = 0, sisteNokkel = '';
   function velgMotiv(sesong, unngå, d) {
-    const liste = M.forSesong(sesong, d);
+    const liste = M.forSesong(sesong, d, data.config.motivPerioder || {});
     if (!liste.length) return null;
     if (test.motiv !== 'auto') return M.finn(test.motiv) || liste[0];
     const valg = liste.filter((m) => m.id !== unngå);
@@ -105,7 +105,8 @@
   function oppdaterScene(d, sesong, fase) {
     if (!M.alle().length) return;
     const tving = test.motiv !== 'auto' && (!motiv || motiv.id !== test.motiv);
-    const uteAvDato = test.motiv === 'auto' && motiv && !F.isMotifDateActive(d, motiv.fra, motiv.til);
+    const periode = motiv && motiv.periode && (data.config.motivPerioder || {})[motiv.periode];
+    const uteAvDato = test.motiv === 'auto' && motiv && motiv.periode && (!periode || !F.isMotifDateActive(d, periode.fra, periode.til));
     if (!motiv || sesong !== motivSesong || tving || uteAvDato || (test.motiv === 'auto' && Date.now() >= nesteBytte)) {
       const nytt = velgMotiv(sesong, motiv && motiv.id, d);
       if (nytt) { motiv = nytt; motivSesong = sesong; nesteBytte = Date.now() + intervallMs(); }
@@ -377,6 +378,20 @@
   $('t-1759').addEventListener('click', () => simulerKlokke('17:59'));
   $('t-1800').addEventListener('click', () => simulerKlokke('18:00'));
   $('t-0630').addEventListener('click', () => simulerKlokke('06:30'));
+  function simulerJuletorgGrense(dato, hm, visVideo) {
+    const aar = now().getFullYear();
+    test.sesong = 'jul';
+    test.motiv = visVideo ? 'media/juletorg' : 'auto';
+    $('t-sesong').value = 'jul';
+    fyllMotiver();
+    $('t-motiv').value = test.motiv;
+    $('t-time').value = `${aar}-${dato}T${hm}`;
+    $('t-usetime').checked = true;
+    test.offsetMs = window.Kilder.epochFromInput($('t-time').value, tidsSone()) - Date.now();
+    afterChange();
+  }
+  $('t-juletorg-slutt').addEventListener('click', () => simulerJuletorgGrense('12-26', '23:59', true));
+  $('t-juletorg-ut').addEventListener('click', () => simulerJuletorgGrense('12-27', '00:00', false));
 
   addEventListener('keydown', (e) => {
     const inField = /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName);

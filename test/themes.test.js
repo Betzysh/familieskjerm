@@ -45,8 +45,20 @@ test('kveldsmodus følger grensene 18:00 og 06:30', () => {
 });
 
 test('videomotiv kan begrenses til deler av en sesong', () => {
-  assert.strictEqual(T.isMotifDateActive(new Date(2026, 11, 1, 12), '12-01', '12-26'), true);
-  assert.strictEqual(T.isMotifDateActive(new Date(2026, 11, 26, 12), '12-01', '12-26'), true);
-  assert.strictEqual(T.isMotifDateActive(new Date(2026, 11, 27, 12), '12-01', '12-26'), false);
+  assert.strictEqual(T.isMotifDateActive(new Date(2026, 10, 30, 23, 59), '12-01', '12-26'), false);
+  assert.strictEqual(T.isMotifDateActive(new Date(2026, 11, 1, 0, 0), '12-01', '12-26'), true);
+  assert.strictEqual(T.isMotifDateActive(new Date(2026, 11, 24, 12), '12-01', '12-26'), true);
+  assert.strictEqual(T.isMotifDateActive(new Date(2026, 11, 26, 23, 59), '12-01', '12-26'), true);
+  assert.strictEqual(T.isMotifDateActive(new Date(2026, 11, 27, 0, 0), '12-01', '12-26'), false);
   assert.strictEqual(T.isMotifDateActive(new Date(2027, 0, 2, 12), '12-01', '12-26'), false);
+  assert.strictEqual(T.isMotifDateActive(new Date(2027, 11, 26, 23, 59), '12-01', '12-26'), true);
+});
+
+test('vintervideo gjelder over nyttår og inkluderer skuddagen', () => {
+  assert.strictEqual(T.isMotifDateActive(new Date(2026, 10, 30, 23, 59), '12-01', '02-28'), false);
+  assert.strictEqual(T.isMotifDateActive(new Date(2026, 11, 1, 0, 0), '12-01', '02-28'), true);
+  assert.strictEqual(T.isMotifDateActive(new Date(2027, 1, 28, 23, 59), '12-01', '02-28'), true);
+  assert.strictEqual(T.isMotifDateActive(new Date(2027, 2, 1, 0, 0), '12-01', '02-28'), false);
+  assert.strictEqual(T.isMotifDateActive(new Date(2028, 1, 29, 23, 59), '12-01', '02-28'), true);
+  assert.strictEqual(T.isMotifDateActive(new Date(2028, 2, 1, 0, 0), '12-01', '02-28'), false);
 });

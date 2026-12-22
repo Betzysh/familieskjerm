@@ -40,7 +40,10 @@ function listMotiver(root = ROOT) {
     }
   }
   const videoMap = {
-    juletorg: { sesong: 'jul', navn: 'Juletorg', fra: '12-01', til: '12-26' },
+    juletorg: { sesong: 'jul', navn: 'Juletorg', periode: 'juletorg' },
+    smaby: { sesong: 'jul', navn: 'Småby', periode: 'juletorg' },
+    rosa_julemarked: { sesong: 'jul', navn: 'Rosa julemarked', periode: 'juletorg' },
+    skidalen: { sesong: 'vinter', navn: 'Skidalen', periode: 'skidalen' },
   };
   const media = path.join(root, 'media');
   try {

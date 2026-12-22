@@ -143,7 +143,8 @@ Videomotiver ligger i `docs/media/` og beskrives i `docs/scenes/motiver.json`.
 | `sommer/` | sommer (juni–august) | Skjærgården, Stranda, Brygga, Fyret om sommeren |
 | `host/` | høst (september–november) | Eplehagen, Skogen, Vannet, Jordet |
 | `natt/` | manuelt fullskjermsbilde | Peisen |
-| `media/` | jul (1.–26. desember) | Juletorg-video med lokal poster |
+| `media/` | jul (1.–26. desember) | Juletorg, Småby og Rosa julemarked |
+| `media/` | vinter (1. desember–28. februar, også 29. februar) | Skidalen |
 
 - **Jul og vinter deler motiver.** Julepynten (adventsstjerne, lyslenker, pynt på
   treet) vises bare i juletiden.
@@ -155,8 +156,15 @@ Videomotiver ligger i `docs/media/` og beskrives i `docs/scenes/motiver.json`.
   `playsinline`, fyller flaten med `object-fit: cover` og bruker
   `media/juletorg.png` som poster. Videoen pauses og frigjøres når motivet
   forsvinner, og hvis avspilling avvises blir stillbildet stående.
+- **Juletorg-periode:** Årlig start og slutt styres på ett sted av
+  `config.json` → `motivPerioder.juletorg` (nå `12-01`–`12-26`). Motivet forsvinner
+  automatisk på 27. desember kl. 00:00 i `Europe/Oslo`, uten omlasting.
+- **Nye videomotiver:** `smaby.mp4` og `rosa_julemarked.mp4` deler julesperioden
+  i `motivPerioder.juletorg`. `skidalen.mp4` bruker `motivPerioder.skidalen`
+  (`12-01`–`02-28`) og er også aktiv 29. februar i skuddår.
 - **Testmenyen:** Velg sesong «Jul» og motiv «Juletorg» for direkte testing.
-  Datoavgrensningen gjelder automatisk rotasjon, ikke manuelt valg i testmenyen.
+  Småby, Rosa julemarked og Skidalen dukker også direkte opp i aktuell sesongliste.
+  Knappene «26.12 kl. 23:59» og «27.12 kl. 00:00» viser juleskiftet.
 - **Tid på døgnet:** Hvert motiv vises i fire varianter, regnet ut fra ekte
   soloppgang og solnedgang fra MET Sunrise:
   - **Morgen:** fra 1 time før til 1 time etter soloppgang.

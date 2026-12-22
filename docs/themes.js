@@ -118,6 +118,11 @@
     const fra = parse(from), til = parse(to);
     if (fra == null || til == null) return true;
     const idag = (date.getMonth() + 1) * 100 + date.getDate();
+    if (from !== to && to === '02-28') {
+      const leap = new Date(date.getFullYear(), 1, 29).getMonth() === 1;
+      const skuddDag = date.getMonth() === 1 && date.getDate() === 29 && leap;
+      return idag >= fra || idag <= til || skuddDag;
+    }
     return fra <= til ? idag >= fra && idag <= til : idag >= fra || idag <= til;
   }
 

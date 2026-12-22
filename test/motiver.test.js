@@ -69,15 +69,24 @@ test('kveldsild finnes bare i utvalgte motiver', () => {
   }
 });
 
-test('juletorgvideo finnes som aktivt desembermotiv med lokal poster', () => {
-  const video = motiver.find((m) => m.id === 'media/juletorg');
-  assert.ok(video);
-  assert.strictEqual(video.sesong, 'jul');
-  assert.strictEqual(video.fra, '12-01');
-  assert.strictEqual(video.til, '12-26');
-  assert.strictEqual(video.fil, 'media/juletorg.mp4');
-  assert.strictEqual(video.poster, 'media/juletorg.png');
-  assert.ok(fs.statSync(path.join(ROOT, video.fil)).size > 0);
+test('alle videomotiver finnes med riktig sesong, periode og lokal poster', () => {
+  const forventet = [
+    ['juletorg', 'jul', 'juletorg'],
+    ['smaby', 'jul', 'juletorg'],
+    ['rosa_julemarked', 'jul', 'juletorg'],
+    ['skidalen', 'vinter', 'skidalen'],
+  ];
+  for (const [id, sesong, periode] of forventet) {
+    const video = motiver.find((m) => m.id === `media/${id}`);
+    assert.ok(video, id);
+    assert.strictEqual(video.type, 'video', id);
+    assert.strictEqual(video.sesong, sesong, id);
+    assert.strictEqual(video.periode, periode, id);
+    assert.strictEqual(video.fil, `media/${id}.mp4`, id);
+    assert.strictEqual(video.poster, `media/${id}.png`, id);
+    assert.ok(fs.statSync(path.join(ROOT, video.fil)).size > 0, id);
+    assert.ok(fs.statSync(path.join(ROOT, video.poster)).size > 0, id);
+  }
 });
 
 test('docs/scenes/motiver.json er oppdatert (kjør «npm run motiver» etter nye SVG-er)', () => {

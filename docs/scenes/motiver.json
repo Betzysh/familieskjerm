@@ -283,8 +283,37 @@
       "overraskelser": [],
       "sesong": "jul",
       "navn": "Juletorg",
-      "fra": "12-01",
-      "til": "12-26"
+      "periode": "juletorg"
+    },
+    {
+      "id": "media/rosa_julemarked",
+      "type": "video",
+      "fil": "media/rosa_julemarked.mp4",
+      "poster": "media/rosa_julemarked.png",
+      "overraskelser": [],
+      "sesong": "jul",
+      "navn": "Rosa julemarked",
+      "periode": "juletorg"
+    },
+    {
+      "id": "media/skidalen",
+      "type": "video",
+      "fil": "media/skidalen.mp4",
+      "poster": "media/skidalen.png",
+      "overraskelser": [],
+      "sesong": "vinter",
+      "navn": "Skidalen",
+      "periode": "skidalen"
+    },
+    {
+      "id": "media/smaby",
+      "type": "video",
+      "fil": "media/smaby.mp4",
+      "poster": "media/smaby.png",
+      "overraskelser": [],
+      "sesong": "jul",
+      "navn": "Småby",
+      "periode": "juletorg"
     }
   ]
 }

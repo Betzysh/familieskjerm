@@ -15,7 +15,7 @@ test('lokal server: serverer docs/ og ingenting annet', async (t) => {
   assert.strictEqual((await fetch(base + '/config.json')).status, 200);
   assert.strictEqual((await fetch(base + '/luker.json')).status, 200);
   const m = await (await fetch(base + '/scenes/motiver.json')).json();
-  assert.ok(m.motiver.length >= 28);
+  assert.ok(m.motiver.length >= 31);
   assert.strictEqual((await fetch(base + '/' + m.motiver[0].fil)).headers.get('content-type'), 'image/svg+xml');
   const video = m.motiver.find((item) => item.id === 'media/juletorg');
   assert.ok(video);
@@ -41,6 +41,8 @@ test('statisk side: bare relative stier, ingen server-API-er', () => {
   assert.ok(!fs.existsSync(path.join(DOCS, 'mobil.html')), 'mobilsiden er fjernet');
   const config = JSON.parse(fs.readFileSync(path.join(DOCS, 'config.json'), 'utf8'));
   assert.strictEqual(config.motivIntervallMinutter, 15);
+  assert.deepStrictEqual(config.motivPerioder.juletorg, { fra: '12-01', til: '12-26' });
+  assert.deepStrictEqual(config.motivPerioder.skidalen, { fra: '12-01', til: '02-28' });
   assert.strictEqual(config.nattmodus.fra, '18:00');
   assert.strictEqual(config.nattmodus.til, '06:30');
   JSON.parse(fs.readFileSync(path.join(DOCS, 'luker.json'), 'utf8'));
@@ -61,6 +63,15 @@ test('tre informasjonskolonner og lokale ikoner finnes i statisk HTML', () => {
   assert.doesNotMatch(html, /id="eventyrkant"|class="eventyr-dekor/, 'ingen dekorativ overgang bak tekst');
   assert.doesNotMatch(html, /🔆|☀️|🌙|🎂|⭐|🎁/, 'ingen emoji-ikoner');
   assert.match(html, /src="fakta\.js"/);
+  assert.match(html, /id="t-juletorg-slutt"/);
+  assert.match(html, /id="t-juletorg-ut"/);
+  assert.doesNotMatch(fs.readFileSync(path.join(DOCS, 'scenes', 'motiver.json'), 'utf8'), /\"fra\": \"12-01\"/, 'perioden ligger kun i config.json');
+  const manifest = JSON.parse(fs.readFileSync(path.join(DOCS, 'scenes', 'motiver.json'), 'utf8'));
+  for (const id of ['smaby', 'rosa_julemarked', 'skidalen']) {
+    const video = manifest.motiver.find((m) => m.id === `media/${id}`);
+    assert.ok(video, id);
+    assert.strictEqual(video.type, 'video', id);
+  }
 
   const css = fs.readFileSync(path.join(DOCS, 'style.css'), 'utf8');
   assert.match(css, /#etikett \{[^}]*background:\s*#f1eee7/s, 'jevnt, lyst tekstområde');
