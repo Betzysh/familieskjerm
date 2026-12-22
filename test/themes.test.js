@@ -43,3 +43,10 @@ test('kveldsmodus følger grensene 18:00 og 06:30', () => {
   assert.strictEqual(T.isNightTime(new Date(2026, 11, 18, 6, 29), cfg), true);
   assert.strictEqual(T.isNightTime(new Date(2026, 11, 18, 6, 30), cfg), false);
 });
+
+test('videomotiv kan begrenses til deler av en sesong', () => {
+  assert.strictEqual(T.isMotifDateActive(new Date(2026, 11, 1, 12), '12-01', '12-26'), true);
+  assert.strictEqual(T.isMotifDateActive(new Date(2026, 11, 26, 12), '12-01', '12-26'), true);
+  assert.strictEqual(T.isMotifDateActive(new Date(2026, 11, 27, 12), '12-01', '12-26'), false);
+  assert.strictEqual(T.isMotifDateActive(new Date(2027, 0, 2, 12), '12-01', '12-26'), false);
+});

@@ -15,8 +15,12 @@ test('lokal server: serverer docs/ og ingenting annet', async (t) => {
   assert.strictEqual((await fetch(base + '/config.json')).status, 200);
   assert.strictEqual((await fetch(base + '/luker.json')).status, 200);
   const m = await (await fetch(base + '/scenes/motiver.json')).json();
-  assert.ok(m.motiver.length >= 27);
+  assert.ok(m.motiver.length >= 28);
   assert.strictEqual((await fetch(base + '/' + m.motiver[0].fil)).headers.get('content-type'), 'image/svg+xml');
+  const video = m.motiver.find((item) => item.id === 'media/juletorg');
+  assert.ok(video);
+  assert.strictEqual((await fetch(base + '/' + video.fil)).headers.get('content-type'), 'video/mp4');
+  assert.strictEqual((await fetch(base + '/' + video.poster)).headers.get('content-type'), 'image/png');
   for (const p of ['/api/vaer', '/api/advent', '/api/hendelser', '/mobil', '/../server.js', '/%2e%2e/package.json']) {
     assert.ok([403, 404].includes((await fetch(base + p)).status), p);
   }
@@ -68,7 +72,14 @@ test('tre informasjonskolonner og lokale ikoner finnes i statisk HTML', () => {
   assert.match(css, /#advent-apne \{[^}]*position:\s*relative/s);
   assert.match(css, /\.eventyrdor \{[^}]*width:\s*76px; height:\s*96px/s, 'større adventsdør');
   assert.match(css, /prefers-reduced-motion/);
+  assert.match(css, /\.motiv-video[^}]*object-fit:\s*cover/s);
   assert.doesNotMatch(css, /\.info-kolonne \{[^}]*border-right:\s*1px/s);
   const app = fs.readFileSync(path.join(DOCS, 'app.js'), 'utf8');
   assert.match(app, /stage\.dataset\.sesong = sesong/);
+  const scenes = fs.readFileSync(path.join(DOCS, 'scenes.js'), 'utf8');
+  assert.match(scenes, /document\.createElement\('video'\)/);
+  assert.match(scenes, /video\.autoplay = true/);
+  assert.match(scenes, /video\.loop = true/);
+  assert.match(scenes, /video\.playsInline = true/);
+  assert.match(scenes, /if \(!reduced\)/);
 });

@@ -20,6 +20,12 @@ test('motivbiblioteket har nok motiver per sesong', () => {
 
 test('hvert motiv er gyldig og har ankere for overraskelsene sine', () => {
   for (const m of motiver) {
+    if (m.type === 'video') {
+      assert.strictEqual(path.extname(m.fil), '.mp4', `${m.id}: mp4`);
+      assert.ok(fs.existsSync(path.join(ROOT, m.poster)), `${m.id}: poster`);
+      assert.deepStrictEqual(m.overraskelser, [], `${m.id}: ingen SVG-overraskelser`);
+      continue;
+    }
     const txt = fs.readFileSync(path.join(ROOT, m.fil), 'utf8');
     assert.match(txt, /^<svg [^>]*viewBox="0 0 1600 900"/, `${m.id}: viewBox`);
     assert.match(txt, /<g id="land">/, `${m.id}: land`);
@@ -54,7 +60,7 @@ test('overraskelsene som er bestilt for hver sesong finnes', () => {
 });
 
 test('kveldsild finnes bare i utvalgte motiver', () => {
-  const medIld = motiver.filter((m) => fs.readFileSync(path.join(ROOT, m.fil), 'utf8').includes('data-kveldsild='));
+  const medIld = motiver.filter((m) => m.type !== 'video' && fs.readFileSync(path.join(ROOT, m.fil), 'utf8').includes('data-kveldsild='));
   assert.ok(medIld.length >= 4);
   assert.ok(medIld.length < motiver.length / 2);
   for (const m of medIld) {
@@ -63,7 +69,21 @@ test('kveldsild finnes bare i utvalgte motiver', () => {
   }
 });
 
+test('juletorgvideo finnes som aktivt desembermotiv med lokal poster', () => {
+  const video = motiver.find((m) => m.id === 'media/juletorg');
+  assert.ok(video);
+  assert.strictEqual(video.sesong, 'jul');
+  assert.strictEqual(video.fra, '12-01');
+  assert.strictEqual(video.til, '12-26');
+  assert.strictEqual(video.fil, 'media/juletorg.mp4');
+  assert.strictEqual(video.poster, 'media/juletorg.png');
+  assert.ok(fs.statSync(path.join(ROOT, video.fil)).size > 0);
+});
+
 test('docs/scenes/motiver.json er oppdatert (kjør «npm run motiver» etter nye SVG-er)', () => {
   assert.strictEqual(fs.readFileSync(path.join(ROOT, 'scenes', 'motiver.json'), 'utf8'), manifestTekst(motiver));
-  for (const m of motiver) assert.ok(!m.fil.startsWith('/'), `${m.id}: relativ sti`);
+  for (const m of motiver) {
+    assert.ok(!m.fil.startsWith('/'), `${m.id}: relativ sti`);
+    if (m.poster) assert.ok(!m.poster.startsWith('/'), `${m.id}: relativ poster`);
+  }
 });

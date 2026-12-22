@@ -32,6 +32,15 @@ body.menu-open, body.advent-open { cursor: default; }
 #motiver, .motiv, .motiv > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .motiv { opacity: 0; transition: opacity 2.6s ease-in-out; will-change: opacity; }
 .motiv.synlig { opacity: 1; }
+.video-poster, .motiv-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.video-poster { z-index: 0; }
+.motiv-video { z-index: 1; background: transparent; }
+#bilde.video-aktiv::before {
+  content: ""; position: absolute; inset: 0; z-index: 7; pointer-events: none;
+  background: radial-gradient(ellipse 52% 42% at 10% 0, rgba(20, 18, 16, .38), transparent 70%);
+}
+#bilde.video-aktiv #klokke { color: #f6f1e8; text-shadow: 0 2px 24px rgba(18, 15, 12, .45); }
+#bilde.video-aktiv #dato { color: rgba(246, 241, 232, .86); }
 .motiv .lag { overflow: hidden; }
 .m-skygge, .m-figurer { pointer-events: none; }
 .m-figurer { overflow: hidden; }

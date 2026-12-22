@@ -274,6 +274,17 @@
         "ugle",
         "rein"
       ]
+    },
+    {
+      "id": "media/juletorg",
+      "type": "video",
+      "fil": "media/juletorg.mp4",
+      "poster": "media/juletorg.png",
+      "overraskelser": [],
+      "sesong": "jul",
+      "navn": "Juletorg",
+      "fra": "12-01",
+      "til": "12-26"
     }
   ]
 }

@@ -84,8 +84,8 @@
 
   // ---- Motivvalg og rotasjon ----
   let motiv = null, motivSesong = null, nesteBytte = 0, sisteNokkel = '';
-  function velgMotiv(sesong, unngå) {
-    const liste = M.forSesong(sesong);
+  function velgMotiv(sesong, unngå, d) {
+    const liste = M.forSesong(sesong, d);
     if (!liste.length) return null;
     if (test.motiv !== 'auto') return M.finn(test.motiv) || liste[0];
     const valg = liste.filter((m) => m.id !== unngå);
@@ -105,8 +105,9 @@
   function oppdaterScene(d, sesong, fase) {
     if (!M.alle().length) return;
     const tving = test.motiv !== 'auto' && (!motiv || motiv.id !== test.motiv);
-    if (!motiv || sesong !== motivSesong || tving || (test.motiv === 'auto' && Date.now() >= nesteBytte)) {
-      const nytt = velgMotiv(sesong, motiv && motiv.id);
+    const uteAvDato = test.motiv === 'auto' && motiv && !F.isMotifDateActive(d, motiv.fra, motiv.til);
+    if (!motiv || sesong !== motivSesong || tving || uteAvDato || (test.motiv === 'auto' && Date.now() >= nesteBytte)) {
+      const nytt = velgMotiv(sesong, motiv && motiv.id, d);
       if (nytt) { motiv = nytt; motivSesong = sesong; nesteBytte = Date.now() + intervallMs(); }
     }
     if (!motiv) return;
@@ -260,7 +261,7 @@
     return {
       inst, sesong: inst ? inst.sesong : null, fase: inst ? inst.fase : null, kveld: eveningOn,
       nyttaar: (d.getMonth() === 11 && d.getDate() === 31 && d.getHours() >= 17) || (d.getMonth() === 0 && d.getDate() === 1 && d.getHours() < 2),
-      blokkert: fullPeis || window.AdventTV.isActive() || !inst || inst.m.sesong === 'natt',
+      blokkert: fullPeis || window.AdventTV.isActive() || !inst || inst.video || inst.m.sesong === 'natt',
       ledige: Math.max(0, 3 - opptatt() - Math.min(2, inst ? inst.typer.length : 0)) || 1,
       minMin: c.minMinutter, maksMin: c.maksMinutter,
     };
@@ -268,7 +269,7 @@
   // Tvungen overraskelse (testmeny/adventsluke): gjør plass hvis tre animasjoner allerede går.
   function overrask(id) {
     const c = ctx();
-    if (!c.inst) return 0;
+    if (!c.inst || c.inst.video) return 0;
     let ids = id && id !== 'tilfeldig' ? [id] : O.mulige(c.inst, c);
     if (!ids.length) ids = O.mulige(c.inst, c, { alle: true });
     if (!ids.length) return 0;

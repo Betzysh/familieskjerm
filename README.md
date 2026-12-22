@@ -53,7 +53,8 @@ kommer fram på TV-en av seg selv. GitHub Pages kan cache filer i opptil 10 minu
 
 **Nye motiver:** GitHub Pages kan ikke liste mapper, så motivene står i
 `docs/scenes/motiver.json`. Kjør `npm run motiver` (eller `npm start`) etter at du har
-lagt til eller fjernet en SVG, og commit den oppdaterte fila.
+lagt til eller fjernet en SVG eller et registrert videomotiv, og commit den oppdaterte
+fila.
 
 `docs/.nojekyll` sørger for at GitHub publiserer filene uendret.
 
@@ -129,7 +130,8 @@ Nettleseren henter dataene selv, med vanlige GET-kall uten egne headere:
 
 ### Motivbiblioteket
 
-Motivene ligger som egne SVG-filer i `docs/scenes/<sesong>/`:
+De illustrerte motivene ligger som egne SVG-filer i `docs/scenes/<sesong>/`.
+Videomotiver ligger i `docs/media/` og beskrives i `docs/scenes/motiver.json`.
 
 | Mappe | Brukes i | Motiver |
 |---|---|---|
@@ -141,12 +143,20 @@ Motivene ligger som egne SVG-filer i `docs/scenes/<sesong>/`:
 | `sommer/` | sommer (juni–august) | Skjærgården, Stranda, Brygga, Fyret om sommeren |
 | `host/` | høst (september–november) | Eplehagen, Skogen, Vannet, Jordet |
 | `natt/` | manuelt fullskjermsbilde | Peisen |
+| `media/` | jul (1.–26. desember) | Juletorg-video med lokal poster |
 
 - **Jul og vinter deler motiver.** Julepynten (adventsstjerne, lyslenker, pynt på
   treet) vises bare i juletiden.
 - **Rotasjon:** Motivet bytter med myk, 2,6 sekunders overblending hvert
   `motivIntervallMinutter` (standard og nåværende verdi 15). Valget er tilfeldig, men aldri det samme
   motivet to ganger på rad.
+- **Juletorg-video:** `media/juletorg.mp4` inngår i normal julerotasjon 1.–26.
+  desember. Den vises bare i kunstflaten med `autoplay`, `muted`, `loop` og
+  `playsinline`, fyller flaten med `object-fit: cover` og bruker
+  `media/juletorg.png` som poster. Videoen pauses og frigjøres når motivet
+  forsvinner, og hvis avspilling avvises blir stillbildet stående.
+- **Testmenyen:** Velg sesong «Jul» og motiv «Juletorg» for direkte testing.
+  Datoavgrensningen gjelder automatisk rotasjon, ikke manuelt valg i testmenyen.
 - **Tid på døgnet:** Hvert motiv vises i fire varianter, regnet ut fra ekte
   soloppgang og solnedgang fra MET Sunrise:
   - **Morgen:** fra 1 time før til 1 time etter soloppgang.
@@ -411,8 +421,11 @@ Alle figurene ligger i `docs/surprises.js` under `DEFS`:
 
 ## Ytelse og tilgjengelighet
 
-- **Statiske motiver:** Motivene er flate SVG-er uten filtre, og skyggen for
+- **Statiske motiver:** Illustrerte motiver er flate SVG-er uten filtre, og skyggen for
   skumring og natt er ett halvgjennomsiktig lag.
+- **Videomotiver:** Bare det aktive videomotivet lastes og spilles. Gamle
+  videoelementer pauses og får kilden fjernet etter overblendingen. Videomotiver
+  får verken SVG-overraskelser eller kveldsild.
 - **Trinnvis bevegelse:** Bakgrunnsanimasjonene går trinnvis (stop-motion, ca. 4–10
   bilder i sekundet). Det passer papirklipp-stilen og gir TV-en mindre å tegne.
 - **Overraskelser over hele bildet** flyttes i egne lag av skjermkortet.
@@ -420,7 +433,8 @@ Alle figurene ligger i `docs/surprises.js` under `DEFS`:
   ikke er noe å tegne.
 - **Redusert bevegelse:** Hvis TV-en eller nettleseren ber om det
   (`prefers-reduced-motion`), stopper bakgrunnsanimasjoner og nedbør. Overraskelser
-  tones da rolig inn og ut uten å bevege seg, og overblendingen blir kortere.
+  tones da rolig inn og ut uten å bevege seg, overblendingen blir kortere, og
+  videomotiver vises kun som stillbilde.
 
 ## Filer
 
@@ -433,6 +447,7 @@ Alle figurene ligger i `docs/surprises.js` under `DEFS`:
   - `advent.js`, `advent-tv.js` – reglene for adventskalenderen og visningen på TV.
   - `scenes.js` – scenemotoren (lag, himmel, overblending).
   - `scenes/` – motivbiblioteket, og `scenes/motiver.json` med lista over motiver.
+  - `media/` – lokale videomotiver og posterbilder.
   - `surprises.js` – overraskelsene og planleggeren.
   - `fakta.js`, `fakta.json` – daglig sesongfakta som velges én gang per dato.
   - `effects.js` – nedbør og konfetti.

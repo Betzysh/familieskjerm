@@ -1,7 +1,6 @@
-// Scenemotor: henter motiv-SVG-ene, bygger lagene (himmel, nordlys, land, skygge, lys, forgrunn)
-// og blender mykt mellom motiver og tider på døgnet.
+// Scenemotor: bygger SVG-lag eller videomotiver og blender mykt mellom dem og tider på døgnet.
 (function () {
-  const A = window.Astro;
+  const A = window.Astro, F = window.Familieskjerm;
   const host = () => document.getElementById('motiver');
   const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -37,11 +36,16 @@
     // Motivlisten er en statisk fil (lages av «npm run motiver» / «npm start»), siden GitHub Pages ikke kan liste mapper.
     const r = await fetch('scenes/motiver.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error('Fant ikke scenes/motiver.json');
-    liste = ((await r.json()).motiver || []).map((m) => Object.assign({}, m, { fil: String(m.fil || '').replace(/^\/+/, '') }));
+    liste = ((await r.json()).motiver || []).map((m) => Object.assign({}, m, {
+      type: m.type || 'svg',
+      fil: String(m.fil || '').replace(/^\/+/, ''),
+      poster: m.poster ? String(m.poster).replace(/^\/+/, '') : '',
+    }));
     return liste;
   }
   const alle = () => liste;
-  const forSesong = (key) => liste.filter((m) => (MAPPER[key] || [key]).includes(m.sesong));
+  const forSesong = (key, date = null) => liste.filter((m) =>
+    (MAPPER[key] || [key]).includes(m.sesong) && (!date || F.isMotifDateActive(date, m.fra, m.til)));
   const finn = (id) => liste.find((m) => m.id === id);
 
   function hent(m) {
@@ -105,6 +109,7 @@
 
   // Bygger en ny scene. Returnerer et objekt med ankere og animasjonstyper.
   async function bygg(m, o) {
+    if (m.type === 'video') return byggVideo(m, o);
     const txt = await hent(m);
     const n = ++teller, p = `m${n}`;
     const rotInfo = new DOMParser().parseFromString(txt, 'image/svg+xml').documentElement;
@@ -137,6 +142,66 @@
     if (o.kveldsmodus) {
       const ild = kveldsild(rotInfo);
       if (ild) lys.appendChild(ild);
+    }
+
+    async function byggVideo(m, o) {
+      const n = ++teller;
+      const el = document.createElement('div');
+      el.className = `motiv video-motiv sesong-${o.sesong}`;
+      el.dataset.motiv = m.id;
+      const poster = document.createElement('img');
+      poster.className = 'video-poster';
+      poster.alt = '';
+      poster.src = m.poster;
+      el.appendChild(poster);
+
+      let video = null;
+      const fallback = () => {
+        if (!video) return;
+        video.pause();
+        video.hidden = true;
+      };
+      if (!reduced) {
+        video = document.createElement('video');
+        video.className = 'motiv-video';
+        video.autoplay = true;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = 'auto';
+        video.poster = m.poster;
+        video.src = m.fil;
+        video.setAttribute('autoplay', '');
+        video.setAttribute('muted', '');
+        video.setAttribute('loop', '');
+        video.setAttribute('playsinline', '');
+        video.setAttribute('preload', 'auto');
+        video.setAttribute('poster', m.poster);
+        video.addEventListener('error', fallback);
+        el.appendChild(video);
+      }
+
+      const inst = {
+        m, el, n, video: true, fase: o.fase, sesong: o.sesong, kveld: !!o.kveldsmodus,
+        typer: [], overraskelser: [], ambientPå: 0,
+        anker: () => null,
+        settAmbient() { this.ambientPå = 0; },
+        start() {
+          if (!video) return;
+          video.hidden = false;
+          const p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(fallback);
+        },
+        pause() { if (video) video.pause(); },
+        dispose() {
+          if (!video) return;
+          video.pause();
+          video.removeAttribute('src');
+          video.load();
+        },
+      };
+      el._motivind = inst;
+      return inst;
     }
     el.appendChild(lys);
     const forgrunn = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -176,14 +241,17 @@
       inst.settAmbient(o.ambientMaks ?? 2);
       const h = host();
       const gamle = [...h.children];
+      gamle.forEach((g) => g._motivind && g._motivind.pause());
       h.appendChild(inst.el);
       const ms = o.straks ? 0 : reduced ? 1200 : (o.blendMs || 2600);
       inst.el.style.transitionDuration = ms + 'ms';
       void inst.el.offsetWidth; // start overgangen
       inst.el.classList.add('synlig');
       aktiv = inst;
+      host().parentElement.classList.toggle('video-aktiv', !!inst.video);
+      if (inst.start) inst.start();
       if (o.vedBytte) o.vedBytte(inst);
-      setTimeout(() => gamle.forEach((g) => g.remove()), ms + 300);
+      setTimeout(() => gamle.forEach((g) => { if (g._motivind && g._motivind.dispose) g._motivind.dispose(); g.remove(); }), ms + 300);
       return inst;
     }).catch((e) => { console.error('Motiv:', e); });
     return kø;

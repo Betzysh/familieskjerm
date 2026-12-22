@@ -109,8 +109,20 @@
     return fra < til ? t >= fra && t < til : t >= fra || t < til;
   }
 
+  function isMotifDateActive(date, from, to) {
+    if (!date || !from || !to) return true;
+    const parse = (s) => {
+      const m = typeof s === 'string' && s.match(/^(\d{2})-(\d{2})$/);
+      return m ? +m[1] * 100 + +m[2] : null;
+    };
+    const fra = parse(from), til = parse(to);
+    if (fra == null || til == null) return true;
+    const idag = (date.getMonth() + 1) * 100 + date.getDate();
+    return fra <= til ? idag >= fra && idag <= til : idag >= fra || idag <= til;
+  }
+
   const api = { DAYS, MONTHS, THEMES, easterSunday, themeFor, isoWeek, formatTime,
-    formatDate, formatDateLong, greeting, message, darkness, parseHM, isNightTime };
+    formatDate, formatDateLong, greeting, message, darkness, parseHM, isNightTime, isMotifDateActive };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Familieskjerm = api;
 })(typeof window !== 'undefined' ? window : globalThis);
